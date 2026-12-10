@@ -1,0 +1,728 @@
+{
+  "project": "Preparation Master",
+  "generatedAt": "2026-12-09T15:35:39.777Z",
+  "questionCount": 1685,
+  "categoryCount": 33,
+  "allocationTotal": 1685,
+  "allocations": [
+    {
+      "id": "html-browser",
+      "name": "HTML5 & Browser Foundations",
+      "count": 52,
+      "startNumber": 1,
+      "endNumber": 52,
+      "questionRange": "Q1-Q52",
+      "difficultyCounts": {
+        "Beginner": 18,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "css-layout",
+      "name": "CSS Layout, Responsive Design & Architecture",
+      "count": 52,
+      "startNumber": 53,
+      "endNumber": 104,
+      "questionRange": "Q53-Q104",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 18,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "js-fundamentals",
+      "name": "JavaScript Fundamentals",
+      "count": 51,
+      "startNumber": 105,
+      "endNumber": 155,
+      "questionRange": "Q105-Q155",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "js-advanced",
+      "name": "Advanced JavaScript & Asynchronous Programming",
+      "count": 51,
+      "startNumber": 156,
+      "endNumber": 206,
+      "questionRange": "Q156-Q206",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "js-output",
+      "name": "JavaScript Output & Execution Puzzles",
+      "count": 51,
+      "startNumber": 207,
+      "endNumber": 257,
+      "questionRange": "Q207-Q257",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript & Type-System Design",
+      "count": 51,
+      "startNumber": 258,
+      "endNumber": 308,
+      "questionRange": "Q258-Q308",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "angular-core",
+      "name": "Angular Architecture, Components & Templates",
+      "count": 51,
+      "startNumber": 309,
+      "endNumber": 359,
+      "questionRange": "Q309-Q359",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "angular-directives-pipes",
+      "name": "Angular Directives, Control Flow & Pipes",
+      "count": 51,
+      "startNumber": 360,
+      "endNumber": 410,
+      "questionRange": "Q360-Q410",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "angular-di",
+      "name": "Angular Services & Dependency Injection",
+      "count": 51,
+      "startNumber": 411,
+      "endNumber": 461,
+      "questionRange": "Q411-Q461",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "angular-routing",
+      "name": "Angular Routing & Navigation",
+      "count": 51,
+      "startNumber": 462,
+      "endNumber": 512,
+      "questionRange": "Q462-Q512",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "angular-forms",
+      "name": "Angular Forms & Validation",
+      "count": 51,
+      "startNumber": 513,
+      "endNumber": 563,
+      "questionRange": "Q513-Q563",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "rxjs",
+      "name": "RxJS & Reactive Streams",
+      "count": 51,
+      "startNumber": 564,
+      "endNumber": 614,
+      "questionRange": "Q564-Q614",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "http-api",
+      "name": "HTTP, APIs & Data Integration",
+      "count": 51,
+      "startNumber": 615,
+      "endNumber": 665,
+      "questionRange": "Q615-Q665",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "change-detection",
+      "name": "Change Detection & Angular Internals",
+      "count": 51,
+      "startNumber": 666,
+      "endNumber": 716,
+      "questionRange": "Q666-Q716",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "signals",
+      "name": "Angular Signals & Reactive Interop",
+      "count": 51,
+      "startNumber": 717,
+      "endNumber": 767,
+      "questionRange": "Q717-Q767",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "state-management",
+      "name": "State Management & NgRx",
+      "count": 51,
+      "startNumber": 768,
+      "endNumber": 818,
+      "questionRange": "Q768-Q818",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "performance",
+      "name": "Angular & Frontend Performance",
+      "count": 51,
+      "startNumber": 819,
+      "endNumber": 869,
+      "questionRange": "Q819-Q869",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "security",
+      "name": "Angular & Frontend Security",
+      "count": 51,
+      "startNumber": 870,
+      "endNumber": 920,
+      "questionRange": "Q870-Q920",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "testing",
+      "name": "Angular Testing & Quality Engineering",
+      "count": 51,
+      "startNumber": 921,
+      "endNumber": 971,
+      "questionRange": "Q921-Q971",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "ssr-hydration",
+      "name": "SSR, Hydration & Rendering Strategies",
+      "count": 51,
+      "startNumber": 972,
+      "endNumber": 1022,
+      "questionRange": "Q972-Q1022",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "architecture",
+      "name": "Frontend Architecture & Design Patterns",
+      "count": 51,
+      "startNumber": 1023,
+      "endNumber": 1073,
+      "questionRange": "Q1023-Q1073",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "ecosystem",
+      "name": "Angular Ecosystem, Material, PWA & Monorepos",
+      "count": 51,
+      "startNumber": 1074,
+      "endNumber": 1124,
+      "questionRange": "Q1074-Q1124",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "migration",
+      "name": "AngularJS Migration & Version Upgrades",
+      "count": 51,
+      "startNumber": 1125,
+      "endNumber": 1175,
+      "questionRange": "Q1125-Q1175",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "js-coding",
+      "name": "JavaScript Coding Practice",
+      "count": 51,
+      "startNumber": 1176,
+      "endNumber": 1226,
+      "questionRange": "Q1176-Q1226",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "html-css-practice",
+      "name": "HTML & CSS Practical UI Exercises",
+      "count": 51,
+      "startNumber": 1227,
+      "endNumber": 1277,
+      "questionRange": "Q1227-Q1277",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "angular-coding",
+      "name": "Angular Coding Practice",
+      "count": 51,
+      "startNumber": 1278,
+      "endNumber": 1328,
+      "questionRange": "Q1278-Q1328",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "debugging",
+      "name": "Angular & Frontend Debugging",
+      "count": 51,
+      "startNumber": 1329,
+      "endNumber": 1379,
+      "questionRange": "Q1329-Q1379",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "scenarios",
+      "name": "Real-World Frontend & Angular Scenarios",
+      "count": 51,
+      "startNumber": 1380,
+      "endNumber": 1430,
+      "questionRange": "Q1380-Q1430",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "system-design",
+      "name": "Frontend System Design",
+      "count": 51,
+      "startNumber": 1431,
+      "endNumber": 1481,
+      "questionRange": "Q1431-Q1481",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "git-cicd",
+      "name": "Git, CI/CD & Engineering Workflow",
+      "count": 51,
+      "startNumber": 1482,
+      "endNumber": 1532,
+      "questionRange": "Q1482-Q1532",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "project-experience",
+      "name": "Project & Experience Interview Questions",
+      "count": 51,
+      "startNumber": 1533,
+      "endNumber": 1583,
+      "questionRange": "Q1533-Q1583",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "hr-managerial",
+      "name": "HR, Behavioral & Managerial Questions",
+      "count": 51,
+      "startNumber": 1584,
+      "endNumber": 1634,
+      "questionRange": "Q1584-Q1634",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    },
+    {
+      "id": "advanced-rare",
+      "name": "Rare, Tricky & Advanced Interview Questions",
+      "count": 51,
+      "startNumber": 1635,
+      "endNumber": 1685,
+      "questionRange": "Q1635-Q1685",
+      "difficultyCounts": {
+        "Beginner": 17,
+        "Intermediate": 17,
+        "Advanced": 17
+      }
+    }
+  ],
+  "subjectCoverage": [
+    {
+      "area": "A. HTML5",
+      "coveredBy": [
+        "HTML5 & Browser Foundations"
+      ],
+      "questionCount": 52,
+      "covered": true
+    },
+    {
+      "area": "B. CSS3",
+      "coveredBy": [
+        "CSS Layout, Responsive Design & Architecture",
+        "HTML & CSS Practical UI Exercises"
+      ],
+      "questionCount": 103,
+      "covered": true
+    },
+    {
+      "area": "C. JavaScript fundamentals",
+      "coveredBy": [
+        "JavaScript Fundamentals"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "D. Advanced JavaScript",
+      "coveredBy": [
+        "Advanced JavaScript & Asynchronous Programming",
+        "Rare, Tricky & Advanced Interview Questions"
+      ],
+      "questionCount": 102,
+      "covered": true
+    },
+    {
+      "area": "E. JavaScript output tracing",
+      "coveredBy": [
+        "JavaScript Output & Execution Puzzles"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "F. TypeScript",
+      "coveredBy": [
+        "TypeScript & Type-System Design"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "G. Angular fundamentals",
+      "coveredBy": [
+        "Angular Architecture, Components & Templates"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "H. Angular directives and pipes",
+      "coveredBy": [
+        "Angular Directives, Control Flow & Pipes"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "I. Services and dependency injection",
+      "coveredBy": [
+        "Angular Services & Dependency Injection"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "J. Angular routing",
+      "coveredBy": [
+        "Angular Routing & Navigation"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "K. Angular forms",
+      "coveredBy": [
+        "Angular Forms & Validation"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "L. RxJS",
+      "coveredBy": [
+        "RxJS & Reactive Streams"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "M. HTTP and API integration",
+      "coveredBy": [
+        "HTTP, APIs & Data Integration"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "N. Change detection and Angular internals",
+      "coveredBy": [
+        "Change Detection & Angular Internals"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "O. Angular signals",
+      "coveredBy": [
+        "Angular Signals & Reactive Interop"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "P. State management",
+      "coveredBy": [
+        "State Management & NgRx"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "Q. Performance optimization",
+      "coveredBy": [
+        "Angular & Frontend Performance"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "R. Angular security",
+      "coveredBy": [
+        "Angular & Frontend Security"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "S. Angular testing",
+      "coveredBy": [
+        "Angular Testing & Quality Engineering"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "T. SSR and hydration",
+      "coveredBy": [
+        "SSR, Hydration & Rendering Strategies"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "U. Architecture and design patterns",
+      "coveredBy": [
+        "Frontend Architecture & Design Patterns"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "V. Advanced Angular ecosystem",
+      "coveredBy": [
+        "Angular Ecosystem, Material, PWA & Monorepos"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "W. Migration and version upgrades",
+      "coveredBy": [
+        "AngularJS Migration & Version Upgrades"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "X. JavaScript coding exercises",
+      "coveredBy": [
+        "JavaScript Coding Practice"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "Y. HTML and CSS practical exercises",
+      "coveredBy": [
+        "HTML & CSS Practical UI Exercises"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "Z. Angular coding exercises",
+      "coveredBy": [
+        "Angular Coding Practice"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "AA. Debugging questions",
+      "coveredBy": [
+        "Angular & Frontend Debugging"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "AB. Real-world scenarios",
+      "coveredBy": [
+        "Real-World Frontend & Angular Scenarios"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "AC. Frontend system design",
+      "coveredBy": [
+        "Frontend System Design"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "AD. Git, CI/CD, and workflow",
+      "coveredBy": [
+        "Git, CI/CD & Engineering Workflow"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "AE. Project and experience questions",
+      "coveredBy": [
+        "Project & Experience Interview Questions"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "AF. HR and managerial questions",
+      "coveredBy": [
+        "HR, Behavioral & Managerial Questions"
+      ],
+      "questionCount": 51,
+      "covered": true
+    },
+    {
+      "area": "AG. Rare, tricky, and advanced questions",
+      "coveredBy": [
+        "Rare, Tricky & Advanced Interview Questions"
+      ],
+      "questionCount": 51,
+      "covered": true
+    }
+  ],
+  "codingExercises": {
+    "count": 30,
+    "categories": [
+      "JavaScript",
+      "HTML & CSS",
+      "Angular"
+    ]
+  },
+  "questionFormat": [
+    "Question number and title",
+    "Category and difficulty",
+    "Interview relevance",
+    "Short answer",
+    "Detailed explanation",
+    "Practical example",
+    "Code example where applicable",
+    "Code explanation",
+    "Common mistakes",
+    "Answered follow-ups",
+    "Real-world scenario",
+    "Quick revision points"
+  ]
+}

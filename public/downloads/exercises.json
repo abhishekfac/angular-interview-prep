@@ -1,0 +1,1071 @@
+[
+  {
+    "number": 1,
+    "id": "JS-01",
+    "category": "JavaScript",
+    "title": "Reverse a string without splitting surrogate pairs",
+    "difficulty": "Beginner",
+    "problem": "Return the input's Unicode code points in reverse order. Explain the distinction between code points and user-perceived grapheme clusters.",
+    "inputExample": "\"Angular 🚀\"",
+    "expectedOutput": "\"🚀 ralugnA\"",
+    "assumptions": "The requirement is code-point reversal; combining marks are not reordered as grapheme clusters.",
+    "approach": [
+      "Convert to code points with Array.from.",
+      "Reverse the array.",
+      "Join into a string."
+    ],
+    "solution": "function reverseCodePoints(value) {\n  return Array.from(value).reverse().join(\"\");\n}\n\nconsole.log(reverseCodePoints(\"Angular 🚀\"));",
+    "explanation": "Array.from iterates the string by Unicode code point, avoiding a split surrogate pair. Reversal is linear in the number of code points.",
+    "alternative": "For user-perceived characters, use Intl.Segmenter with grapheme granularity before reversing; code-point reversal can still separate combining marks.",
+    "complexity": "O(n) time and O(n) additional space.",
+    "edgeCases": [
+      "Empty string returns empty string.",
+      "A supplementary-plane emoji remains one code point.",
+      "Combining sequences need grapheme segmentation if visual characters must stay intact."
+    ],
+    "followUps": [
+      {
+        "question": "When is Array.from insufficient?",
+        "answer": "It groups Unicode code points, not grapheme clusters. A base letter plus combining mark may still be reversed as two code points; Intl.Segmenter can segment graphemes."
+      },
+      {
+        "question": "Can this be done in place?",
+        "answer": "JavaScript strings are immutable, so a new array/string is required; an in-place array reversal applies only after conversion."
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "id": "JS-02",
+    "category": "JavaScript",
+    "title": "Remove duplicate records by a stable key",
+    "difficulty": "Beginner",
+    "problem": "Keep the first record for each key while preserving source order.",
+    "inputExample": "[{id: \"a\"}, {id: \"b\"}, {id: \"a\"}]",
+    "expectedOutput": "[{id: \"a\"}, {id: \"b\"}]",
+    "assumptions": "Every record has a key returned by keyOf; key values use normal Map/Set identity.",
+    "approach": [
+      "Create a Set of seen keys.",
+      "Filter the source in order.",
+      "Keep and record a key on its first occurrence."
+    ],
+    "solution": "function uniqueBy(items, keyOf) {\n  const seen = new Set();\n  return items.filter((item) => {\n    const key = keyOf(item);\n    if (seen.has(key)) return false;\n    seen.add(key);\n    return true;\n  });\n}\n\nconst rows = [{ id: \"a\" }, { id: \"b\" }, { id: \"a\" }];\nconsole.log(uniqueBy(rows, (row) => row.id));",
+    "explanation": "Filtering preserves the first occurrence and source order. The key selector makes the helper reusable for domain objects without comparing object references or serializing entire records.",
+    "alternative": "A Map can retain the last item by repeatedly setting the key and then returning its values; that changes which duplicate wins.",
+    "complexity": "O(n) expected time and O(k) additional space for k distinct keys.",
+    "edgeCases": [
+      "Empty input returns an empty array.",
+      "Missing keys should be validated or given an explicit policy.",
+      "Object-valued keys compare by identity."
+    ],
+    "followUps": [
+      {
+        "question": "Why not use JSON.stringify on every object?",
+        "answer": "Serialization can depend on property order, loses some values, has cost, and does not define domain identity. A stable ID is a better key."
+      },
+      {
+        "question": "How would you keep the last duplicate?",
+        "answer": "Iterate into a Map keyed by the ID; each later set replaces the stored value, then return the Map values in insertion order."
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "id": "JS-03",
+    "category": "JavaScript",
+    "title": "Flatten nested arrays iteratively",
+    "difficulty": "Intermediate",
+    "problem": "Flatten nested arrays to a single array without relying on recursion depth.",
+    "inputExample": "[1, [2, [3]], 4]",
+    "expectedOutput": "[1, 2, 3, 4]",
+    "assumptions": "Only arrays are nested; non-array values are preserved. Sparse holes are skipped by this implementation.",
+    "approach": [
+      "Use a stack initialized from the input in reverse order.",
+      "Pop one value at a time.",
+      "Push child arrays in reverse order or append primitive values."
+    ],
+    "solution": "function flatten(input) {\n  const result = [];\n  const stack = [...input].reverse();\n  while (stack.length) {\n    const value = stack.pop();\n    if (Array.isArray(value)) {\n      for (let i = value.length - 1; i >= 0; i -= 1) stack.push(value[i]);\n    } else {\n      result.push(value);\n    }\n  }\n  return result;\n}\n\nconsole.log(flatten([1, [2, [3]], 4]));",
+    "explanation": "The explicit stack avoids call-stack overflow. Reversing elements before pushing means pop visits them in their original left-to-right order.",
+    "alternative": "Use Array.prototype.flat(Infinity) for ordinary finite arrays when native behavior is acceptable. A cycle-aware graph traversal needs a visited set.",
+    "complexity": "O(n) time and O(n) space for n visited values.",
+    "edgeCases": [
+      "An empty array returns empty output.",
+      "An array nested many levels does not consume recursive call stack.",
+      "Cyclic arrays are not supported and need explicit cycle detection."
+    ],
+    "followUps": [
+      {
+        "question": "Why reverse before pushing to a LIFO stack?",
+        "answer": "A stack pops from the end. Reversing children before push preserves the original left-to-right visitation order."
+      },
+      {
+        "question": "How would you support a depth limit?",
+        "answer": "Track each pending value with its depth and expand only while depth is below the requested limit, matching the specified native flat semantics."
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "id": "JS-04",
+    "category": "JavaScript",
+    "title": "Group records by a property using Map",
+    "difficulty": "Beginner",
+    "problem": "Return a Map whose keys are department names and whose values are arrays of matching employees.",
+    "inputExample": "[{name: \"Ari\", team: \"UI\"}, {name: \"Bo\", team: \"API\"}, {name: \"Cy\", team: \"UI\"}]",
+    "expectedOutput": "Map { \"UI\" => [Ari, Cy], \"API\" => [Bo] }",
+    "assumptions": "Each item has a defined grouping key; a Map preserves key identity and first-seen group order.",
+    "approach": [
+      "Create an empty Map.",
+      "Read the grouping key once per record.",
+      "Create its bucket on first use and append the record."
+    ],
+    "solution": "function groupBy(items, keyOf) {\n  const groups = new Map();\n  for (const item of items) {\n    const key = keyOf(item);\n    if (!groups.has(key)) groups.set(key, []);\n    groups.get(key).push(item);\n  }\n  return groups;\n}\n\nconst employees = [{ name: \"Ari\", team: \"UI\" }, { name: \"Bo\", team: \"API\" }, { name: \"Cy\", team: \"UI\" }];\nconsole.log(groupBy(employees, (employee) => employee.team));",
+    "explanation": "The single pass creates buckets lazily. Map avoids special object-property names and supports non-string keys.",
+    "alternative": "For JSON output, convert the Map to an object or entries array with an explicit serialization contract.",
+    "complexity": "O(n) expected time and O(n) space.",
+    "edgeCases": [
+      "Empty input returns an empty Map.",
+      "Undefined keys form one group unless rejected.",
+      "Distinct object keys remain distinct by reference."
+    ],
+    "followUps": [
+      {
+        "question": "Why prefer Map to a plain object here?",
+        "answer": "Map has no inherited property names, supports arbitrary key types, and makes insertion order explicit."
+      },
+      {
+        "question": "How would you sort groups?",
+        "answer": "Sort the Map entries by key with a comparator, then construct a new Map or return the sorted entry array."
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "id": "JS-05",
+    "category": "JavaScript",
+    "title": "Count Unicode code points",
+    "difficulty": "Intermediate",
+    "problem": "Count occurrences of each Unicode code point in a string without treating a surrogate pair as two characters.",
+    "inputExample": "\"a🚀a\"",
+    "expectedOutput": "Map { \"a\" => 2, \"🚀\" => 1 }",
+    "assumptions": "Comparison is exact and case-sensitive; grapheme clusters are outside this exercise.",
+    "approach": [
+      "Iterate with for...of.",
+      "Read the prior count from a Map.",
+      "Increment and return the Map."
+    ],
+    "solution": "function countCodePoints(text) {\n  const counts = new Map();\n  for (const character of text) {\n    counts.set(character, (counts.get(character) ?? 0) + 1);\n  }\n  return counts;\n}\n\nconsole.log(countCodePoints(\"a🚀a\"));",
+    "explanation": "String iteration yields code points. Map makes counting and key existence unambiguous for arbitrary characters.",
+    "alternative": "Normalize case or Unicode normalization only if the product requirement treats canonically equivalent strings as equal.",
+    "complexity": "O(n) time and O(k) space for k distinct code points.",
+    "edgeCases": [
+      "Empty input returns an empty Map.",
+      "Whitespace is counted like any other character.",
+      "Combining sequences count as multiple code points unless grapheme segmentation is required."
+    ],
+    "followUps": [
+      {
+        "question": "How do you make matching case-insensitive?",
+        "answer": "Apply a documented locale-independent or locale-aware normalization policy before iterating; avoid silently changing user-visible data."
+      },
+      {
+        "question": "What is the complexity of using an object?",
+        "answer": "It is expected O(n) for counting but requires safe key handling and string keys; Map communicates arbitrary-key intent more directly."
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "id": "JS-06",
+    "category": "JavaScript",
+    "title": "Find missing values in a bounded integer range",
+    "difficulty": "Intermediate",
+    "problem": "Return all missing integers from 1 through max, given an unsorted array that may contain duplicates.",
+    "inputExample": "[1, 2, 2, 5], max=6",
+    "expectedOutput": "[3, 4, 6]",
+    "assumptions": "Values outside 1..max are ignored; duplicates do not change the result.",
+    "approach": [
+      "Build a Set of valid present values.",
+      "Scan every integer from 1 to max.",
+      "Collect values not in the Set."
+    ],
+    "solution": "function missingInRange(values, max) {\n  const present = new Set(values.filter((value) => Number.isInteger(value) && value >= 1 && value <= max));\n  const missing = [];\n  for (let value = 1; value <= max; value += 1) {\n    if (!present.has(value)) missing.push(value);\n  }\n  return missing;\n}\n\nconsole.log(missingInRange([1, 2, 2, 5], 6));",
+    "explanation": "Filtering enforces the range assumptions, and a Set gives expected constant-time membership checks during the scan.",
+    "alternative": "If the input is guaranteed to contain exactly one missing value and no duplicates, the arithmetic-sum approach uses O(1) extra space.",
+    "complexity": "O(n + max) time and O(n) extra space.",
+    "edgeCases": [
+      "max below one returns an empty array.",
+      "Duplicates are harmless.",
+      "Non-integers and out-of-range values are ignored by the stated contract."
+    ],
+    "followUps": [
+      {
+        "question": "When is the sum formula unsafe?",
+        "answer": "It is unsafe when multiple values are missing, duplicates exist, or values violate the exact range assumptions."
+      },
+      {
+        "question": "How could memory be reduced for a dense range?",
+        "answer": "A bitset can represent presence compactly, or a single-missing-value XOR/sum method can be used under stronger assumptions."
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "id": "JS-07",
+    "category": "JavaScript",
+    "title": "Implement a debounced callback with cancellation",
+    "difficulty": "Intermediate",
+    "problem": "Return a function that waits for a quiet period before invoking the original callback and exposes cancel().",
+    "inputExample": "debounce(save, 250); call repeatedly",
+    "expectedOutput": "one invocation 250 ms after the final call",
+    "assumptions": "The latest call's arguments and receiver are used; cancellation clears pending work.",
+    "approach": [
+      "Keep one timer per returned wrapper.",
+      "Clear the previous timer on each call.",
+      "Capture this and arguments, then invoke after the delay.",
+      "Expose cancellation on the wrapper."
+    ],
+    "solution": "function debounce(fn, wait) {\n  let timer;\n  function debounced(...args) {\n    const context = this;\n    clearTimeout(timer);\n    timer = setTimeout(() => fn.apply(context, args), wait);\n  }\n  debounced.cancel = () => {\n    clearTimeout(timer);\n    timer = undefined;\n  };\n  return debounced;\n}\n\nconst search = debounce((term) => console.log(term), 250);",
+    "explanation": "Each new call replaces the timer and captures the latest call context. cancel prevents delayed work after a component or view is disposed.",
+    "alternative": "A production utility may also expose flush() and preserve TypeScript overloads for the wrapped function.",
+    "complexity": "O(1) work and O(1) retained timer state per wrapper.",
+    "edgeCases": [
+      "A wait of zero still runs in a later timer task.",
+      "cancel is safe when no timer is pending.",
+      "The caller should cancel on teardown if the callback retains a view."
+    ],
+    "followUps": [
+      {
+        "question": "How is throttle different?",
+        "answer": "Debounce waits until calls stop; throttle bounds invocation frequency during continuous activity."
+      },
+      {
+        "question": "Why capture this?",
+        "answer": "The wrapper should preserve the receiver from the latest invocation when the original callback relies on a method receiver."
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "id": "JS-08",
+    "category": "JavaScript",
+    "title": "Implement a leading-edge throttle",
+    "difficulty": "Intermediate",
+    "problem": "Invoke immediately on the first call and ignore subsequent calls until the wait interval has elapsed.",
+    "inputExample": "throttle(onScroll, 100); call at 0, 20, 60, 110 ms",
+    "expectedOutput": "invoke at 0 ms and 110 ms",
+    "assumptions": "This is leading-only; trailing calls are intentionally discarded.",
+    "approach": [
+      "Track whether a timer window is open.",
+      "Invoke only when no window is active.",
+      "Open the window and clear it after wait ms."
+    ],
+    "solution": "function throttle(fn, wait) {\n  let timer = null;\n  return function throttled(...args) {\n    if (timer !== null) return;\n    const context = this;\n    fn.apply(context, args);\n    timer = setTimeout(() => { timer = null; }, wait);\n  };\n}\n\nconst reportScroll = throttle(() => console.log(\"scroll\"), 100);",
+    "explanation": "The leading call runs synchronously; a timer gates later calls for the configured interval. The chosen policy drops intermediate calls and has no trailing execution.",
+    "alternative": "A trailing throttle stores the latest arguments and invokes once at the end of the window; requestAnimationFrame is often better for visual work.",
+    "complexity": "O(1) time per call and O(1) state.",
+    "edgeCases": [
+      "wait of zero still schedules a timer task.",
+      "The wrapper should be canceled/cleared if it owns a long-lived resource.",
+      "This version intentionally loses the final call in a burst."
+    ],
+    "followUps": [
+      {
+        "question": "How would you add a trailing invocation?",
+        "answer": "Store the latest context and arguments while the timer is active, then invoke them once when the window ends."
+      },
+      {
+        "question": "Why use requestAnimationFrame for scroll painting?",
+        "answer": "It aligns visual work with the browser's paint cadence and avoids doing more than one visual update per frame."
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "id": "JS-09",
+    "category": "JavaScript",
+    "title": "Memoize a pure function for JSON-safe arguments",
+    "difficulty": "Advanced",
+    "problem": "Cache results for repeated argument tuples and document the limits of a serialization-based key.",
+    "inputExample": "memoize(sum)(2, 3), then memoize(sum)(2, 3)",
+    "expectedOutput": "5, then cached 5",
+    "assumptions": "Arguments and results are JSON-serializable, function is deterministic, and cache growth is bounded by the exercise's caller.",
+    "approach": [
+      "Create a Map cache.",
+      "Serialize the argument tuple for a key.",
+      "Use Map.has so cached undefined is distinguishable from a miss.",
+      "Store and return a new result."
+    ],
+    "solution": "function memoize(fn) {\n  const cache = new Map();\n  return (...args) => {\n    const key = JSON.stringify(args);\n    if (cache.has(key)) return cache.get(key);\n    const value = fn(...args);\n    cache.set(key, value);\n    return value;\n  };\n}\n\nconst sum = memoize((a, b) => a + b);\nconsole.log(sum(2, 3), sum(2, 3));",
+    "explanation": "The cache key represents the full argument tuple for the stated JSON-safe domain. Map.has correctly handles a result whose value is undefined.",
+    "alternative": "Use a nested Map or a caller-provided key function for object identity; add a size/TTL policy for long-lived production caches.",
+    "complexity": "Expected O(1) cache lookup plus serialization cost proportional to argument size; O(c) space for c distinct keys.",
+    "edgeCases": [
+      "Circular arguments make JSON.stringify throw.",
+      "Different values such as undefined and null may collide in serialization.",
+      "Rejected promises need an explicit eviction policy in async memoization."
+    ],
+    "followUps": [
+      {
+        "question": "Why is JSON.stringify not a universal key?",
+        "answer": "It is lossy for some values, fails on cycles, may not represent identity, and can conflate argument cases. A domain-specific key is safer."
+      },
+      {
+        "question": "How would you bound memory?",
+        "answer": "Use an LRU/size-limited map, TTL expiry, or explicit invalidation based on the feature lifecycle."
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "id": "JS-10",
+    "category": "JavaScript",
+    "title": "Map asynchronous work with a concurrency limit",
+    "difficulty": "Advanced",
+    "problem": "Process every item with at most limit mapper calls in flight while preserving result order.",
+    "inputExample": "mapLimit([a,b,c,d], 2, load)",
+    "expectedOutput": "results correspond to [a,b,c,d] order",
+    "assumptions": "limit is a positive integer; the first mapper rejection rejects the returned promise, although already-started work may continue.",
+    "approach": [
+      "Allocate a results array.",
+      "Use a shared next-index counter.",
+      "Start up to min(limit, item count) workers.",
+      "Each worker claims an index and writes to that index."
+    ],
+    "solution": "async function mapLimit(items, limit, mapper) {\n  if (!Number.isInteger(limit) || limit < 1) throw new RangeError(\"limit must be a positive integer\");\n  const results = new Array(items.length);\n  let nextIndex = 0;\n  async function worker() {\n    while (true) {\n      const index = nextIndex++;\n      if (index >= items.length) return;\n      results[index] = await mapper(items[index], index);\n    }\n  }\n  const workerCount = Math.min(limit, items.length);\n  await Promise.all(Array.from({ length: workerCount }, () => worker()));\n  return results;\n}\n\nconst doubled = await mapLimit([1, 2, 3], 2, async (value) => value * 2);",
+    "explanation": "Each worker claims a distinct index synchronously before awaiting, which keeps the in-flight count bounded. Writing by original index preserves output order even when completion order differs.",
+    "alternative": "For cancellation, accept an AbortSignal and stop workers from claiming additional work; decide whether one failure cancels siblings or collects per-item results.",
+    "complexity": "O(n) time excluding mapper work and O(n + limit) additional space.",
+    "edgeCases": [
+      "Empty input starts no workers and returns an empty array.",
+      "Invalid limits throw before work begins.",
+      "A rejected mapper rejects Promise.all; other active mappers are not automatically canceled."
+    ],
+    "followUps": [
+      {
+        "question": "Does output order match completion order?",
+        "answer": "No. The function writes each completed value at its original index, so returned order follows input order."
+      },
+      {
+        "question": "How can failures be collected instead?",
+        "answer": "Wrap each mapper result into a success/error discriminated value or use Promise.allSettled while keeping the concurrency pool."
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "id": "HTML-01",
+    "category": "HTML & CSS",
+    "title": "Build a responsive, keyboard-friendly navigation bar",
+    "difficulty": "Intermediate",
+    "problem": "Create a header with a brand, navigation links, and a small-screen disclosure that works with keyboard and screen readers.",
+    "inputExample": "Viewport widths 390 px and 1280 px",
+    "expectedOutput": "Links remain reachable; narrow screens use a labeled button with synchronized expanded state.",
+    "assumptions": "Use semantic nav and button elements; no hover-only interaction.",
+    "approach": [
+      "Keep links in source order.",
+      "Use a button with aria-expanded and aria-controls.",
+      "Use a media query for layout, not separate duplicated navigation."
+    ],
+    "solution": "<!-- index.html -->\n<header class=\"site-header\">\n  <a class=\"brand\" href=\"/\">Preparation Master</a>\n  <button class=\"menu-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"primary-links\">Menu</button>\n  <nav id=\"primary-links\" aria-label=\"Primary navigation\">\n    <a href=\"/questions\">Questions</a><a href=\"/practice\">Practice</a><a href=\"/progress\">Progress</a>\n  </nav>\n</header>\n<script>\n  const toggle = document.querySelector(\".menu-toggle\");\n  const links = document.querySelector(\"#primary-links\");\n  toggle.addEventListener(\"click\", () => {\n    const expanded = toggle.getAttribute(\"aria-expanded\") === \"true\";\n    toggle.setAttribute(\"aria-expanded\", String(!expanded));\n    links.classList.toggle(\"is-open\", !expanded);\n  });\n</script>\n<style>\n.site-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem; }\n#primary-links { display:flex; gap:1rem; }\n.menu-toggle { display:none; }\n@media (max-width: 42rem) { .site-header { flex-wrap:wrap; } .menu-toggle { display:block; } #primary-links { display:none; width:100%; flex-direction:column; } #primary-links.is-open { display:flex; } }\n:focus-visible { outline:3px solid #2563eb; outline-offset:3px; }\n</style>",
+    "explanation": "The nav has a landmark label; the button exposes expanded state and controls the same nav. CSS changes the layout at a narrow width, while the same links stay in the document.",
+    "alternative": "A native details/summary disclosure can avoid custom toggle JavaScript for simple menus. Close-on-Escape and focus policy should be added if product behavior requires it.",
+    "complexity": "O(1) DOM state updates; responsive layout work is handled by CSS.",
+    "edgeCases": [
+      "Verify the initial aria-expanded value matches the hidden menu.",
+      "Test keyboard focus at both breakpoints.",
+      "If the nav is a true ARIA menu with arrow-key behavior, implement the full menu pattern rather than a plain nav list."
+    ],
+    "followUps": [
+      {
+        "question": "Why use a button instead of a clickable span?",
+        "answer": "A button has native keyboard activation, focus behavior, and an exposed interactive role."
+      },
+      {
+        "question": "What should happen when a user resizes the viewport?",
+        "answer": "The CSS should keep the navigation usable at the new width; if JavaScript also changes state, ensure hidden links and aria-expanded remain consistent."
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "id": "HTML-02",
+    "category": "HTML & CSS",
+    "title": "Create a labeled form with accessible validation feedback",
+    "difficulty": "Beginner",
+    "problem": "Build an email field and password field with native constraints and inline error associations.",
+    "inputExample": "Submit with a malformed email",
+    "expectedOutput": "Browser blocks invalid email; custom error text is programmatically associated when application validation runs.",
+    "assumptions": "Server validation remains authoritative; labels are visible rather than placeholder-only.",
+    "approach": [
+      "Use labels and matching for/id.",
+      "Use email and password types with appropriate autocomplete.",
+      "Connect error text through aria-describedby.",
+      "Keep errors textual and stateful."
+    ],
+    "solution": "<form id=\"sign-in\" novalidate>\n  <label for=\"email\">Email address</label>\n  <input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"username\" required aria-describedby=\"email-error\">\n  <p id=\"email-error\" class=\"error\" hidden>Enter a valid email address.</p>\n  <label for=\"password\">Password</label>\n  <input id=\"password\" name=\"password\" type=\"password\" autocomplete=\"current-password\" required minlength=\"8\">\n  <button type=\"submit\">Sign in</button>\n</form>\n<script>\n  const form = document.querySelector(\"#sign-in\");\n  const email = document.querySelector(\"#email\");\n  const error = document.querySelector(\"#email-error\");\n  form.addEventListener(\"submit\", (event) => {\n    if (!email.validity.valid) { event.preventDefault(); error.hidden = false; email.focus(); }\n  });\n</script>",
+    "explanation": "Visible labels name each control. The error has a stable ID referenced by aria-describedby, and native validity supports baseline checks. A production implementation should clear the message when corrected and validate on the server too.",
+    "alternative": "Use native browser validation without novalidate for simple forms, or a framework form library when errors depend on application rules.",
+    "complexity": "O(1) validation per field; independent of dataset size.",
+    "edgeCases": [
+      "Password managers need autocomplete tokens.",
+      "Error text should not rely on color alone.",
+      "Never reveal whether an account exists through a login error."
+    ],
+    "followUps": [
+      {
+        "question": "Why is client-side validation not enough?",
+        "answer": "Users can bypass browser code; the server must validate all inputs before accepting an operation."
+      },
+      {
+        "question": "Why not put the label in a placeholder?",
+        "answer": "Placeholders disappear during entry, have weaker visual contrast, and do not reliably replace an accessible name."
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "id": "HTML-03",
+    "category": "HTML & CSS",
+    "title": "Build a fluid responsive card grid",
+    "difficulty": "Beginner",
+    "problem": "Render a set of content cards that use one column on mobile and as many columns as fit on larger screens.",
+    "inputExample": "Cards with varied text lengths",
+    "expectedOutput": "Cards wrap without horizontal page overflow and preserve content order.",
+    "assumptions": "Card height follows content; no fixed pixel height.",
+    "approach": [
+      "Use CSS Grid with auto-fit and minmax.",
+      "Constrain the grid container.",
+      "Allow long content to wrap.",
+      "Check a zoomed narrow viewport."
+    ],
+    "solution": "<main class=\"content\">\n  <h1>Learning paths</h1>\n  <section class=\"card-grid\" aria-label=\"Available learning paths\">\n    <article class=\"card\"><h2>Angular</h2><p>Components, signals, routing, and forms.</p><a href=\"/angular\">Open path</a></article>\n    <article class=\"card\"><h2>JavaScript</h2><p>Language fundamentals and asynchronous behavior.</p><a href=\"/javascript\">Open path</a></article>\n    <article class=\"card\"><h2>Frontend systems</h2><p>Architecture, performance, accessibility, and delivery.</p><a href=\"/systems\">Open path</a></article>\n  </section>\n</main>\n<style>\n.content { width:min(100% - 2rem, 72rem); margin-inline:auto; }\n.card-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap:1rem; }\n.card { min-width:0; padding:1.25rem; border:1px solid #dbe3ef; border-radius:1rem; }\n.card h2 { margin-block-start:0; }\n</style>",
+    "explanation": "The min() expression prevents a card's minimum width from exceeding a very narrow container. auto-fit fills available tracks while preserving source order.",
+    "alternative": "Use auto-fill if empty tracks should remain reserved; use Flexbox for wrapping items when aligned grid tracks are not important.",
+    "complexity": "O(c) layout/rendering for c cards; no script sorting or measuring is required.",
+    "edgeCases": [
+      "Long unbroken strings need overflow-wrap.",
+      "Test text zoom and localization.",
+      "Do not use click-only article cards; retain real link semantics."
+    ],
+    "followUps": [
+      {
+        "question": "What is the difference between auto-fit and auto-fill?",
+        "answer": "Both create repeated tracks; auto-fit collapses empty tracks to distribute remaining space, while auto-fill retains them."
+      },
+      {
+        "question": "Why use min-width: 0 on a grid child?",
+        "answer": "Grid items have intrinsic minimum sizing that can otherwise force a track wider than its allocated space."
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "id": "HTML-04",
+    "category": "HTML & CSS",
+    "title": "Implement a native accessible dialog",
+    "difficulty": "Intermediate",
+    "problem": "Open and close a modal dialog, support Escape, and return focus to the opener.",
+    "inputExample": "Activate Edit profile, then press Escape",
+    "expectedOutput": "Dialog opens with focus managed by the browser and closes on Escape; opener regains focus.",
+    "assumptions": "The dialog is modal and contains a visible close button.",
+    "approach": [
+      "Use dialog.showModal().",
+      "Remember the triggering element.",
+      "Close on the close button and restore focus.",
+      "Keep a clear accessible title."
+    ],
+    "solution": "<button id=\"open-dialog\">Edit profile</button>\n<dialog id=\"profile-dialog\" aria-labelledby=\"dialog-title\">\n  <h2 id=\"dialog-title\">Edit profile</h2>\n  <p>Update your display name and save your changes.</p>\n  <button id=\"close-dialog\" type=\"button\">Close</button>\n</dialog>\n<script>\n  const dialog = document.querySelector(\"#profile-dialog\");\n  const opener = document.querySelector(\"#open-dialog\");\n  opener.addEventListener(\"click\", () => dialog.showModal());\n  document.querySelector(\"#close-dialog\").addEventListener(\"click\", () => dialog.close());\n  dialog.addEventListener(\"close\", () => opener.focus());\n</script>\n<style>\ndialog { max-width:min(34rem, calc(100vw - 2rem)); border:0; border-radius:1rem; padding:1.5rem; }\ndialog::backdrop { background:rgb(15 23 42 / 55%); }\n</style>",
+    "explanation": "A modal dialog opened with showModal participates in the browser's top layer and supports Escape dismissal. aria-labelledby provides a name. The close event restores focus to the control that opened it.",
+    "alternative": "A maintained dialog library can support complex nested overlays and older browser requirements; verify its focus-trap behavior.",
+    "complexity": "O(1) event handling per interaction.",
+    "edgeCases": [
+      "Do not open with the non-modal show() method when background interaction must be blocked.",
+      "Ensure there is a visible close action.",
+      "Test focus restoration and screen-reader naming."
+    ],
+    "followUps": [
+      {
+        "question": "Why is z-index not needed for the native modal top layer?",
+        "answer": "A modal dialog opened with showModal is placed in the browser top layer, above ordinary stacking contexts."
+      },
+      {
+        "question": "What if the dialog contains a form with method=dialog?",
+        "answer": "Submitting that form can close the dialog natively; listen for close and inspect returnValue if the caller needs the selected result."
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "id": "HTML-05",
+    "category": "HTML & CSS",
+    "title": "Create a semantic responsive data table",
+    "difficulty": "Intermediate",
+    "problem": "Present sortable-looking data in a real table that remains understandable on a narrow viewport.",
+    "inputExample": "Four-column user data",
+    "expectedOutput": "Headers remain associated with their cells; on small screens the table can scroll horizontally.",
+    "assumptions": "Horizontal scrolling is acceptable and announced with a labeled wrapper.",
+    "approach": [
+      "Use table, caption, thead, tbody, and scoped headers.",
+      "Wrap the table in an overflow container.",
+      "Do not convert table rows to display:block without preserving semantics."
+    ],
+    "solution": "<div class=\"table-scroll\" role=\"region\" aria-label=\"Team members\" tabindex=\"0\">\n  <table>\n    <caption>Current team members</caption>\n    <thead><tr><th scope=\"col\">Name</th><th scope=\"col\">Role</th><th scope=\"col\">Team</th></tr></thead>\n    <tbody><tr><th scope=\"row\">Ari Lee</th><td>Frontend engineer</td><td>Platform</td></tr></tbody>\n  </table>\n</div>\n<style>\n.table-scroll { max-width:100%; overflow-x:auto; }\ntable { width:100%; border-collapse:collapse; }\nth, td { padding:.75rem; border-bottom:1px solid #cbd5e1; text-align:left; }\nth { white-space:nowrap; }\n</style>",
+    "explanation": "Column headers and row headers preserve table relationships. The labeled scroll region can receive keyboard focus so a keyboard user can scroll when content exceeds the viewport.",
+    "alternative": "For a card transformation, repeat each field label in the mobile presentation and retain a coherent reading order.",
+    "complexity": "O(r × c) browser table layout for r rows and c columns.",
+    "edgeCases": [
+      "Include a caption for context.",
+      "Do not use a table for page layout.",
+      "Test zoom and keyboard horizontal scrolling."
+    ],
+    "followUps": [
+      {
+        "question": "When should data be a table?",
+        "answer": "Use a table when row/column relationships convey meaningful tabular data; use lists or cards for independent content items."
+      },
+      {
+        "question": "Why scope=col and scope=row?",
+        "answer": "They explicitly associate header cells with columns or rows, helping assistive technology identify cell context."
+      }
+    ]
+  },
+  {
+    "number": 16,
+    "id": "HTML-06",
+    "category": "HTML & CSS",
+    "title": "Build an accessible details dropdown",
+    "difficulty": "Beginner",
+    "problem": "Create a compact disclosure of secondary account links without custom JavaScript.",
+    "inputExample": "Keyboard activate Account options",
+    "expectedOutput": "The summary toggles links and exposes open/closed state natively.",
+    "assumptions": "The content is a simple disclosure, not a composite ARIA menu.",
+    "approach": [
+      "Use details and summary.",
+      "Keep the summary's text meaningful.",
+      "Style focus and open state.",
+      "Use actual links for navigation."
+    ],
+    "solution": "<details class=\"account-disclosure\">\n  <summary>Account options</summary>\n  <nav aria-label=\"Account options\">\n    <a href=\"/profile\">Profile</a>\n    <a href=\"/settings\">Settings</a>\n    <a href=\"/sign-out\">Sign out</a>\n  </nav>\n</details>\n<style>\n.account-disclosure { width:max-content; }\n.account-disclosure nav { display:grid; gap:.5rem; padding:.75rem; border:1px solid #cbd5e1; }\nsummary { cursor:pointer; padding:.5rem; }\nsummary:focus-visible, a:focus-visible { outline:3px solid #2563eb; }\n</style>",
+    "explanation": "The browser provides disclosure state and keyboard activation. A labeled nav identifies the group of links; no custom event handler is needed.",
+    "alternative": "Use a full menu-button pattern only when the interaction requires menu semantics, arrow-key navigation, and managed focus.",
+    "complexity": "O(1) interaction state managed by the browser.",
+    "edgeCases": [
+      "Avoid nested interactive controls inside summary.",
+      "Keep the summary label visible.",
+      "Test supported browser behavior and expanded state announcement."
+    ],
+    "followUps": [
+      {
+        "question": "Why not use role=menu on this list?",
+        "answer": "ARIA menu implies a specialized keyboard interaction model. Ordinary navigation links are better represented by nav and links."
+      },
+      {
+        "question": "How can the disclosure close after choosing a link?",
+        "answer": "Navigation naturally replaces the page; for client-side routing, close the details element through a small route event handler if needed."
+      }
+    ]
+  },
+  {
+    "number": 17,
+    "id": "HTML-07",
+    "category": "HTML & CSS",
+    "title": "Compose a two-column dashboard that collapses cleanly",
+    "difficulty": "Intermediate",
+    "problem": "Create a main content column and a narrow summary panel that stack on mobile.",
+    "inputExample": "Desktop and 375 px viewport",
+    "expectedOutput": "No horizontal overflow; DOM reading order remains content then summary.",
+    "assumptions": "The side panel is supplementary, not required to understand the main content.",
+    "approach": [
+      "Use CSS Grid with minmax(0,1fr).",
+      "Set a content-driven breakpoint.",
+      "Preserve source reading order.",
+      "Allow intrinsic height."
+    ],
+    "solution": "<main class=\"dashboard\">\n  <section aria-labelledby=\"activity-title\"><h1 id=\"activity-title\">Activity</h1><p>Recent work appears here.</p></section>\n  <aside aria-labelledby=\"summary-title\"><h2 id=\"summary-title\">Summary</h2><p>Three tasks due this week.</p></aside>\n</main>\n<style>\n.dashboard { display:grid; grid-template-columns:minmax(0, 1fr) 18rem; gap:1.5rem; width:min(100% - 2rem, 76rem); margin:2rem auto; }\n.dashboard > * { min-width:0; }\n@media (max-width:50rem) { .dashboard { grid-template-columns:1fr; } }\n</style>",
+    "explanation": "The semantic aside is supplementary, and the grid collapses at a content-width breakpoint. min-width:0 prevents long content from expanding a track beyond the available space.",
+    "alternative": "Use a container query when this layout is embedded in a resizable component rather than responding to the whole viewport.",
+    "complexity": "O(1) layout rule; no JavaScript resize listener.",
+    "edgeCases": [
+      "Check source order with CSS disabled.",
+      "Use minmax to avoid min-content overflow.",
+      "Do not hide the summary at mobile unless it is truly optional."
+    ],
+    "followUps": [
+      {
+        "question": "Why not use absolute positioning for the sidebar?",
+        "answer": "Grid expresses the relationship between columns, adapts to content, and avoids overlap when text grows."
+      },
+      {
+        "question": "When is an aside appropriate?",
+        "answer": "Use aside for content tangentially related to its surrounding section; use a normal section for required primary content."
+      }
+    ]
+  },
+  {
+    "number": 18,
+    "id": "HTML-08",
+    "category": "HTML & CSS",
+    "title": "Add reduced-motion-aware interaction feedback",
+    "difficulty": "Intermediate",
+    "problem": "Animate a card hover/focus affordance while respecting users who request reduced motion.",
+    "inputExample": "Pointer hover, keyboard focus, reduced-motion preference",
+    "expectedOutput": "Hover/focus feedback is visible; motion is removed for reduced-motion users.",
+    "assumptions": "The transformation is decorative and does not carry essential information.",
+    "approach": [
+      "Use transform and opacity for the effect.",
+      "Provide focus-visible parity.",
+      "Override transition under prefers-reduced-motion."
+    ],
+    "solution": ".feature-card { transition: transform 160ms ease, box-shadow 160ms ease; }\n.feature-card:hover, .feature-card:focus-within { transform: translateY(-2px); box-shadow: 0 10px 24px rgb(15 23 42 / 12%); }\n@media (prefers-reduced-motion: reduce) {\n  .feature-card { transition: none; }\n  .feature-card:hover, .feature-card:focus-within { transform: none; }\n}\n<a class=\"feature-card\" href=\"/path\"><strong>Angular practice</strong><span>Continue learning</span></a>",
+    "explanation": "The card has equivalent pointer and keyboard feedback, while the media query removes motion without removing the visible state change.",
+    "alternative": "Use a focus outline or border change instead of movement when motion itself is unnecessary.",
+    "complexity": "O(1) browser style update per interaction.",
+    "edgeCases": [
+      "Do not use motion as the only focus cue.",
+      "Test OS-level reduced-motion settings.",
+      "Ensure card text remains readable in every state."
+    ],
+    "followUps": [
+      {
+        "question": "Why animate transform instead of top?",
+        "answer": "Transform generally avoids triggering layout and can be composited efficiently, though profiling still matters."
+      },
+      {
+        "question": "Should reduced motion remove all feedback?",
+        "answer": "No. Remove or reduce movement while retaining a clear non-motion focus/hover indicator."
+      }
+    ]
+  },
+  {
+    "number": 19,
+    "id": "ANG-01",
+    "category": "Angular",
+    "title": "Build a standalone child component with typed inputs and output",
+    "difficulty": "Intermediate",
+    "problem": "Create a reusable save button that receives a label and emits a save event without owning application state.",
+    "inputExample": "Parent binds label and handles saved",
+    "expectedOutput": "Click emits one typed event; child does not call a service.",
+    "assumptions": "Modern Angular signal input/output APIs are available.",
+    "approach": [
+      "Declare standalone metadata.",
+      "Expose input and output contracts.",
+      "Render a real button.",
+      "Bind the parent handler."
+    ],
+    "solution": "// save-button.component.ts\nimport { Component, input, output } from \"@angular/core\";\n@Component({\n  selector: \"app-save-button\", standalone: true,\n  template: '<button type=\"button\" (click)=\"saved.emit()\">Save {{ label() }}</button>',\n})\nexport class SaveButtonComponent {\n  label = input(\"changes\");\n  saved = output<void>();\n}\n\n// parent template: <app-save-button label=\"profile\" (saved)=\"saveProfile()\" />",
+    "explanation": "The child owns only its presentation contract. The parent controls the action and data, which keeps the component reusable and testable.",
+    "alternative": "Decorator-based @Input/@Output remains valid in many existing applications; use the style consistent with the project's Angular version and conventions.",
+    "complexity": "O(1) per click.",
+    "edgeCases": [
+      "Use type=button to avoid accidental form submission.",
+      "Do not mutate a parent-owned input.",
+      "Test accessible name and emitted event."
+    ],
+    "followUps": [
+      {
+        "question": "When should model() be used instead?",
+        "answer": "Use a model input only when a value is intentionally editable with paired two-way binding; otherwise explicit input/output keeps ownership clear."
+      },
+      {
+        "question": "How would you test this component?",
+        "answer": "Render it with TestBed, query the button by role/name, click it, and assert the output event or parent callback."
+      }
+    ]
+  },
+  {
+    "number": 20,
+    "id": "ANG-02",
+    "category": "Angular",
+    "title": "Implement a debounced search with switchMap",
+    "difficulty": "Intermediate",
+    "problem": "Search an API as the user types while ensuring an older response cannot replace the newest query.",
+    "inputExample": "term: \"ang\" then \"angular\" quickly",
+    "expectedOutput": "only the latest query result is rendered",
+    "assumptions": "API returns Observable<Result[]> and the component is destroyed safely.",
+    "approach": [
+      "Use a non-null FormControl.",
+      "Start with the initial value.",
+      "Trim, debounce, and distinct-check.",
+      "switchMap into the API request and bind with AsyncPipe."
+    ],
+    "solution": "// search.component.ts\nimport { Component, inject } from \"@angular/core\";\nimport { AsyncPipe } from \"@angular/common\";\nimport { FormControl, ReactiveFormsModule } from \"@angular/forms\";\nimport { debounceTime, distinctUntilChanged, map, startWith, switchMap } from \"rxjs\";\n@Component({\n  standalone: true, imports: [AsyncPipe, ReactiveFormsModule],\n  template: '<input [formControl]=\"query\" aria-label=\"Search\"><ul>@for (item of (results$ | async) ?? []; track item.id) { <li>{{ item.name }}</li> }</ul>',\n})\nexport class SearchComponent {\n  private api = inject(SearchApi);\n  query = new FormControl(\"\", { nonNullable: true });\n  results$ = this.query.valueChanges.pipe(\n    startWith(this.query.value), map((term) => term.trim()),\n    debounceTime(250), distinctUntilChanged(),\n    switchMap((term) => this.api.search(term)),\n  );\n}\n// SearchApi.search(term) returns Observable<Result[]>",
+    "explanation": "AsyncPipe owns the subscription. switchMap unsubscribes from the previous client request when a new normalized query arrives, so stale results do not win.",
+    "alternative": "Use a discriminated view model stream for loading, empty, and error states instead of displaying only results.",
+    "complexity": "O(1) pipeline work per emitted term plus the API cost; only the latest inner subscription is retained.",
+    "edgeCases": [
+      "An empty query should have an explicit policy.",
+      "Handle API errors inside the inner stream if later keystrokes must continue working.",
+      "Avoid manually subscribing in the component when AsyncPipe is sufficient."
+    ],
+    "followUps": [
+      {
+        "question": "Why not mergeMap?",
+        "answer": "mergeMap permits overlapping requests and can emit an older response after a newer one; switchMap expresses latest-query-wins behavior."
+      },
+      {
+        "question": "What happens if the API errors?",
+        "answer": "An uncaught inner error terminates the outer stream. Catch inside switchMap and return a view-model error or an empty fallback so later input can continue."
+      }
+    ]
+  },
+  {
+    "number": 21,
+    "id": "ANG-03",
+    "category": "Angular",
+    "title": "Create a typed reactive registration form",
+    "difficulty": "Intermediate",
+    "problem": "Build a standalone form with required email, password length, and matching-password validation.",
+    "inputExample": "email=user@example.com, password=abc, confirm=abc",
+    "expectedOutput": "valid form after email and password satisfy constraints",
+    "assumptions": "The cross-field validator is attached to the group and password values are never logged.",
+    "approach": [
+      "Use a typed FormGroup.",
+      "Attach built-in validators.",
+      "Add a group validator for matching values.",
+      "Show errors after touch or submit."
+    ],
+    "solution": "// registration.component.ts\nimport { AbstractControl, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from \"@angular/forms\";\nconst passwordsMatch: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {\n  const group = control as FormGroup<{ password: FormControl<string>; confirm: FormControl<string> }>;\n  return group.controls.password.value === group.controls.confirm.value ? null : { passwordsMismatch: true };\n};\nexport class RegistrationComponent {\n  form = new FormGroup({\n    email: new FormControl(\"\", { nonNullable: true, validators: [Validators.required, Validators.email] }),\n    password: new FormControl(\"\", { nonNullable: true, validators: [Validators.required, Validators.minLength(8)] }),\n    confirm: new FormControl(\"\", { nonNullable: true, validators: [Validators.required] }),\n  }, { validators: passwordsMatch });\n}",
+    "explanation": "The group validator compares sibling controls and returns a keyed error or null. Each control has a non-null string value and focused built-in validation.",
+    "alternative": "A typed FormBuilder can shorten construction; an async server rule should be an AsyncValidatorFn with cancellation/debounce policy.",
+    "complexity": "O(1) validation per change for these fixed controls.",
+    "edgeCases": [
+      "Use autocomplete=email, new-password in the template.",
+      "Do not expose password values in logs.",
+      "Show group errors with an accessible description."
+    ],
+    "followUps": [
+      {
+        "question": "Why place matching validation on the group?",
+        "answer": "The rule depends on two sibling values, so the group is the natural owner of that cross-field constraint."
+      },
+      {
+        "question": "How can the error appear after either field changes?",
+        "answer": "The group revalidates when its child values change; display the group error when the relevant controls are touched or submit has been attempted."
+      }
+    ]
+  },
+  {
+    "number": 22,
+    "id": "ANG-04",
+    "category": "Angular",
+    "title": "Write a functional authentication route guard",
+    "difficulty": "Intermediate",
+    "problem": "Allow navigation when a session exists; otherwise return a redirect UrlTree to sign-in with a safe return path.",
+    "inputExample": "Navigate to /reports while signed out",
+    "expectedOutput": "Navigation redirects to /sign-in?returnUrl=/reports",
+    "assumptions": "The API still enforces authorization; returnUrl is validated before redirecting back.",
+    "approach": [
+      "Use CanActivateFn.",
+      "Inject the session service in the guard context.",
+      "Return true or a UrlTree.",
+      "Avoid starting navigation imperatively from the guard."
+    ],
+    "solution": "// auth.guard.ts\nimport { inject } from \"@angular/core\";\nimport { CanActivateFn, Router } from \"@angular/router\";\nexport const authGuard: CanActivateFn = (route, state) => {\n  const session = inject(SessionService);\n  const router = inject(Router);\n  if (session.isAuthenticated()) return true;\n  return router.createUrlTree([\"/sign-in\"], { queryParams: { returnUrl: state.url } });\n};",
+    "explanation": "The guard returns a decision to the router instead of racing a manual navigate call. Return URL handling must later restrict destinations to allowed local paths.",
+    "alternative": "A CanMatch guard can prevent a lazy route from matching at all; choose the guard type based on route activation versus matching needs.",
+    "complexity": "O(1) local session check, excluding any asynchronous session validation.",
+    "edgeCases": [
+      "Direct API calls still require server authorization.",
+      "Validate returnUrl to prevent open redirects.",
+      "Test signed-in, signed-out, and expired-session paths."
+    ],
+    "followUps": [
+      {
+        "question": "Is a route guard a security boundary?",
+        "answer": "No. Users can call APIs directly or alter client code; every protected backend operation must enforce authorization."
+      },
+      {
+        "question": "Why return UrlTree rather than call navigate?",
+        "answer": "The router can cancel the current navigation and process the redirect as one coordinated navigation, avoiding competing transitions."
+      }
+    ]
+  },
+  {
+    "number": 23,
+    "id": "ANG-05",
+    "category": "Angular",
+    "title": "Add a safe functional bearer-token interceptor",
+    "difficulty": "Intermediate",
+    "problem": "Attach an access token only to requests going to the configured trusted API origin.",
+    "inputExample": "GET https://api.example.test/v1/items",
+    "expectedOutput": "Authorization header is added only for the trusted API origin",
+    "assumptions": "The token service is injected in an interceptor context; server-side API authorization remains authoritative.",
+    "approach": [
+      "Parse the target URL.",
+      "Compare its origin with configured API origin.",
+      "Clone the request only for a matching origin.",
+      "Pass all other requests unchanged."
+    ],
+    "solution": "// auth.interceptor.ts\nimport { inject } from \"@angular/core\";\nimport { HttpInterceptorFn } from \"@angular/common/http\";\nexport const authInterceptor: HttpInterceptorFn = (request, next) => {\n  const session = inject(SessionService);\n  const apiOrigin = inject(API_ORIGIN);\n  const target = new URL(request.url, globalThis.location?.origin ?? apiOrigin);\n  const token = session.accessToken();\n  if (!token || target.origin !== apiOrigin) return next(request);\n  return next(request.clone({ setHeaders: { Authorization: \"Bearer \" + token } }));\n};",
+    "explanation": "The URL comparison prevents credential attachment to arbitrary absolute URLs. In SSR, supply an explicit application origin rather than relying on browser location; never log the token.",
+    "alternative": "For complex deployments, compare a configured base URL and path prefix, not only origin. Use a server-managed session where it best fits the threat model.",
+    "complexity": "O(1) URL and header processing per request.",
+    "edgeCases": [
+      "Do not attach tokens to third-party asset requests.",
+      "Account for SSR where location may not exist.",
+      "Test relative, absolute, same-origin, and untrusted requests."
+    ],
+    "followUps": [
+      {
+        "question": "Why clone the HttpRequest?",
+        "answer": "Angular HttpRequest is immutable; clone creates a modified request while preserving the original for the interceptor chain."
+      },
+      {
+        "question": "Does a bearer token in the browser remain secret?",
+        "answer": "No browser-delivered credential can be hidden from the running client. Protect it with short lifetimes, origin restrictions, server policy, and an appropriate session design."
+      }
+    ]
+  },
+  {
+    "number": 24,
+    "id": "ANG-06",
+    "category": "Angular",
+    "title": "Build signal-based client pagination",
+    "difficulty": "Intermediate",
+    "problem": "Filter a loaded array by page and page size while keeping derived page rows and count out of duplicate mutable state.",
+    "inputExample": "items=25, pageSize=10, page=1",
+    "expectedOutput": "visible rows are items 10 through 19; pageCount is 3",
+    "assumptions": "Items are already loaded; server pagination is preferred for very large datasets.",
+    "approach": [
+      "Store source items, page index, and page size as signals.",
+      "Derive count and page items with computed.",
+      "Clamp the page after a data or size change."
+    ],
+    "solution": "import { computed, signal } from \"@angular/core\";\nconst items = signal<readonly Item[]>([]);\nconst pageIndex = signal(0);\nconst pageSize = signal(10);\nconst pageCount = computed(() => Math.max(1, Math.ceil(items().length / pageSize())));\nconst visibleItems = computed(() => {\n  const start = pageIndex() * pageSize();\n  return items().slice(start, start + pageSize());\n});\nfunction nextPage() { pageIndex.update((page) => Math.min(page + 1, pageCount() - 1)); }",
+    "explanation": "Computed values derive from source signals and update when dependencies change. The page index is zero-based, and the next action is clamped to the available range.",
+    "alternative": "For a server-backed table, store query and response metadata and request the selected page rather than slicing only an already downloaded dataset.",
+    "complexity": "O(1) page math plus O(p) slicing for p visible rows.",
+    "edgeCases": [
+      "An empty result has pageCount one here to keep controls stable; another UI may use zero.",
+      "Changing page size may require resetting or remapping the page index.",
+      "Large arrays should not all be loaded into the browser."
+    ],
+    "followUps": [
+      {
+        "question": "Why use computed instead of updating visibleItems manually?",
+        "answer": "Computed avoids duplicated state and derives the view from the source values consistently."
+      },
+      {
+        "question": "When should pagination be server-side?",
+        "answer": "When the dataset is large, frequently changing, permission-scoped, or expensive to transfer and sort in the browser."
+      }
+    ]
+  },
+  {
+    "number": 25,
+    "id": "ANG-07",
+    "category": "Angular",
+    "title": "Create a host directive for focus-on-load",
+    "difficulty": "Intermediate",
+    "problem": "Build a standalone directive that optionally focuses its host after it is rendered and never touches document globally.",
+    "inputExample": "<input appAutoFocus>",
+    "expectedOutput": "The input receives focus after its host is available",
+    "assumptions": "The directive should respect an opt-out input and use an Angular-supported render/lifecycle boundary.",
+    "approach": [
+      "Inject ElementRef with the native element type.",
+      "Use a boolean input.",
+      "Focus only when enabled.",
+      "Avoid global selectors."
+    ],
+    "solution": "import { AfterViewInit, Directive, ElementRef, booleanAttribute, input } from \"@angular/core\";\n@Directive({ selector: \"[appAutoFocus]\", standalone: true })\nexport class AutoFocusDirective implements AfterViewInit {\n  enabled = input(true, { transform: booleanAttribute, alias: \"appAutoFocus\" });\n  constructor(private readonly host: ElementRef<HTMLElement>) {}\n  ngAfterViewInit() {\n    if (this.enabled()) this.host.nativeElement.focus();\n  }\n}",
+    "explanation": "The directive owns only its host and can be disabled through a boolean input. For SSR or hydration-sensitive focus, use a supported after-render callback and verify the focused element is actually available to the user.",
+    "alternative": "A component can own focus behavior when it also owns the interaction; a directive is appropriate for a reusable host behavior.",
+    "complexity": "O(1) per directive instance.",
+    "edgeCases": [
+      "Do not steal focus on every route render without user context.",
+      "Ensure the element can receive focus.",
+      "Test with keyboard and server rendering."
+    ],
+    "followUps": [
+      {
+        "question": "Why avoid document.querySelector?",
+        "answer": "A global query can select the wrong instance, bypass Angular ownership, and fail during server rendering."
+      },
+      {
+        "question": "What accessibility concern applies to autofocus?",
+        "answer": "Unexpected focus movement can disorient users; apply it only when the workflow clearly expects focus and test the announcement/context."
+      }
+    ]
+  },
+  {
+    "number": 26,
+    "id": "ANG-08",
+    "category": "Angular",
+    "title": "Write a pure pipe for a display label",
+    "difficulty": "Beginner",
+    "problem": "Convert an enum-like status code to a readable label without changing application state.",
+    "inputExample": "\"in_review\"",
+    "expectedOutput": "\"In review\"",
+    "assumptions": "Input is a non-empty snake_case string; unknown values are displayed rather than dropped.",
+    "approach": [
+      "Split on underscores.",
+      "Capitalize each segment.",
+      "Join with spaces.",
+      "Keep the transform pure."
+    ],
+    "solution": "import { Pipe, PipeTransform } from \"@angular/core\";\n@Pipe({ name: \"statusLabel\", standalone: true, pure: true })\nexport class StatusLabelPipe implements PipeTransform {\n  transform(value: string | null | undefined): string {\n    if (!value) return \"\";\n    return value.split(\"_\").filter(Boolean)\n      .map((part) => part[0].toUpperCase() + part.slice(1))\n      .join(\" \");\n  }\n}",
+    "explanation": "The transform is deterministic and has no side effects, so Angular can treat it as a pure presentation conversion. Empty segments are ignored and missing input yields an empty label.",
+    "alternative": "Use an explicit translation catalog for localized status names instead of generating English labels from identifiers.",
+    "complexity": "O(n) time and O(n) temporary space for n input characters.",
+    "edgeCases": [
+      "Null/undefined produces an empty string.",
+      "Consecutive underscores do not create empty words.",
+      "Locale-specific capitalization requires a localization policy."
+    ],
+    "followUps": [
+      {
+        "question": "When would an impure pipe be justified?",
+        "answer": "Only when a required mutable dependency cannot be expressed as an input and the repeated check cost is understood; it is usually better to model the dependency explicitly."
+      },
+      {
+        "question": "Why not call a formatter method directly from the template?",
+        "answer": "A method may run on every check and conceal expensive work; a pure pipe or computed value makes the transformation boundary clearer."
+      }
+    ]
+  },
+  {
+    "number": 27,
+    "id": "ANG-09",
+    "category": "Angular",
+    "title": "Define a lazy standalone route with a resolver",
+    "difficulty": "Intermediate",
+    "problem": "Load a project page on demand and resolve essential project data before activation.",
+    "inputExample": "Navigate to /projects/p-42",
+    "expectedOutput": "ProjectPageComponent loads and receives the resolved project",
+    "assumptions": "The resolver handles not-found and network errors through an explicit route policy.",
+    "approach": [
+      "Declare a path parameter.",
+      "Use loadComponent for the standalone page.",
+      "Resolve required data using inject().",
+      "Add a not-found/error strategy."
+    ],
+    "solution": "export const projectResolver: ResolveFn<Project> = (route) => {\n  const api = inject(ProjectApi);\n  const id = route.paramMap.get(\"projectId\");\n  if (!id) return throwError(() => new Error(\"Missing project ID\"));\n  return api.getProject(id);\n};\nexport const routes: Routes = [{\n  path: \"projects/:projectId\",\n  loadComponent: () => import(\"./project-page.component\").then((m) => m.ProjectPageComponent),\n  resolve: { project: projectResolver },\n}];",
+    "explanation": "The resolver obtains a required route resource and the lazy component chunk loads only when matched. The component reads resolved route data rather than repeating the same required request.",
+    "alternative": "Fetch optional secondary content after activation and show a route-level loading/error state if a resolver would make navigation wait too long.",
+    "complexity": "Resolver work is proportional to API latency; component code is downloaded on demand.",
+    "edgeCases": [
+      "A missing route parameter needs a deliberate failure path.",
+      "A nonterminating resolver blocks navigation.",
+      "The server must still authorize the project request."
+    ],
+    "followUps": [
+      {
+        "question": "When should data not be resolved before navigation?",
+        "answer": "Optional or slow content should often load after activation so the page can render a shell and handle partial failure."
+      },
+      {
+        "question": "Does lazy loading secure the component?",
+        "answer": "No. It only defers code transfer; APIs still require authorization and bundled code is accessible to the client."
+      }
+    ]
+  },
+  {
+    "number": 28,
+    "id": "ANG-10",
+    "category": "Angular",
+    "title": "Upload a file with progress and cleanup",
+    "difficulty": "Advanced",
+    "problem": "Send a selected file as multipart form data, expose upload progress, and revoke preview URLs when replaced or destroyed.",
+    "inputExample": "Select a PNG under the configured size limit",
+    "expectedOutput": "Progress reaches 100%, server result is displayed, preview URL is revoked",
+    "assumptions": "Server independently validates content, size, and authorization; upload uses HttpClient event reporting.",
+    "approach": [
+      "Validate size and declared type for UX.",
+      "Create FormData.",
+      "Use observe=response and reportProgress.",
+      "Revoke object URLs on replacement/destruction."
+    ],
+    "solution": "upload(file: File): Observable<HttpEvent<UploadResult>> {\n  const body = new FormData();\n  body.append(\"file\", file, file.name);\n  return this.http.post<UploadResult>(\"/api/uploads\", body, {\n    observe: \"events\", reportProgress: true,\n  });\n}\n\nfunction createPreview(file: File): string {\n  return URL.createObjectURL(file);\n}\nfunction releasePreview(url: string | null) {\n  if (url) URL.revokeObjectURL(url);\n}",
+    "explanation": "FormData creates the multipart body and HttpClient emits request, progress, and response events when the transport reports progress. Object URLs are local resources and must be released after use.",
+    "alternative": "Large files may need a resumable or signed upload protocol, server scanning, and a separate processing state.",
+    "complexity": "O(n) transfer bytes; client-side object URL allocation does not copy the file contents in the same way as a full in-memory buffer.",
+    "edgeCases": [
+      "Never trust the filename or MIME type as a security check.",
+      "Do not set multipart Content-Type manually; the browser must add the boundary.",
+      "Handle cancellation and server-side processing after transfer."
+    ],
+    "followUps": [
+      {
+        "question": "Why not set Content-Type to multipart/form-data manually?",
+        "answer": "The browser must include the generated multipart boundary parameter; setting the header manually can omit it and make the request unparsable."
+      },
+      {
+        "question": "Does 100% upload progress mean the file is safe?",
+        "answer": "No. It means bytes were sent; the server may still validate, scan, and process the file."
+      }
+    ]
+  },
+  {
+    "number": 29,
+    "id": "ANG-11",
+    "category": "Angular",
+    "title": "Implement a custom async uniqueness validator",
+    "difficulty": "Advanced",
+    "problem": "Validate a username asynchronously while avoiding noisy checks for blank or locally invalid values.",
+    "inputExample": "username \"prep-master\"",
+    "expectedOutput": "valid when API reports available",
+    "assumptions": "Username API is cancellable or returns an observable; server enforces uniqueness at save time.",
+    "approach": [
+      "Check synchronous validators first.",
+      "Normalize input according to the API contract.",
+      "Return an observable of null or an error map.",
+      "Use a debounce/cancellation policy if needed."
+    ],
+    "solution": "function usernameAvailable(api: AccountApi): AsyncValidatorFn {\n  return (control) => {\n    const username = String(control.value ?? \"\").trim();\n    if (!username) return of(null);\n    return timer(250).pipe(\n      switchMap(() => api.isUsernameAvailable(username)),\n      map((available) => available ? null : { usernameTaken: true }),\n      catchError(() => of({ usernameCheckUnavailable: true })),\n      take(1),\n    );\n  };\n}",
+    "explanation": "The validator returns a finite observable and maps availability into Angular's null-or-error contract. The form framework can unsubscribe from obsolete validation work when the value changes.",
+    "alternative": "A backend may instead expose an endpoint that provides availability hints; a uniqueness check is still subject to a race and must be enforced on final submit.",
+    "complexity": "O(request latency) per completed validation; debounce reduces request volume.",
+    "edgeCases": [
+      "Handle API failure distinctly from usernameTaken.",
+      "Normalize case consistently with the server.",
+      "The save endpoint must enforce uniqueness atomically."
+    ],
+    "followUps": [
+      {
+        "question": "Why should the server validate uniqueness again?",
+        "answer": "Two clients can check the same available name concurrently; only the server can enforce uniqueness at the commit boundary."
+      },
+      {
+        "question": "How do you avoid a request for locally invalid values?",
+        "answer": "Attach synchronous validators and let Angular run async validators only after synchronous validation passes; the validator can also return of(null) for an empty value when appropriate."
+      }
+    ]
+  },
+  {
+    "number": 30,
+    "id": "ANG-12",
+    "category": "Angular",
+    "title": "Model an API view with a discriminated signal state",
+    "difficulty": "Intermediate",
+    "problem": "Represent loading, ready, empty, and error states without contradictory booleans.",
+    "inputExample": "Load a list request",
+    "expectedOutput": "UI renders exactly one state branch",
+    "assumptions": "The API service returns Observable<readonly Item[]>; retry is explicit.",
+    "approach": [
+      "Define a discriminated union.",
+      "Store it in one signal.",
+      "Set loading before request.",
+      "Use finalize/error handling without stale state."
+    ],
+    "solution": "type ViewState<T> =\n  | { kind: \"loading\" }\n  | { kind: \"ready\"; data: readonly T[] }\n  | { kind: \"error\"; message: string };\nreadonly state = signal<ViewState<Item>>({ kind: \"loading\" });\nload() {\n  this.state.set({ kind: \"loading\" });\n  this.api.list().pipe(takeUntilDestroyed()).subscribe({\n    next: (items) => this.state.set({ kind: \"ready\", data: items }),\n    error: () => this.state.set({ kind: \"error\", message: \"Items could not be loaded.\" }),\n  });\n}",
+    "explanation": "One discriminant prevents impossible combinations such as loading and error being true at the same time. The template can switch on kind and show a retry action for the error case.",
+    "alternative": "Use a stream view model with AsyncPipe when the request is naturally one-shot and template-owned; the signal form is convenient when imperative feature actions own state.",
+    "complexity": "O(1) state transitions plus the API processing cost.",
+    "edgeCases": [
+      "An empty ready array may need a distinct empty state in the template.",
+      "Prevent stale request responses if repeated loads can overlap.",
+      "Do not expose raw server error details to users."
+    ],
+    "followUps": [
+      {
+        "question": "How would you prevent an older request overwriting a newer one?",
+        "answer": "Use switchMap in a request stream or attach a request ID and ignore responses that are no longer current."
+      },
+      {
+        "question": "Why not use three booleans?",
+        "answer": "Independent booleans permit contradictory states and make template branches harder to reason about; a discriminated union encodes the valid alternatives."
+      }
+    ]
+  }
+]

@@ -1,0 +1,563 @@
+{
+  "project": "Preparation Master",
+  "generatedAt": "2026-12-09T15:35:39.778Z",
+  "overall": "passed",
+  "questionCount": 1685,
+  "categoryCount": 33,
+  "difficultyDistribution": {
+    "Beginner": 562,
+    "Intermediate": 562,
+    "Advanced": 561
+  },
+  "codingExerciseCount": 30,
+  "followUpCount": 5055,
+  "outputQuestionCount": 51,
+  "pdfCount": 54,
+  "pdfVolumeCount": 17,
+  "categoryPdfCount": 33,
+  "checks": [
+    {
+      "check": "exactly-1685-questions",
+      "expected": 1685,
+      "actual": 1685,
+      "passed": true
+    },
+    {
+      "check": "continuous-q1-through-q1685",
+      "expected": "Q1-Q1685 with no gaps",
+      "actual": "Q1-Q1685",
+      "passed": true
+    },
+    {
+      "check": "unique-question-ids",
+      "expected": 1685,
+      "actual": 1685,
+      "passed": true
+    },
+    {
+      "check": "unique-question-text",
+      "expected": 1685,
+      "actual": 1685,
+      "passed": true
+    },
+    {
+      "check": "all-questions-have-category-and-difficulty",
+      "expected": 1685,
+      "actual": 1685,
+      "passed": true
+    },
+    {
+      "check": "all-answers-populated",
+      "expected": 1685,
+      "actual": 1685,
+      "passed": true
+    },
+    {
+      "check": "all-applicable-questions-have-code",
+      "expected": 1583,
+      "actual": 1583,
+      "passed": true
+    },
+    {
+      "check": "follow-ups-have-answers",
+      "expected": 5055,
+      "actual": 5055,
+      "passed": true
+    },
+    {
+      "check": "output-questions-have-code-output-and-trace",
+      "expected": 51,
+      "actual": 51,
+      "passed": true
+    },
+    {
+      "check": "all-exercises-have-solutions-and-follow-up-answers",
+      "expected": 30,
+      "actual": 30,
+      "passed": true
+    },
+    {
+      "check": "no-placeholder-content",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "check": "category-allocation-sums-to-1685",
+      "expected": 1685,
+      "actual": 1685,
+      "passed": true
+    },
+    {
+      "check": "volume-pdfs-cover-continuous-question-ranges",
+      "expected": 1685,
+      "actual": 1685,
+      "passed": true
+    },
+    {
+      "check": "category-pdfs-cover-all-categories",
+      "expected": 33,
+      "actual": 33,
+      "passed": true
+    },
+    {
+      "check": "pdf-files-have-pdf-signatures",
+      "expected": 54,
+      "actual": 54,
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "The generated question entries are authored from the topic-specific content catalog and standardized answer lenses; candidates should adapt project and HR responses to their own verified experience.",
+    "PDF files use the same structured question and exercise data as the website; browser-specific PDF rendering depends on the viewer installed by the user's browser."
+  ],
+  "generatedArtifacts": {
+    "questionJson": "/downloads/questions.json",
+    "categoryJson": "/downloads/categories.json",
+    "exerciseJson": "/downloads/exercises.json",
+    "questionIndex": "/downloads/question-index.json",
+    "contentCoverage": "/downloads/content-coverage.json",
+    "validationReport": "/downloads/validation-report.json",
+    "readme": "/downloads/README.md",
+    "sourceProjectZip": "/downloads/preparation-master-source.zip",
+    "pdfBundleZip": "/downloads/complete-pdf-bundle.zip",
+    "pdfs": [
+      {
+        "title": "Preparation Master - Volume 01",
+        "url": "/pdfs/volume-01.pdf",
+        "kind": "volume",
+        "questionRange": "Q1-Q100",
+        "questionCount": 100,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Volume 02",
+        "url": "/pdfs/volume-02.pdf",
+        "kind": "volume",
+        "questionRange": "Q101-Q200",
+        "questionCount": 100,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Volume 03",
+        "url": "/pdfs/volume-03.pdf",
+        "kind": "volume",
+        "questionRange": "Q201-Q300",
+        "questionCount": 100,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Volume 04",
+        "url": "/pdfs/volume-04.pdf",
+        "kind": "volume",
+        "questionRange": "Q301-Q400",
+        "questionCount": 100,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Volume 05",
+        "url": "/pdfs/volume-05.pdf",
+        "kind": "volume",
+        "questionRange": "Q401-Q500",
+        "questionCount": 100,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Volume 06",
+        "url": "/pdfs/volume-06.pdf",
+        "kind": "volume",
+        "questionRange": "Q501-Q600",
+        "questionCount": 100,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Volume 07",
+        "url": "/pdfs/volume-07.pdf",
+        "kind": "volume",
+        "questionRange": "Q601-Q700",
+        "questionCount": 100,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Volume 08",
+        "url": "/pdfs/volume-08.pdf",
+        "kind": "volume",
+        "questionRange": "Q701-Q800",
+        "questionCount": 100,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Volume 09",
+        "url": "/pdfs/volume-09.pdf",
+        "kind": "volume",
+        "questionRange": "Q801-Q900",
+        "questionCount": 100,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Volume 10",
+        "url": "/pdfs/volume-10.pdf",
+        "kind": "volume",
+        "questionRange": "Q901-Q1000",
+        "questionCount": 100,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Volume 11",
+        "url": "/pdfs/volume-11.pdf",
+        "kind": "volume",
+        "questionRange": "Q1001-Q1100",
+        "questionCount": 100,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Volume 12",
+        "url": "/pdfs/volume-12.pdf",
+        "kind": "volume",
+        "questionRange": "Q1101-Q1200",
+        "questionCount": 100,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Volume 13",
+        "url": "/pdfs/volume-13.pdf",
+        "kind": "volume",
+        "questionRange": "Q1201-Q1300",
+        "questionCount": 100,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Volume 14",
+        "url": "/pdfs/volume-14.pdf",
+        "kind": "volume",
+        "questionRange": "Q1301-Q1400",
+        "questionCount": 100,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Volume 15",
+        "url": "/pdfs/volume-15.pdf",
+        "kind": "volume",
+        "questionRange": "Q1401-Q1500",
+        "questionCount": 100,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Volume 16",
+        "url": "/pdfs/volume-16.pdf",
+        "kind": "volume",
+        "questionRange": "Q1501-Q1600",
+        "questionCount": 100,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Volume 17",
+        "url": "/pdfs/volume-17.pdf",
+        "kind": "volume",
+        "questionRange": "Q1601-Q1685",
+        "questionCount": 85,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - HTML5 & Browser Foundations",
+        "url": "/pdfs/category-html-browser.pdf",
+        "kind": "category",
+        "questionRange": "Q1-Q52",
+        "questionCount": 52,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - CSS Layout, Responsive Design & Architecture",
+        "url": "/pdfs/category-css-layout.pdf",
+        "kind": "category",
+        "questionRange": "Q53-Q104",
+        "questionCount": 52,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - JavaScript Fundamentals",
+        "url": "/pdfs/category-js-fundamentals.pdf",
+        "kind": "category",
+        "questionRange": "Q105-Q155",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Advanced JavaScript & Asynchronous Programming",
+        "url": "/pdfs/category-js-advanced.pdf",
+        "kind": "category",
+        "questionRange": "Q156-Q206",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - JavaScript Output & Execution Puzzles",
+        "url": "/pdfs/category-js-output.pdf",
+        "kind": "category",
+        "questionRange": "Q207-Q257",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - TypeScript & Type-System Design",
+        "url": "/pdfs/category-typescript.pdf",
+        "kind": "category",
+        "questionRange": "Q258-Q308",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Angular Architecture, Components & Templates",
+        "url": "/pdfs/category-angular-core.pdf",
+        "kind": "category",
+        "questionRange": "Q309-Q359",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Angular Directives, Control Flow & Pipes",
+        "url": "/pdfs/category-angular-directives-pipes.pdf",
+        "kind": "category",
+        "questionRange": "Q360-Q410",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Angular Services & Dependency Injection",
+        "url": "/pdfs/category-angular-di.pdf",
+        "kind": "category",
+        "questionRange": "Q411-Q461",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Angular Routing & Navigation",
+        "url": "/pdfs/category-angular-routing.pdf",
+        "kind": "category",
+        "questionRange": "Q462-Q512",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Angular Forms & Validation",
+        "url": "/pdfs/category-angular-forms.pdf",
+        "kind": "category",
+        "questionRange": "Q513-Q563",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - RxJS & Reactive Streams",
+        "url": "/pdfs/category-rxjs.pdf",
+        "kind": "category",
+        "questionRange": "Q564-Q614",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - HTTP, APIs & Data Integration",
+        "url": "/pdfs/category-http-api.pdf",
+        "kind": "category",
+        "questionRange": "Q615-Q665",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Change Detection & Angular Internals",
+        "url": "/pdfs/category-change-detection.pdf",
+        "kind": "category",
+        "questionRange": "Q666-Q716",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Angular Signals & Reactive Interop",
+        "url": "/pdfs/category-signals.pdf",
+        "kind": "category",
+        "questionRange": "Q717-Q767",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - State Management & NgRx",
+        "url": "/pdfs/category-state-management.pdf",
+        "kind": "category",
+        "questionRange": "Q768-Q818",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Angular & Frontend Performance",
+        "url": "/pdfs/category-performance.pdf",
+        "kind": "category",
+        "questionRange": "Q819-Q869",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Angular & Frontend Security",
+        "url": "/pdfs/category-security.pdf",
+        "kind": "category",
+        "questionRange": "Q870-Q920",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Angular Testing & Quality Engineering",
+        "url": "/pdfs/category-testing.pdf",
+        "kind": "category",
+        "questionRange": "Q921-Q971",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - SSR, Hydration & Rendering Strategies",
+        "url": "/pdfs/category-ssr-hydration.pdf",
+        "kind": "category",
+        "questionRange": "Q972-Q1022",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Frontend Architecture & Design Patterns",
+        "url": "/pdfs/category-architecture.pdf",
+        "kind": "category",
+        "questionRange": "Q1023-Q1073",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Angular Ecosystem, Material, PWA & Monorepos",
+        "url": "/pdfs/category-ecosystem.pdf",
+        "kind": "category",
+        "questionRange": "Q1074-Q1124",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - AngularJS Migration & Version Upgrades",
+        "url": "/pdfs/category-migration.pdf",
+        "kind": "category",
+        "questionRange": "Q1125-Q1175",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - JavaScript Coding Practice",
+        "url": "/pdfs/category-js-coding.pdf",
+        "kind": "category",
+        "questionRange": "Q1176-Q1226",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - HTML & CSS Practical UI Exercises",
+        "url": "/pdfs/category-html-css-practice.pdf",
+        "kind": "category",
+        "questionRange": "Q1227-Q1277",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Angular Coding Practice",
+        "url": "/pdfs/category-angular-coding.pdf",
+        "kind": "category",
+        "questionRange": "Q1278-Q1328",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Angular & Frontend Debugging",
+        "url": "/pdfs/category-debugging.pdf",
+        "kind": "category",
+        "questionRange": "Q1329-Q1379",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Real-World Frontend & Angular Scenarios",
+        "url": "/pdfs/category-scenarios.pdf",
+        "kind": "category",
+        "questionRange": "Q1380-Q1430",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Frontend System Design",
+        "url": "/pdfs/category-system-design.pdf",
+        "kind": "category",
+        "questionRange": "Q1431-Q1481",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Git, CI/CD & Engineering Workflow",
+        "url": "/pdfs/category-git-cicd.pdf",
+        "kind": "category",
+        "questionRange": "Q1482-Q1532",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Project & Experience Interview Questions",
+        "url": "/pdfs/category-project-experience.pdf",
+        "kind": "category",
+        "questionRange": "Q1533-Q1583",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - HR, Behavioral & Managerial Questions",
+        "url": "/pdfs/category-hr-managerial.pdf",
+        "kind": "category",
+        "questionRange": "Q1584-Q1634",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Preparation Master - Rare, Tricky & Advanced Interview Questions",
+        "url": "/pdfs/category-advanced-rare.pdf",
+        "kind": "category",
+        "questionRange": "Q1635-Q1685",
+        "questionCount": 51,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Coding Exercises & Complete Solutions",
+        "url": "/pdfs/coding-exercises-solutions.pdf",
+        "kind": "exercises",
+        "questionRange": "Exercises JS-01 to ANG-12",
+        "questionCount": 0,
+        "exerciseCount": 30
+      },
+      {
+        "title": "Quick Revision Guide",
+        "url": "/pdfs/quick-revision-guide.pdf",
+        "kind": "revision",
+        "questionRange": "Q1-Q1685",
+        "questionCount": 1685,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Interview Follow-ups & Answers",
+        "url": "/pdfs/interview-follow-ups.pdf",
+        "kind": "followups",
+        "questionRange": "Q1-Q1685",
+        "questionCount": 1685,
+        "exerciseCount": 0
+      },
+      {
+        "title": "Practical Scenarios",
+        "url": "/pdfs/practical-scenarios.pdf",
+        "kind": "scenarios",
+        "questionRange": "Q1-Q1685",
+        "questionCount": 1685,
+        "exerciseCount": 0
+      }
+    ]
+  },
+  "archiveSizes": {
+    "projectZipBytes": 16407218,
+    "pdfBundleZipBytes": 15484804
+  }
+}

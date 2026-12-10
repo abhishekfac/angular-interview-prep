@@ -1,0 +1,994 @@
+{
+  "volumes": [
+    {
+      "id": "volume-01",
+      "title": "Preparation Master - Volume 01",
+      "filename": "volume-01.pdf",
+      "url": "/pdfs/volume-01.pdf",
+      "kind": "volume",
+      "questionCount": 100,
+      "questionRange": "Q1-Q100",
+      "startNumber": 1,
+      "endNumber": 100,
+      "categories": [
+        "HTML5 & Browser Foundations",
+        "CSS Layout, Responsive Design & Architecture"
+      ],
+      "fileSizeBytes": 436168,
+      "volumeNumber": 1
+    },
+    {
+      "id": "volume-02",
+      "title": "Preparation Master - Volume 02",
+      "filename": "volume-02.pdf",
+      "url": "/pdfs/volume-02.pdf",
+      "kind": "volume",
+      "questionCount": 100,
+      "questionRange": "Q101-Q200",
+      "startNumber": 101,
+      "endNumber": 200,
+      "categories": [
+        "CSS Layout, Responsive Design & Architecture",
+        "JavaScript Fundamentals",
+        "Advanced JavaScript & Asynchronous Programming"
+      ],
+      "fileSizeBytes": 417848,
+      "volumeNumber": 2
+    },
+    {
+      "id": "volume-03",
+      "title": "Preparation Master - Volume 03",
+      "filename": "volume-03.pdf",
+      "url": "/pdfs/volume-03.pdf",
+      "kind": "volume",
+      "questionCount": 100,
+      "questionRange": "Q201-Q300",
+      "startNumber": 201,
+      "endNumber": 300,
+      "categories": [
+        "Advanced JavaScript & Asynchronous Programming",
+        "JavaScript Output & Execution Puzzles",
+        "TypeScript & Type-System Design"
+      ],
+      "fileSizeBytes": 361043,
+      "volumeNumber": 3
+    },
+    {
+      "id": "volume-04",
+      "title": "Preparation Master - Volume 04",
+      "filename": "volume-04.pdf",
+      "url": "/pdfs/volume-04.pdf",
+      "kind": "volume",
+      "questionCount": 100,
+      "questionRange": "Q301-Q400",
+      "startNumber": 301,
+      "endNumber": 400,
+      "categories": [
+        "TypeScript & Type-System Design",
+        "Angular Architecture, Components & Templates",
+        "Angular Directives, Control Flow & Pipes"
+      ],
+      "fileSizeBytes": 422905,
+      "volumeNumber": 4
+    },
+    {
+      "id": "volume-05",
+      "title": "Preparation Master - Volume 05",
+      "filename": "volume-05.pdf",
+      "url": "/pdfs/volume-05.pdf",
+      "kind": "volume",
+      "questionCount": 100,
+      "questionRange": "Q401-Q500",
+      "startNumber": 401,
+      "endNumber": 500,
+      "categories": [
+        "Angular Directives, Control Flow & Pipes",
+        "Angular Services & Dependency Injection",
+        "Angular Routing & Navigation"
+      ],
+      "fileSizeBytes": 420381,
+      "volumeNumber": 5
+    },
+    {
+      "id": "volume-06",
+      "title": "Preparation Master - Volume 06",
+      "filename": "volume-06.pdf",
+      "url": "/pdfs/volume-06.pdf",
+      "kind": "volume",
+      "questionCount": 100,
+      "questionRange": "Q501-Q600",
+      "startNumber": 501,
+      "endNumber": 600,
+      "categories": [
+        "Angular Routing & Navigation",
+        "Angular Forms & Validation",
+        "RxJS & Reactive Streams"
+      ],
+      "fileSizeBytes": 421502,
+      "volumeNumber": 6
+    },
+    {
+      "id": "volume-07",
+      "title": "Preparation Master - Volume 07",
+      "filename": "volume-07.pdf",
+      "url": "/pdfs/volume-07.pdf",
+      "kind": "volume",
+      "questionCount": 100,
+      "questionRange": "Q601-Q700",
+      "startNumber": 601,
+      "endNumber": 700,
+      "categories": [
+        "RxJS & Reactive Streams",
+        "HTTP, APIs & Data Integration",
+        "Change Detection & Angular Internals"
+      ],
+      "fileSizeBytes": 423135,
+      "volumeNumber": 7
+    },
+    {
+      "id": "volume-08",
+      "title": "Preparation Master - Volume 08",
+      "filename": "volume-08.pdf",
+      "url": "/pdfs/volume-08.pdf",
+      "kind": "volume",
+      "questionCount": 100,
+      "questionRange": "Q701-Q800",
+      "startNumber": 701,
+      "endNumber": 800,
+      "categories": [
+        "Change Detection & Angular Internals",
+        "Angular Signals & Reactive Interop",
+        "State Management & NgRx"
+      ],
+      "fileSizeBytes": 405418,
+      "volumeNumber": 8
+    },
+    {
+      "id": "volume-09",
+      "title": "Preparation Master - Volume 09",
+      "filename": "volume-09.pdf",
+      "url": "/pdfs/volume-09.pdf",
+      "kind": "volume",
+      "questionCount": 100,
+      "questionRange": "Q801-Q900",
+      "startNumber": 801,
+      "endNumber": 900,
+      "categories": [
+        "State Management & NgRx",
+        "Angular & Frontend Performance",
+        "Angular & Frontend Security"
+      ],
+      "fileSizeBytes": 416396,
+      "volumeNumber": 9
+    },
+    {
+      "id": "volume-10",
+      "title": "Preparation Master - Volume 10",
+      "filename": "volume-10.pdf",
+      "url": "/pdfs/volume-10.pdf",
+      "kind": "volume",
+      "questionCount": 100,
+      "questionRange": "Q901-Q1000",
+      "startNumber": 901,
+      "endNumber": 1000,
+      "categories": [
+        "Angular & Frontend Security",
+        "Angular Testing & Quality Engineering",
+        "SSR, Hydration & Rendering Strategies"
+      ],
+      "fileSizeBytes": 421004,
+      "volumeNumber": 10
+    },
+    {
+      "id": "volume-11",
+      "title": "Preparation Master - Volume 11",
+      "filename": "volume-11.pdf",
+      "url": "/pdfs/volume-11.pdf",
+      "kind": "volume",
+      "questionCount": 100,
+      "questionRange": "Q1001-Q1100",
+      "startNumber": 1001,
+      "endNumber": 1100,
+      "categories": [
+        "SSR, Hydration & Rendering Strategies",
+        "Frontend Architecture & Design Patterns",
+        "Angular Ecosystem, Material, PWA & Monorepos"
+      ],
+      "fileSizeBytes": 421862,
+      "volumeNumber": 11
+    },
+    {
+      "id": "volume-12",
+      "title": "Preparation Master - Volume 12",
+      "filename": "volume-12.pdf",
+      "url": "/pdfs/volume-12.pdf",
+      "kind": "volume",
+      "questionCount": 100,
+      "questionRange": "Q1101-Q1200",
+      "startNumber": 1101,
+      "endNumber": 1200,
+      "categories": [
+        "Angular Ecosystem, Material, PWA & Monorepos",
+        "AngularJS Migration & Version Upgrades",
+        "JavaScript Coding Practice"
+      ],
+      "fileSizeBytes": 427779,
+      "volumeNumber": 12
+    },
+    {
+      "id": "volume-13",
+      "title": "Preparation Master - Volume 13",
+      "filename": "volume-13.pdf",
+      "url": "/pdfs/volume-13.pdf",
+      "kind": "volume",
+      "questionCount": 100,
+      "questionRange": "Q1201-Q1300",
+      "startNumber": 1201,
+      "endNumber": 1300,
+      "categories": [
+        "JavaScript Coding Practice",
+        "HTML & CSS Practical UI Exercises",
+        "Angular Coding Practice"
+      ],
+      "fileSizeBytes": 412753,
+      "volumeNumber": 13
+    },
+    {
+      "id": "volume-14",
+      "title": "Preparation Master - Volume 14",
+      "filename": "volume-14.pdf",
+      "url": "/pdfs/volume-14.pdf",
+      "kind": "volume",
+      "questionCount": 100,
+      "questionRange": "Q1301-Q1400",
+      "startNumber": 1301,
+      "endNumber": 1400,
+      "categories": [
+        "Angular Coding Practice",
+        "Angular & Frontend Debugging",
+        "Real-World Frontend & Angular Scenarios"
+      ],
+      "fileSizeBytes": 423231,
+      "volumeNumber": 14
+    },
+    {
+      "id": "volume-15",
+      "title": "Preparation Master - Volume 15",
+      "filename": "volume-15.pdf",
+      "url": "/pdfs/volume-15.pdf",
+      "kind": "volume",
+      "questionCount": 100,
+      "questionRange": "Q1401-Q1500",
+      "startNumber": 1401,
+      "endNumber": 1500,
+      "categories": [
+        "Real-World Frontend & Angular Scenarios",
+        "Frontend System Design",
+        "Git, CI/CD & Engineering Workflow"
+      ],
+      "fileSizeBytes": 415899,
+      "volumeNumber": 15
+    },
+    {
+      "id": "volume-16",
+      "title": "Preparation Master - Volume 16",
+      "filename": "volume-16.pdf",
+      "url": "/pdfs/volume-16.pdf",
+      "kind": "volume",
+      "questionCount": 100,
+      "questionRange": "Q1501-Q1600",
+      "startNumber": 1501,
+      "endNumber": 1600,
+      "categories": [
+        "Git, CI/CD & Engineering Workflow",
+        "Project & Experience Interview Questions",
+        "HR, Behavioral & Managerial Questions"
+      ],
+      "fileSizeBytes": 349871,
+      "volumeNumber": 16
+    },
+    {
+      "id": "volume-17",
+      "title": "Preparation Master - Volume 17",
+      "filename": "volume-17.pdf",
+      "url": "/pdfs/volume-17.pdf",
+      "kind": "volume",
+      "questionCount": 85,
+      "questionRange": "Q1601-Q1685",
+      "startNumber": 1601,
+      "endNumber": 1685,
+      "categories": [
+        "HR, Behavioral & Managerial Questions",
+        "Rare, Tricky & Advanced Interview Questions"
+      ],
+      "fileSizeBytes": 317740,
+      "volumeNumber": 17
+    }
+  ],
+  "categoryPdfs": [
+    {
+      "id": "category-html-browser",
+      "title": "Preparation Master - HTML5 & Browser Foundations",
+      "filename": "category-html-browser.pdf",
+      "url": "/pdfs/category-html-browser.pdf",
+      "kind": "category",
+      "questionCount": 52,
+      "questionRange": "Q1-Q52",
+      "startNumber": 1,
+      "endNumber": 52,
+      "categories": [
+        "HTML5 & Browser Foundations"
+      ],
+      "fileSizeBytes": 231585,
+      "categoryId": "html-browser"
+    },
+    {
+      "id": "category-css-layout",
+      "title": "Preparation Master - CSS Layout, Responsive Design & Architecture",
+      "filename": "category-css-layout.pdf",
+      "url": "/pdfs/category-css-layout.pdf",
+      "kind": "category",
+      "questionCount": 52,
+      "questionRange": "Q53-Q104",
+      "startNumber": 53,
+      "endNumber": 104,
+      "categories": [
+        "CSS Layout, Responsive Design & Architecture"
+      ],
+      "fileSizeBytes": 222044,
+      "categoryId": "css-layout"
+    },
+    {
+      "id": "category-js-fundamentals",
+      "title": "Preparation Master - JavaScript Fundamentals",
+      "filename": "category-js-fundamentals.pdf",
+      "url": "/pdfs/category-js-fundamentals.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q105-Q155",
+      "startNumber": 105,
+      "endNumber": 155,
+      "categories": [
+        "JavaScript Fundamentals"
+      ],
+      "fileSizeBytes": 212693,
+      "categoryId": "js-fundamentals"
+    },
+    {
+      "id": "category-js-advanced",
+      "title": "Preparation Master - Advanced JavaScript & Asynchronous Programming",
+      "filename": "category-js-advanced.pdf",
+      "url": "/pdfs/category-js-advanced.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q156-Q206",
+      "startNumber": 156,
+      "endNumber": 206,
+      "categories": [
+        "Advanced JavaScript & Asynchronous Programming"
+      ],
+      "fileSizeBytes": 214813,
+      "categoryId": "js-advanced"
+    },
+    {
+      "id": "category-js-output",
+      "title": "Preparation Master - JavaScript Output & Execution Puzzles",
+      "filename": "category-js-output.pdf",
+      "url": "/pdfs/category-js-output.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q207-Q257",
+      "startNumber": 207,
+      "endNumber": 257,
+      "categories": [
+        "JavaScript Output & Execution Puzzles"
+      ],
+      "fileSizeBytes": 158158,
+      "categoryId": "js-output"
+    },
+    {
+      "id": "category-typescript",
+      "title": "Preparation Master - TypeScript & Type-System Design",
+      "filename": "category-typescript.pdf",
+      "url": "/pdfs/category-typescript.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q258-Q308",
+      "startNumber": 258,
+      "endNumber": 308,
+      "categories": [
+        "TypeScript & Type-System Design"
+      ],
+      "fileSizeBytes": 211471,
+      "categoryId": "typescript"
+    },
+    {
+      "id": "category-angular-core",
+      "title": "Preparation Master - Angular Architecture, Components & Templates",
+      "filename": "category-angular-core.pdf",
+      "url": "/pdfs/category-angular-core.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q309-Q359",
+      "startNumber": 309,
+      "endNumber": 359,
+      "categories": [
+        "Angular Architecture, Components & Templates"
+      ],
+      "fileSizeBytes": 224407,
+      "categoryId": "angular-core"
+    },
+    {
+      "id": "category-angular-directives-pipes",
+      "title": "Preparation Master - Angular Directives, Control Flow & Pipes",
+      "filename": "category-angular-directives-pipes.pdf",
+      "url": "/pdfs/category-angular-directives-pipes.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q360-Q410",
+      "startNumber": 360,
+      "endNumber": 410,
+      "categories": [
+        "Angular Directives, Control Flow & Pipes"
+      ],
+      "fileSizeBytes": 208293,
+      "categoryId": "angular-directives-pipes"
+    },
+    {
+      "id": "category-angular-di",
+      "title": "Preparation Master - Angular Services & Dependency Injection",
+      "filename": "category-angular-di.pdf",
+      "url": "/pdfs/category-angular-di.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q411-Q461",
+      "startNumber": 411,
+      "endNumber": 461,
+      "categories": [
+        "Angular Services & Dependency Injection"
+      ],
+      "fileSizeBytes": 214904,
+      "categoryId": "angular-di"
+    },
+    {
+      "id": "category-angular-routing",
+      "title": "Preparation Master - Angular Routing & Navigation",
+      "filename": "category-angular-routing.pdf",
+      "url": "/pdfs/category-angular-routing.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q462-Q512",
+      "startNumber": 462,
+      "endNumber": 512,
+      "categories": [
+        "Angular Routing & Navigation"
+      ],
+      "fileSizeBytes": 218173,
+      "categoryId": "angular-routing"
+    },
+    {
+      "id": "category-angular-forms",
+      "title": "Preparation Master - Angular Forms & Validation",
+      "filename": "category-angular-forms.pdf",
+      "url": "/pdfs/category-angular-forms.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q513-Q563",
+      "startNumber": 513,
+      "endNumber": 563,
+      "categories": [
+        "Angular Forms & Validation"
+      ],
+      "fileSizeBytes": 215028,
+      "categoryId": "angular-forms"
+    },
+    {
+      "id": "category-rxjs",
+      "title": "Preparation Master - RxJS & Reactive Streams",
+      "filename": "category-rxjs.pdf",
+      "url": "/pdfs/category-rxjs.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q564-Q614",
+      "startNumber": 564,
+      "endNumber": 614,
+      "categories": [
+        "RxJS & Reactive Streams"
+      ],
+      "fileSizeBytes": 214222,
+      "categoryId": "rxjs"
+    },
+    {
+      "id": "category-http-api",
+      "title": "Preparation Master - HTTP, APIs & Data Integration",
+      "filename": "category-http-api.pdf",
+      "url": "/pdfs/category-http-api.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q615-Q665",
+      "startNumber": 615,
+      "endNumber": 665,
+      "categories": [
+        "HTTP, APIs & Data Integration"
+      ],
+      "fileSizeBytes": 217129,
+      "categoryId": "http-api"
+    },
+    {
+      "id": "category-change-detection",
+      "title": "Preparation Master - Change Detection & Angular Internals",
+      "filename": "category-change-detection.pdf",
+      "url": "/pdfs/category-change-detection.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q666-Q716",
+      "startNumber": 666,
+      "endNumber": 716,
+      "categories": [
+        "Change Detection & Angular Internals"
+      ],
+      "fileSizeBytes": 218012,
+      "categoryId": "change-detection"
+    },
+    {
+      "id": "category-signals",
+      "title": "Preparation Master - Angular Signals & Reactive Interop",
+      "filename": "category-signals.pdf",
+      "url": "/pdfs/category-signals.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q717-Q767",
+      "startNumber": 717,
+      "endNumber": 767,
+      "categories": [
+        "Angular Signals & Reactive Interop"
+      ],
+      "fileSizeBytes": 207576,
+      "categoryId": "signals"
+    },
+    {
+      "id": "category-state-management",
+      "title": "Preparation Master - State Management & NgRx",
+      "filename": "category-state-management.pdf",
+      "url": "/pdfs/category-state-management.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q768-Q818",
+      "startNumber": 768,
+      "endNumber": 818,
+      "categories": [
+        "State Management & NgRx"
+      ],
+      "fileSizeBytes": 202189,
+      "categoryId": "state-management"
+    },
+    {
+      "id": "category-performance",
+      "title": "Preparation Master - Angular & Frontend Performance",
+      "filename": "category-performance.pdf",
+      "url": "/pdfs/category-performance.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q819-Q869",
+      "startNumber": 819,
+      "endNumber": 869,
+      "categories": [
+        "Angular & Frontend Performance"
+      ],
+      "fileSizeBytes": 216770,
+      "categoryId": "performance"
+    },
+    {
+      "id": "category-security",
+      "title": "Preparation Master - Angular & Frontend Security",
+      "filename": "category-security.pdf",
+      "url": "/pdfs/category-security.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q870-Q920",
+      "startNumber": 870,
+      "endNumber": 920,
+      "categories": [
+        "Angular & Frontend Security"
+      ],
+      "fileSizeBytes": 213914,
+      "categoryId": "security"
+    },
+    {
+      "id": "category-testing",
+      "title": "Preparation Master - Angular Testing & Quality Engineering",
+      "filename": "category-testing.pdf",
+      "url": "/pdfs/category-testing.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q921-Q971",
+      "startNumber": 921,
+      "endNumber": 971,
+      "categories": [
+        "Angular Testing & Quality Engineering"
+      ],
+      "fileSizeBytes": 217995,
+      "categoryId": "testing"
+    },
+    {
+      "id": "category-ssr-hydration",
+      "title": "Preparation Master - SSR, Hydration & Rendering Strategies",
+      "filename": "category-ssr-hydration.pdf",
+      "url": "/pdfs/category-ssr-hydration.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q972-Q1022",
+      "startNumber": 972,
+      "endNumber": 1022,
+      "categories": [
+        "SSR, Hydration & Rendering Strategies"
+      ],
+      "fileSizeBytes": 212360,
+      "categoryId": "ssr-hydration"
+    },
+    {
+      "id": "category-architecture",
+      "title": "Preparation Master - Frontend Architecture & Design Patterns",
+      "filename": "category-architecture.pdf",
+      "url": "/pdfs/category-architecture.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q1023-Q1073",
+      "startNumber": 1023,
+      "endNumber": 1073,
+      "categories": [
+        "Frontend Architecture & Design Patterns"
+      ],
+      "fileSizeBytes": 217102,
+      "categoryId": "architecture"
+    },
+    {
+      "id": "category-ecosystem",
+      "title": "Preparation Master - Angular Ecosystem, Material, PWA & Monorepos",
+      "filename": "category-ecosystem.pdf",
+      "url": "/pdfs/category-ecosystem.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q1074-Q1124",
+      "startNumber": 1074,
+      "endNumber": 1124,
+      "categories": [
+        "Angular Ecosystem, Material, PWA & Monorepos"
+      ],
+      "fileSizeBytes": 217808,
+      "categoryId": "ecosystem"
+    },
+    {
+      "id": "category-migration",
+      "title": "Preparation Master - AngularJS Migration & Version Upgrades",
+      "filename": "category-migration.pdf",
+      "url": "/pdfs/category-migration.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q1125-Q1175",
+      "startNumber": 1125,
+      "endNumber": 1175,
+      "categories": [
+        "AngularJS Migration & Version Upgrades"
+      ],
+      "fileSizeBytes": 221019,
+      "categoryId": "migration"
+    },
+    {
+      "id": "category-js-coding",
+      "title": "Preparation Master - JavaScript Coding Practice",
+      "filename": "category-js-coding.pdf",
+      "url": "/pdfs/category-js-coding.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q1176-Q1226",
+      "startNumber": 1176,
+      "endNumber": 1226,
+      "categories": [
+        "JavaScript Coding Practice"
+      ],
+      "fileSizeBytes": 214861,
+      "categoryId": "js-coding"
+    },
+    {
+      "id": "category-html-css-practice",
+      "title": "Preparation Master - HTML & CSS Practical UI Exercises",
+      "filename": "category-html-css-practice.pdf",
+      "url": "/pdfs/category-html-css-practice.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q1227-Q1277",
+      "startNumber": 1227,
+      "endNumber": 1277,
+      "categories": [
+        "HTML & CSS Practical UI Exercises"
+      ],
+      "fileSizeBytes": 212104,
+      "categoryId": "html-css-practice"
+    },
+    {
+      "id": "category-angular-coding",
+      "title": "Preparation Master - Angular Coding Practice",
+      "filename": "category-angular-coding.pdf",
+      "url": "/pdfs/category-angular-coding.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q1278-Q1328",
+      "startNumber": 1278,
+      "endNumber": 1328,
+      "categories": [
+        "Angular Coding Practice"
+      ],
+      "fileSizeBytes": 205596,
+      "categoryId": "angular-coding"
+    },
+    {
+      "id": "category-debugging",
+      "title": "Preparation Master - Angular & Frontend Debugging",
+      "filename": "category-debugging.pdf",
+      "url": "/pdfs/category-debugging.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q1329-Q1379",
+      "startNumber": 1329,
+      "endNumber": 1379,
+      "categories": [
+        "Angular & Frontend Debugging"
+      ],
+      "fileSizeBytes": 224629,
+      "categoryId": "debugging"
+    },
+    {
+      "id": "category-scenarios",
+      "title": "Preparation Master - Real-World Frontend & Angular Scenarios",
+      "filename": "category-scenarios.pdf",
+      "url": "/pdfs/category-scenarios.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q1380-Q1430",
+      "startNumber": 1380,
+      "endNumber": 1430,
+      "categories": [
+        "Real-World Frontend & Angular Scenarios"
+      ],
+      "fileSizeBytes": 209500,
+      "categoryId": "scenarios"
+    },
+    {
+      "id": "category-system-design",
+      "title": "Preparation Master - Frontend System Design",
+      "filename": "category-system-design.pdf",
+      "url": "/pdfs/category-system-design.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q1431-Q1481",
+      "startNumber": 1431,
+      "endNumber": 1481,
+      "categories": [
+        "Frontend System Design"
+      ],
+      "fileSizeBytes": 215445,
+      "categoryId": "system-design"
+    },
+    {
+      "id": "category-git-cicd",
+      "title": "Preparation Master - Git, CI/CD & Engineering Workflow",
+      "filename": "category-git-cicd.pdf",
+      "url": "/pdfs/category-git-cicd.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q1482-Q1532",
+      "startNumber": 1482,
+      "endNumber": 1532,
+      "categories": [
+        "Git, CI/CD & Engineering Workflow"
+      ],
+      "fileSizeBytes": 212822,
+      "categoryId": "git-cicd"
+    },
+    {
+      "id": "category-project-experience",
+      "title": "Preparation Master - Project & Experience Interview Questions",
+      "filename": "category-project-experience.pdf",
+      "url": "/pdfs/category-project-experience.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q1533-Q1583",
+      "startNumber": 1533,
+      "endNumber": 1583,
+      "categories": [
+        "Project & Experience Interview Questions"
+      ],
+      "fileSizeBytes": 163300,
+      "categoryId": "project-experience"
+    },
+    {
+      "id": "category-hr-managerial",
+      "title": "Preparation Master - HR, Behavioral & Managerial Questions",
+      "filename": "category-hr-managerial.pdf",
+      "url": "/pdfs/category-hr-managerial.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q1584-Q1634",
+      "startNumber": 1584,
+      "endNumber": 1634,
+      "categories": [
+        "HR, Behavioral & Managerial Questions"
+      ],
+      "fileSizeBytes": 165479,
+      "categoryId": "hr-managerial"
+    },
+    {
+      "id": "category-advanced-rare",
+      "title": "Preparation Master - Rare, Tricky & Advanced Interview Questions",
+      "filename": "category-advanced-rare.pdf",
+      "url": "/pdfs/category-advanced-rare.pdf",
+      "kind": "category",
+      "questionCount": 51,
+      "questionRange": "Q1635-Q1685",
+      "startNumber": 1635,
+      "endNumber": 1685,
+      "categories": [
+        "Rare, Tricky & Advanced Interview Questions"
+      ],
+      "fileSizeBytes": 208987,
+      "categoryId": "advanced-rare"
+    }
+  ],
+  "supplements": [
+    {
+      "id": "coding-exercises-solutions",
+      "title": "Coding Exercises & Complete Solutions",
+      "filename": "coding-exercises-solutions.pdf",
+      "url": "/pdfs/coding-exercises-solutions.pdf",
+      "kind": "exercises",
+      "questionCount": 0,
+      "exerciseCount": 30,
+      "questionRange": "Exercises JS-01 to ANG-12",
+      "categories": [
+        "JavaScript",
+        "HTML & CSS",
+        "Angular"
+      ],
+      "fileSizeBytes": 76382
+    },
+    {
+      "id": "quick-revision-guide",
+      "title": "Quick Revision Guide",
+      "filename": "quick-revision-guide.pdf",
+      "url": "/pdfs/quick-revision-guide.pdf",
+      "kind": "revision",
+      "questionCount": 1685,
+      "questionRange": "Q1-Q1685",
+      "categories": [
+        "HTML5 & Browser Foundations",
+        "CSS Layout, Responsive Design & Architecture",
+        "JavaScript Fundamentals",
+        "Advanced JavaScript & Asynchronous Programming",
+        "JavaScript Output & Execution Puzzles",
+        "TypeScript & Type-System Design",
+        "Angular Architecture, Components & Templates",
+        "Angular Directives, Control Flow & Pipes",
+        "Angular Services & Dependency Injection",
+        "Angular Routing & Navigation",
+        "Angular Forms & Validation",
+        "RxJS & Reactive Streams",
+        "HTTP, APIs & Data Integration",
+        "Change Detection & Angular Internals",
+        "Angular Signals & Reactive Interop",
+        "State Management & NgRx",
+        "Angular & Frontend Performance",
+        "Angular & Frontend Security",
+        "Angular Testing & Quality Engineering",
+        "SSR, Hydration & Rendering Strategies",
+        "Frontend Architecture & Design Patterns",
+        "Angular Ecosystem, Material, PWA & Monorepos",
+        "AngularJS Migration & Version Upgrades",
+        "JavaScript Coding Practice",
+        "HTML & CSS Practical UI Exercises",
+        "Angular Coding Practice",
+        "Angular & Frontend Debugging",
+        "Real-World Frontend & Angular Scenarios",
+        "Frontend System Design",
+        "Git, CI/CD & Engineering Workflow",
+        "Project & Experience Interview Questions",
+        "HR, Behavioral & Managerial Questions",
+        "Rare, Tricky & Advanced Interview Questions"
+      ],
+      "fileSizeBytes": 396605
+    },
+    {
+      "id": "interview-follow-ups",
+      "title": "Interview Follow-ups & Answers",
+      "filename": "interview-follow-ups.pdf",
+      "url": "/pdfs/interview-follow-ups.pdf",
+      "kind": "followups",
+      "questionCount": 1685,
+      "followUpCount": 5055,
+      "questionRange": "Q1-Q1685",
+      "categories": [
+        "HTML5 & Browser Foundations",
+        "CSS Layout, Responsive Design & Architecture",
+        "JavaScript Fundamentals",
+        "Advanced JavaScript & Asynchronous Programming",
+        "JavaScript Output & Execution Puzzles",
+        "TypeScript & Type-System Design",
+        "Angular Architecture, Components & Templates",
+        "Angular Directives, Control Flow & Pipes",
+        "Angular Services & Dependency Injection",
+        "Angular Routing & Navigation",
+        "Angular Forms & Validation",
+        "RxJS & Reactive Streams",
+        "HTTP, APIs & Data Integration",
+        "Change Detection & Angular Internals",
+        "Angular Signals & Reactive Interop",
+        "State Management & NgRx",
+        "Angular & Frontend Performance",
+        "Angular & Frontend Security",
+        "Angular Testing & Quality Engineering",
+        "SSR, Hydration & Rendering Strategies",
+        "Frontend Architecture & Design Patterns",
+        "Angular Ecosystem, Material, PWA & Monorepos",
+        "AngularJS Migration & Version Upgrades",
+        "JavaScript Coding Practice",
+        "HTML & CSS Practical UI Exercises",
+        "Angular Coding Practice",
+        "Angular & Frontend Debugging",
+        "Real-World Frontend & Angular Scenarios",
+        "Frontend System Design",
+        "Git, CI/CD & Engineering Workflow",
+        "Project & Experience Interview Questions",
+        "HR, Behavioral & Managerial Questions",
+        "Rare, Tricky & Advanced Interview Questions"
+      ],
+      "fileSizeBytes": 886311
+    },
+    {
+      "id": "practical-scenarios",
+      "title": "Practical Scenarios",
+      "filename": "practical-scenarios.pdf",
+      "url": "/pdfs/practical-scenarios.pdf",
+      "kind": "scenarios",
+      "questionCount": 1685,
+      "questionRange": "Q1-Q1685",
+      "categories": [
+        "HTML5 & Browser Foundations",
+        "CSS Layout, Responsive Design & Architecture",
+        "JavaScript Fundamentals",
+        "Advanced JavaScript & Asynchronous Programming",
+        "JavaScript Output & Execution Puzzles",
+        "TypeScript & Type-System Design",
+        "Angular Architecture, Components & Templates",
+        "Angular Directives, Control Flow & Pipes",
+        "Angular Services & Dependency Injection",
+        "Angular Routing & Navigation",
+        "Angular Forms & Validation",
+        "RxJS & Reactive Streams",
+        "HTTP, APIs & Data Integration",
+        "Change Detection & Angular Internals",
+        "Angular Signals & Reactive Interop",
+        "State Management & NgRx",
+        "Angular & Frontend Performance",
+        "Angular & Frontend Security",
+        "Angular Testing & Quality Engineering",
+        "SSR, Hydration & Rendering Strategies",
+        "Frontend Architecture & Design Patterns",
+        "Angular Ecosystem, Material, PWA & Monorepos",
+        "AngularJS Migration & Version Upgrades",
+        "JavaScript Coding Practice",
+        "HTML & CSS Practical UI Exercises",
+        "Angular Coding Practice",
+        "Angular & Frontend Debugging",
+        "Real-World Frontend & Angular Scenarios",
+        "Frontend System Design",
+        "Git, CI/CD & Engineering Workflow",
+        "Project & Experience Interview Questions",
+        "HR, Behavioral & Managerial Questions",
+        "Rare, Tricky & Advanced Interview Questions"
+      ],
+      "fileSizeBytes": 263787
+    }
+  ],
+  "completePdfBundleUrl": "/downloads/complete-pdf-bundle.zip",
+  "sourceProjectUrl": "/downloads/preparation-master-source.zip"
+}

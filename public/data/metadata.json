@@ -1,0 +1,15 @@
+{
+  "name": "Preparation Master",
+  "tagline": "Complete Frontend & Angular Interview Preparation Platform",
+  "questionCount": 1685,
+  "categoryCount": 33,
+  "difficultyDistribution": {
+    "Beginner": 562,
+    "Intermediate": 562,
+    "Advanced": 561
+  },
+  "codingExerciseCount": 30,
+  "followUpCount": 5055,
+  "pdfCount": 54,
+  "generatedAt": "2026-12-09T15:35:39.778Z"
+}
