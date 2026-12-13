@@ -1540,3 +1540,136 @@ input, select {
     padding-bottom: 16px;
   }
 }
+
+
+/* ==========================================================================
+   Figma-Aligned Study Card, Definition/Story Hierarchy & Mobile Polish
+   ========================================================================== */
+
+.app-shell[data-theme="dark"] .question-card-head {
+  padding: 20px 24px;
+}
+
+.app-shell[data-theme="dark"] .question-answer-preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #9ca3af;
+}
+
+.app-shell[data-theme="dark"] .answer-detail {
+  padding: 20px 24px 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.app-shell[data-theme="dark"] .answer-section h4 {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9ca3af;
+  margin-bottom: 6px;
+}
+
+.app-shell[data-theme="dark"] .answer-short {
+  background: #152033;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  border-left: 4px solid #60a5fa;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.app-shell[data-theme="dark"] .answer-short h4 {
+  color: #93c5fd;
+}
+
+.app-shell[data-theme="dark"] .answer-story {
+  background: #161b26;
+  border: 1px solid #262f42;
+  border-left: 4px solid #a78bfa;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.app-shell[data-theme="dark"] .answer-story h4 {
+  color: #c4b5fd;
+}
+
+.app-shell[data-theme="dark"] .answer-callout,
+.app-shell[data-theme="dark"] .scenario-callout {
+  background: #161b26;
+  border: 1px solid #232938;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.app-shell[data-theme="dark"] .answer-callout h4,
+.app-shell[data-theme="dark"] .scenario-callout h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #93c5fd;
+  margin-bottom: 6px;
+}
+
+.app-shell[data-theme="dark"] .revision-points {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #131720;
+  border: 1px solid #232938;
+  border-radius: 12px;
+}
+.app-shell[data-theme="dark"] .revision-points strong {
+  color: #9ca3af;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 4px;
+}
+
+.app-shell[data-theme="dark"] .code-section {
+  border: 1px solid #232938;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0d1017;
+}
+.app-shell[data-theme="dark"] .code-heading {
+  background: #161b26;
+  border-bottom: 1px solid #232938;
+  padding: 10px 16px;
+}
+.app-shell[data-theme="dark"] .code-explanation {
+  background: #131720;
+  border-top: 1px solid #232938;
+  padding: 14px 16px;
+}
+
+@media (max-width: 760px) {
+  .app-shell[data-theme="dark"] .question-card-head {
+    padding: 16px;
+  }
+  .app-shell[data-theme="dark"] .answer-detail {
+    padding: 14px;
+    gap: 12px;
+  }
+  .app-shell[data-theme="dark"] .answer-short,
+  .app-shell[data-theme="dark"] .answer-story,
+  .app-shell[data-theme="dark"] .answer-callout,
+  .app-shell[data-theme="dark"] .scenario-callout {
+    padding: 14px;
+  }
+  .breadcrumb {
+    display: none;
+  }
+  .answer-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    background: rgba(15, 19, 27, 0.96);
+    backdrop-filter: blur(10px);
+    padding: 12px 0 4px;
+    border-top: 1px solid #232938;
+    margin-top: 6px;
+  }
+}
