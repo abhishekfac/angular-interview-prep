@@ -1,6 +1,6 @@
 {
   "project": "Preparation Master",
-  "generatedAt": "2026-12-09T15:35:39.778Z",
+  "generatedAt": "2026-12-13T14:36:23.463Z",
   "overall": "passed",
   "questionCount": 1685,
   "categoryCount": 33,
@@ -557,7 +557,7 @@
     ]
   },
   "archiveSizes": {
-    "projectZipBytes": 16407218,
-    "pdfBundleZipBytes": 15484804
+    "projectZipBytes": 13956141,
+    "pdfBundleZipBytes": 13120124
   }
 }

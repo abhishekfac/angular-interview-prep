@@ -5,6 +5,7 @@ import PDFDocument from "pdfkit";
 import JSZip from "jszip";
 import { categories as categorySource } from "./content-catalog.mjs";
 import { exercises as exerciseSource } from "./exercise-catalog.mjs";
+import { getStoryHook, getOutputStoryHook } from "./story-hooks.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = path.join(ROOT, "public");
@@ -336,22 +337,23 @@ const questionFor = (category, topic, angle, number, localIndex) => {
         answer: "Use explicit declarations, stable references, strict comparisons, and clear asynchronous boundaries. Add a small test for the intended behavior rather than depending on a subtle side effect.",
       },
     ];
+    const outputHook = getOutputStoryHook(localIndex);
     return {
       id: `Q${number}`, number, title: output.title, categoryId: category.id, category: category.name,
       group: category.group, difficulty: DIFFICULTIES[(number - 1) % DIFFICULTIES.length],
       interviewRelevance: "The interviewer is checking precise execution tracing, the relevant JavaScript semantic rule, and whether you can justify the result step by step.",
-      shortAnswer: `The observable output is ${output.output.replaceAll("\n", " | ")}. ${output.explanation}`,
-      detailedAnswer: `${output.explanation}\n\nTo justify the result, trace only the operations present: declaration and assignment order, operator conversions, object identity, property lookup, and queued work when the snippet contains asynchronous callbacks. State which steps run in the current job and which run later.`,
-      practicalExample: `When reviewing ${output.concept}, explain the rule that produces this result and add a focused test for the observable behavior. In production code, prefer explicit declarations, conversions, ownership, and asynchronous boundaries over relying on a surprising side effect.`, 
+      shortAnswer: `Output: ${output.output.replaceAll("\n", " | ")}. ${output.explanation}`,
+      detailedAnswer: `Story to remember it:\n${outputHook.story}\n\nStep-by-step rule (${output.concept}):\n${output.explanation}`,
+      practicalExample: `To avoid surprises with ${output.concept} in real code, keep declarations explicit and add a quick unit test locking in the expected output.`,
       codeExample: output.code,
       codeExplanation: output.explanation,
       expectedOutput: output.output,
       executionExplanation: output.explanation,
       conceptTested: output.concept,
-      commonMistakes: [outputMistakes[localIndex % outputMistakes.length], "Reading only the final line instead of tracing declarations, conversions, references, and any queued work."],
+      commonMistakes: [outputMistakes[localIndex % outputMistakes.length], "Guessing from syntax look instead of tracing bindings, conversions, and async queues."],
       followUps,
-      realWorldScenario: `This semantic edge can appear in UI callbacks, data transformations, or async request flows. Make the ownership and scheduling rule explicit and test the behavior that matters to users.`,
-      quickRevisionPoints: [output.concept, `Expected output: ${output.output.replaceAll("\n", " | ")}`, "Distinguish language semantics from host timer precision."],
+      realWorldScenario: `Bugs from ${output.concept} often sneak into UI event handlers, loop callbacks, or async API chains. Write explicit code rather than relying on subtle edge behavior.`,
+      quickRevisionPoints: [outputHook.chip, `Output: ${output.output.replaceAll("\n", " | ")}`, output.concept],
     };
   }
 
@@ -362,14 +364,23 @@ const questionFor = (category, topic, angle, number, localIndex) => {
   const use = cleanEnd(topic.use);
   const pitfall = cleanEnd(topic.pitfall);
   const alternative = cleanEnd(topic.alternative);
-  const lens = angle.focus(topic);
+  const storyHook = getStoryHook(topic, category);
+
+  const angleGuidance = {
+    explain: `Say the clear 1-sentence definition first, then picture the story (${storyHook.chip.replace(/^Story:\s*/i, "")}) so you can explain *why* it matters in one breath.`,
+    choose: `Best time to pick this: ${use}. When a simpler contract fits better, compare: ${alternative}.`,
+    tradeoff: `Gain: ${use}. Cost/Risk: ${pitfall}. Compare against: ${alternative}.`,
+    debug: `Reproduce the smallest failing case first, inspect lifecycle & inputs, and check for this classic bug: ${pitfall}.`,
+    test: `Write one happy-path test and one boundary test specifically targeting this risk: ${pitfall}.`,
+    production: `Before shipping, make ownership and cleanup explicit and guard against: ${pitfall}.`,
+    review: `Flag this in code review: ${pitfall}. Suggest a focused fix and a regression test for: ${use}.`,
+    evidence: `Capture a baseline first, verify the real constraint, and weigh whether ${alternative} solves it more simply.`,
+  }[angle.key] ?? angle.focus(topic);
+
   const detail = [
-    `Core behavior: ${fact}.`,
-    `Practical fit: ${topic.use}`,
-    `Decision lens: ${lens}`,
-    `Limitation: ${pitfall}.`,
-    `Alternative to compare: ${alternative}.`,
-    `Interview framing: explain the invariant first, show a small example, then state the condition under which you would choose a different approach.`,
+    `Story to remember it:\n${storyHook.story}`,
+    `How to answer (${angle.key}):\n${angleGuidance}`,
+    `Compare with alternative:\n${alternative}.`,
   ].join("\n\n");
   const comment = category.id === "html-browser"
     ? `<!-- Topic: ${topic.term} -->\n`
@@ -378,30 +389,30 @@ const questionFor = (category, topic, angle, number, localIndex) => {
       : `// Topic: ${topic.term}\n`;
   const code = category.code ? `${comment}${category.code}` : null;
   const codeExplanation = category.code
-    ? `${category.codeExplanation} This example illustrates ${topic.term}: ${fact}.`
+    ? `${category.codeExplanation} This snippet demonstrates ${topic.term}.`
     : category.codeExplanation;
   const followUps = [
     {
       question: `What alternative would you consider if ${topic.term} did not meet the requirement?`,
-      answer: `One comparison is: ${topic.alternative} It may be preferable when a different lifecycle, complexity, or user-facing behavior matters more. Confirm that the alternative still satisfies the original constraints.`,
+      answer: `${topic.alternative} Choose it when simpler ownership, smaller bundle/runtime cost, or a different lifecycle fits better.`,
     },
     {
       question: `What boundary case would you test for ${topic.term}?`,
-      answer: `Exercise this specific risk: ${pitfall}. Assert the user-visible result and any required cleanup or state ownership. Include a normal case as well as the boundary case.`,
+      answer: `Test for this exact failure mode: ${pitfall}. Assert both the user-visible UI outcome and proper cleanup.`,
     },
     {
       question: `How would you detect a regression involving ${topic.term} in production?`,
-      answer: `Define a privacy-safe signal for the relevant outcome, compare it with a baseline, and correlate it with the feature boundary. Do not log secrets or claim an improvement without comparable measurements.`,
+      answer: `Track a privacy-safe user outcome or error metric around the feature boundary and compare it against your release baseline.`,
     },
   ];
-  const quickRevisionPoints = [fact, `Practical fit: ${topic.use}`, `Watch for: ${pitfall}.`];
+  const quickRevisionPoints = [storyHook.chip, `Rule: ${use}`, `Trap: ${pitfall}`];
   return {
     id: `Q${number}`, number, title, categoryId: category.id, category: category.name, group: category.group,
     difficulty: DIFFICULTIES[(number - 1) % DIFFICULTIES.length],
     interviewRelevance: angle.relevance,
-    shortAnswer: `${fact}. For example, ${lowerFirst(use)}. A key limitation is ${pitfall}.`,
+    shortAnswer: `${fact}.`,
     detailedAnswer: detail,
-    practicalExample: `Consider this scenario: ${category.scenario}. In this setting, ${lowerFirst(use)}. Before release, pay attention to this risk: ${pitfall}. If a different constraint dominates, compare this alternative: ${topic.alternative}`,
+    practicalExample: `In practice: ${use}. Watch out: ${pitfall}.`,
     codeExample: code,
     codeExplanation,
     expectedOutput: null,
@@ -409,7 +420,7 @@ const questionFor = (category, topic, angle, number, localIndex) => {
     conceptTested: topic.term,
     commonMistakes: [topic.pitfall, angle.mistake, "Confusing a client-side convenience with a server-side or platform guarantee."],
     followUps,
-    realWorldScenario: `In a production application, ${category.scenario}. The team should make the ownership boundary explicit and address this risk: ${pitfall}. Validate user-visible behavior rather than relying on a happy-path demo.`,
+    realWorldScenario: `In a real app where ${category.scenario}, apply ${topic.term} with clear ownership and verify the behavior in a realistic flow rather than only a happy-path demo.`,
     quickRevisionPoints,
   };
 };

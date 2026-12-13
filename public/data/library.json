@@ -14,7 +14,7 @@
         "HTML5 & Browser Foundations",
         "CSS Layout, Responsive Design & Architecture"
       ],
-      "fileSizeBytes": 436168,
+      "fileSizeBytes": 366346,
       "volumeNumber": 1
     },
     {
@@ -32,7 +32,7 @@
         "JavaScript Fundamentals",
         "Advanced JavaScript & Asynchronous Programming"
       ],
-      "fileSizeBytes": 417848,
+      "fileSizeBytes": 346300,
       "volumeNumber": 2
     },
     {
@@ -50,7 +50,7 @@
         "JavaScript Output & Execution Puzzles",
         "TypeScript & Type-System Design"
       ],
-      "fileSizeBytes": 361043,
+      "fileSizeBytes": 322343,
       "volumeNumber": 3
     },
     {
@@ -68,7 +68,7 @@
         "Angular Architecture, Components & Templates",
         "Angular Directives, Control Flow & Pipes"
       ],
-      "fileSizeBytes": 422905,
+      "fileSizeBytes": 349610,
       "volumeNumber": 4
     },
     {
@@ -86,7 +86,7 @@
         "Angular Services & Dependency Injection",
         "Angular Routing & Navigation"
       ],
-      "fileSizeBytes": 420381,
+      "fileSizeBytes": 351630,
       "volumeNumber": 5
     },
     {
@@ -104,7 +104,7 @@
         "Angular Forms & Validation",
         "RxJS & Reactive Streams"
       ],
-      "fileSizeBytes": 421502,
+      "fileSizeBytes": 352013,
       "volumeNumber": 6
     },
     {
@@ -122,7 +122,7 @@
         "HTTP, APIs & Data Integration",
         "Change Detection & Angular Internals"
       ],
-      "fileSizeBytes": 423135,
+      "fileSizeBytes": 353551,
       "volumeNumber": 7
     },
     {
@@ -140,7 +140,7 @@
         "Angular Signals & Reactive Interop",
         "State Management & NgRx"
       ],
-      "fileSizeBytes": 405418,
+      "fileSizeBytes": 337377,
       "volumeNumber": 8
     },
     {
@@ -158,7 +158,7 @@
         "Angular & Frontend Performance",
         "Angular & Frontend Security"
       ],
-      "fileSizeBytes": 416396,
+      "fileSizeBytes": 348675,
       "volumeNumber": 9
     },
     {
@@ -176,7 +176,7 @@
         "Angular Testing & Quality Engineering",
         "SSR, Hydration & Rendering Strategies"
       ],
-      "fileSizeBytes": 421004,
+      "fileSizeBytes": 349205,
       "volumeNumber": 10
     },
     {
@@ -194,7 +194,7 @@
         "Frontend Architecture & Design Patterns",
         "Angular Ecosystem, Material, PWA & Monorepos"
       ],
-      "fileSizeBytes": 421862,
+      "fileSizeBytes": 354061,
       "volumeNumber": 11
     },
     {
@@ -212,7 +212,7 @@
         "AngularJS Migration & Version Upgrades",
         "JavaScript Coding Practice"
       ],
-      "fileSizeBytes": 427779,
+      "fileSizeBytes": 357978,
       "volumeNumber": 12
     },
     {
@@ -230,7 +230,7 @@
         "HTML & CSS Practical UI Exercises",
         "Angular Coding Practice"
       ],
-      "fileSizeBytes": 412753,
+      "fileSizeBytes": 348427,
       "volumeNumber": 13
     },
     {
@@ -248,7 +248,7 @@
         "Angular & Frontend Debugging",
         "Real-World Frontend & Angular Scenarios"
       ],
-      "fileSizeBytes": 423231,
+      "fileSizeBytes": 355324,
       "volumeNumber": 14
     },
     {
@@ -266,7 +266,7 @@
         "Frontend System Design",
         "Git, CI/CD & Engineering Workflow"
       ],
-      "fileSizeBytes": 415899,
+      "fileSizeBytes": 348017,
       "volumeNumber": 15
     },
     {
@@ -284,7 +284,7 @@
         "Project & Experience Interview Questions",
         "HR, Behavioral & Managerial Questions"
       ],
-      "fileSizeBytes": 349871,
+      "fileSizeBytes": 328138,
       "volumeNumber": 16
     },
     {
@@ -301,7 +301,7 @@
         "HR, Behavioral & Managerial Questions",
         "Rare, Tricky & Advanced Interview Questions"
       ],
-      "fileSizeBytes": 317740,
+      "fileSizeBytes": 283429,
       "volumeNumber": 17
     }
   ],
@@ -319,7 +319,7 @@
       "categories": [
         "HTML5 & Browser Foundations"
       ],
-      "fileSizeBytes": 231585,
+      "fileSizeBytes": 198103,
       "categoryId": "html-browser"
     },
     {
@@ -335,7 +335,7 @@
       "categories": [
         "CSS Layout, Responsive Design & Architecture"
       ],
-      "fileSizeBytes": 222044,
+      "fileSizeBytes": 183856,
       "categoryId": "css-layout"
     },
     {
@@ -351,7 +351,7 @@
       "categories": [
         "JavaScript Fundamentals"
       ],
-      "fileSizeBytes": 212693,
+      "fileSizeBytes": 175535,
       "categoryId": "js-fundamentals"
     },
     {
@@ -367,7 +367,7 @@
       "categories": [
         "Advanced JavaScript & Asynchronous Programming"
       ],
-      "fileSizeBytes": 214813,
+      "fileSizeBytes": 178288,
       "categoryId": "js-advanced"
     },
     {
@@ -383,7 +383,7 @@
       "categories": [
         "JavaScript Output & Execution Puzzles"
       ],
-      "fileSizeBytes": 158158,
+      "fileSizeBytes": 154192,
       "categoryId": "js-output"
     },
     {
@@ -399,7 +399,7 @@
       "categories": [
         "TypeScript & Type-System Design"
       ],
-      "fileSizeBytes": 211471,
+      "fileSizeBytes": 176280,
       "categoryId": "typescript"
     },
     {
@@ -415,7 +415,7 @@
       "categories": [
         "Angular Architecture, Components & Templates"
       ],
-      "fileSizeBytes": 224407,
+      "fileSizeBytes": 184257,
       "categoryId": "angular-core"
     },
     {
@@ -431,7 +431,7 @@
       "categories": [
         "Angular Directives, Control Flow & Pipes"
       ],
-      "fileSizeBytes": 208293,
+      "fileSizeBytes": 173522,
       "categoryId": "angular-directives-pipes"
     },
     {
@@ -447,7 +447,7 @@
       "categories": [
         "Angular Services & Dependency Injection"
       ],
-      "fileSizeBytes": 214904,
+      "fileSizeBytes": 181334,
       "categoryId": "angular-di"
     },
     {
@@ -463,7 +463,7 @@
       "categories": [
         "Angular Routing & Navigation"
       ],
-      "fileSizeBytes": 218173,
+      "fileSizeBytes": 180493,
       "categoryId": "angular-routing"
     },
     {
@@ -479,7 +479,7 @@
       "categories": [
         "Angular Forms & Validation"
       ],
-      "fileSizeBytes": 215028,
+      "fileSizeBytes": 179678,
       "categoryId": "angular-forms"
     },
     {
@@ -495,7 +495,7 @@
       "categories": [
         "RxJS & Reactive Streams"
       ],
-      "fileSizeBytes": 214222,
+      "fileSizeBytes": 180214,
       "categoryId": "rxjs"
     },
     {
@@ -511,7 +511,7 @@
       "categories": [
         "HTTP, APIs & Data Integration"
       ],
-      "fileSizeBytes": 217129,
+      "fileSizeBytes": 181315,
       "categoryId": "http-api"
     },
     {
@@ -527,7 +527,7 @@
       "categories": [
         "Change Detection & Angular Internals"
       ],
-      "fileSizeBytes": 218012,
+      "fileSizeBytes": 180195,
       "categoryId": "change-detection"
     },
     {
@@ -543,7 +543,7 @@
       "categories": [
         "Angular Signals & Reactive Interop"
       ],
-      "fileSizeBytes": 207576,
+      "fileSizeBytes": 173251,
       "categoryId": "signals"
     },
     {
@@ -559,7 +559,7 @@
       "categories": [
         "State Management & NgRx"
       ],
-      "fileSizeBytes": 202189,
+      "fileSizeBytes": 168723,
       "categoryId": "state-management"
     },
     {
@@ -575,7 +575,7 @@
       "categories": [
         "Angular & Frontend Performance"
       ],
-      "fileSizeBytes": 216770,
+      "fileSizeBytes": 183002,
       "categoryId": "performance"
     },
     {
@@ -591,7 +591,7 @@
       "categories": [
         "Angular & Frontend Security"
       ],
-      "fileSizeBytes": 213914,
+      "fileSizeBytes": 177976,
       "categoryId": "security"
     },
     {
@@ -607,7 +607,7 @@
       "categories": [
         "Angular Testing & Quality Engineering"
       ],
-      "fileSizeBytes": 217995,
+      "fileSizeBytes": 181206,
       "categoryId": "testing"
     },
     {
@@ -623,7 +623,7 @@
       "categories": [
         "SSR, Hydration & Rendering Strategies"
       ],
-      "fileSizeBytes": 212360,
+      "fileSizeBytes": 175684,
       "categoryId": "ssr-hydration"
     },
     {
@@ -639,7 +639,7 @@
       "categories": [
         "Frontend Architecture & Design Patterns"
       ],
-      "fileSizeBytes": 217102,
+      "fileSizeBytes": 184266,
       "categoryId": "architecture"
     },
     {
@@ -655,7 +655,7 @@
       "categories": [
         "Angular Ecosystem, Material, PWA & Monorepos"
       ],
-      "fileSizeBytes": 217808,
+      "fileSizeBytes": 179994,
       "categoryId": "ecosystem"
     },
     {
@@ -671,7 +671,7 @@
       "categories": [
         "AngularJS Migration & Version Upgrades"
       ],
-      "fileSizeBytes": 221019,
+      "fileSizeBytes": 185843,
       "categoryId": "migration"
     },
     {
@@ -687,7 +687,7 @@
       "categories": [
         "JavaScript Coding Practice"
       ],
-      "fileSizeBytes": 214861,
+      "fileSizeBytes": 182752,
       "categoryId": "js-coding"
     },
     {
@@ -703,7 +703,7 @@
       "categories": [
         "HTML & CSS Practical UI Exercises"
       ],
-      "fileSizeBytes": 212104,
+      "fileSizeBytes": 179179,
       "categoryId": "html-css-practice"
     },
     {
@@ -719,7 +719,7 @@
       "categories": [
         "Angular Coding Practice"
       ],
-      "fileSizeBytes": 205596,
+      "fileSizeBytes": 173017,
       "categoryId": "angular-coding"
     },
     {
@@ -735,7 +735,7 @@
       "categories": [
         "Angular & Frontend Debugging"
       ],
-      "fileSizeBytes": 224629,
+      "fileSizeBytes": 190260,
       "categoryId": "debugging"
     },
     {
@@ -751,7 +751,7 @@
       "categories": [
         "Real-World Frontend & Angular Scenarios"
       ],
-      "fileSizeBytes": 209500,
+      "fileSizeBytes": 175176,
       "categoryId": "scenarios"
     },
     {
@@ -767,7 +767,7 @@
       "categories": [
         "Frontend System Design"
       ],
-      "fileSizeBytes": 215445,
+      "fileSizeBytes": 179348,
       "categoryId": "system-design"
     },
     {
@@ -783,7 +783,7 @@
       "categories": [
         "Git, CI/CD & Engineering Workflow"
       ],
-      "fileSizeBytes": 212822,
+      "fileSizeBytes": 178354,
       "categoryId": "git-cicd"
     },
     {
@@ -831,7 +831,7 @@
       "categories": [
         "Rare, Tricky & Advanced Interview Questions"
       ],
-      "fileSizeBytes": 208987,
+      "fileSizeBytes": 173746,
       "categoryId": "advanced-rare"
     }
   ],
@@ -850,7 +850,7 @@
         "HTML & CSS",
         "Angular"
       ],
-      "fileSizeBytes": 76382
+      "fileSizeBytes": 79924
     },
     {
       "id": "quick-revision-guide",
@@ -895,7 +895,7 @@
         "HR, Behavioral & Managerial Questions",
         "Rare, Tricky & Advanced Interview Questions"
       ],
-      "fileSizeBytes": 396605
+      "fileSizeBytes": 327065
     },
     {
       "id": "interview-follow-ups",
@@ -941,7 +941,7 @@
         "HR, Behavioral & Managerial Questions",
         "Rare, Tricky & Advanced Interview Questions"
       ],
-      "fileSizeBytes": 886311
+      "fileSizeBytes": 790574
     },
     {
       "id": "practical-scenarios",
@@ -986,7 +986,7 @@
         "HR, Behavioral & Managerial Questions",
         "Rare, Tricky & Advanced Interview Questions"
       ],
-      "fileSizeBytes": 263787
+      "fileSizeBytes": 185923
     }
   ],
   "completePdfBundleUrl": "/downloads/complete-pdf-bundle.zip",
