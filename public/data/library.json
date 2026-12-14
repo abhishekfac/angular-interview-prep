@@ -990,5 +990,7 @@
     }
   ],
   "completePdfBundleUrl": "/downloads/complete-pdf-bundle.zip",
-  "sourceProjectUrl": "/downloads/preparation-master-source.zip"
+  "sourceProjectUrl": "/downloads/preparation-master-source.zip",
+  "totalQuestions": 1685,
+  "totalCategories": 48
 }

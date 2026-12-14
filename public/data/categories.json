@@ -1,959 +1,1106 @@
 [
   {
-    "id": "html-browser",
-    "name": "HTML5 & Browser Foundations",
+    "id": "html5",
+    "name": "1. HTML5 Interview Questions",
     "group": "HTML & CSS",
-    "description": "Semantic markup, forms, accessibility, SEO, DOM construction, storage, and browser APIs.",
-    "count": 52,
+    "description": "Semantic HTML, forms, attributes vs properties, storage, events, DOM, accessibility, and browser rendering.",
+    "count": 50,
     "completedCount": 0,
-    "remainingCount": 52,
+    "remainingCount": 50,
     "progressPercent": 0,
     "startNumber": 1,
-    "endNumber": 52,
-    "questionRange": "Q1-Q52",
+    "endNumber": 50,
+    "questionRange": "Q1-Q50",
     "difficultyCounts": {
-      "Beginner": 18,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 20,
+      "Intermediate": 20,
+      "Advanced": 10
     },
     "topics": [
-      "semantic landmarks and sectioning",
-      "form semantics and native validation",
-      "HTML input types and autocomplete",
-      "accessible names and relationships",
-      "document metadata and search visibility",
-      "DOM parsing and rendering pipeline",
-      "browser storage and persistence",
-      "history, fetch, and observer APIs"
+      "Beginner (20)",
+      "Intermediate (20)",
+      "Advanced (10)"
     ],
-    "coverage": "Semantic markup, forms, accessibility, SEO, DOM construction, storage, and browser APIs."
+    "coverage": "Semantic HTML, forms, attributes vs properties, storage, events, DOM, accessibility, and browser rendering."
   },
   {
-    "id": "css-layout",
-    "name": "CSS Layout, Responsive Design & Architecture",
+    "id": "css3",
+    "name": "2. CSS3 Interview Questions",
     "group": "HTML & CSS",
-    "description": "Selectors, cascade, box model, layout systems, responsive behavior, motion, and maintainable styling.",
-    "count": 52,
+    "description": "Box model, Flexbox, Grid, specificity, responsive design, SCSS, encapsulation, and rendering performance.",
+    "count": 50,
     "completedCount": 0,
-    "remainingCount": 52,
+    "remainingCount": 50,
     "progressPercent": 0,
-    "startNumber": 53,
-    "endNumber": 104,
-    "questionRange": "Q53-Q104",
+    "startNumber": 51,
+    "endNumber": 100,
+    "questionRange": "Q51-Q100",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 18,
-      "Advanced": 17
+      "Beginner": 15,
+      "Intermediate": 20,
+      "Advanced": 15
     },
     "topics": [
-      "cascade, specificity, and layers",
-      "box sizing and containing blocks",
-      "Flexbox alignment and sizing",
-      "CSS Grid track sizing",
-      "responsive breakpoints and fluid units",
-      "positioning, stacking, and overflow",
-      "pseudo-classes, pseudo-elements, and motion",
-      "custom properties, BEM, and style boundaries"
+      "Beginner (15)",
+      "Intermediate (20)",
+      "Advanced (15)"
     ],
-    "coverage": "Selectors, cascade, box model, layout systems, responsive behavior, motion, and maintainable styling."
+    "coverage": "Box model, Flexbox, Grid, specificity, responsive design, SCSS, encapsulation, and rendering performance."
   },
   {
-    "id": "js-fundamentals",
-    "name": "JavaScript Fundamentals",
+    "id": "javascript",
+    "name": "3. JavaScript Interview Questions",
     "group": "JavaScript",
-    "description": "Language values, scope, functions, objects, arrays, coercion, memory, and everyday transformations.",
-    "count": 51,
+    "description": "Fundamentals, functions & objects, arrays & strings, asynchronous JS, event loop, and advanced ES6+.",
+    "count": 100,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 100,
     "progressPercent": 0,
-    "startNumber": 105,
-    "endNumber": 155,
-    "questionRange": "Q105-Q155",
+    "startNumber": 101,
+    "endNumber": 200,
+    "questionRange": "Q101-Q200",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 40,
+      "Intermediate": 40,
+      "Advanced": 20
     },
     "topics": [
-      "lexical scope and the temporal dead zone",
-      "hoisting and declaration behavior",
-      "closures and lexical environments",
-      "this binding and arrow functions",
-      "prototype chains and inheritance",
-      "array/object identity and copying",
-      "coercion, equality, and truthiness",
-      "map, filter, reduce, and destructuring"
+      "Beginner (40)",
+      "Intermediate (40)",
+      "Advanced (20)"
     ],
-    "coverage": "Language values, scope, functions, objects, arrays, coercion, memory, and everyday transformations."
-  },
-  {
-    "id": "js-advanced",
-    "name": "Advanced JavaScript & Asynchronous Programming",
-    "group": "JavaScript",
-    "description": "Execution order, promises, event handling, functional techniques, modules, iterators, and worker APIs.",
-    "count": 51,
-    "completedCount": 0,
-    "remainingCount": 51,
-    "progressPercent": 0,
-    "startNumber": 156,
-    "endNumber": 206,
-    "questionRange": "Q156-Q206",
-    "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
-    },
-    "topics": [
-      "execution contexts and the call stack",
-      "event loop and task queues",
-      "promises and async/await",
-      "error propagation and cancellation",
-      "call, apply, bind, and currying",
-      "debouncing and throttling",
-      "event propagation and delegation",
-      "modules, iterators, generators, and workers"
-    ],
-    "coverage": "Execution order, promises, event handling, functional techniques, modules, iterators, and worker APIs."
-  },
-  {
-    "id": "js-output",
-    "name": "JavaScript Output & Execution Puzzles",
-    "group": "JavaScript",
-    "description": "Output tracing for hoisting, closures, this, coercion, promises, sparse arrays, references, and prototypes.",
-    "count": 51,
-    "completedCount": 0,
-    "remainingCount": 51,
-    "progressPercent": 0,
-    "startNumber": 207,
-    "endNumber": 257,
-    "questionRange": "Q207-Q257",
-    "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
-    },
-    "topics": [
-      "var and function hoisting",
-      "temporal dead zone",
-      "closures over loop bindings",
-      "receiver-dependent this",
-      "implicit coercion and operators",
-      "promise jobs and timer order",
-      "sparse arrays and array callbacks",
-      "references and prototype lookup"
-    ],
-    "coverage": "Output tracing for hoisting, closures, this, coercion, promises, sparse arrays, references, and prototypes."
+    "coverage": "Fundamentals, functions & objects, arrays & strings, asynchronous JS, event loop, and advanced ES6+."
   },
   {
     "id": "typescript",
-    "name": "TypeScript & Type-System Design",
+    "name": "4. TypeScript Interview Questions",
     "group": "TypeScript",
-    "description": "Inference, structural typing, generics, narrowing, utility types, strictness, and Angular-facing contracts.",
-    "count": 51,
+    "description": "Type inference, narrowing, generics, utility types, conditional/mapped types, and strict mode.",
+    "count": 60,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 60,
     "progressPercent": 0,
-    "startNumber": 258,
-    "endNumber": 308,
-    "questionRange": "Q258-Q308",
+    "startNumber": 201,
+    "endNumber": 260,
+    "questionRange": "Q201-Q260",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 20,
+      "Intermediate": 20,
+      "Advanced": 20
     },
     "topics": [
-      "inference, strict mode, and nullability",
-      "interfaces, aliases, and structural typing",
-      "generics and constraints",
-      "union narrowing and type guards",
-      "utility and mapped types",
-      "unknown, any, never, and void",
-      "classes, access modifiers, and abstract contracts",
-      "decorators, modules, and Angular typing"
+      "Beginner (20)",
+      "Intermediate (20)",
+      "Advanced (20)"
     ],
-    "coverage": "Inference, structural typing, generics, narrowing, utility types, strictness, and Angular-facing contracts."
+    "coverage": "Type inference, narrowing, generics, utility types, conditional/mapped types, and strict mode."
   },
   {
-    "id": "angular-core",
-    "name": "Angular Architecture, Components & Templates",
+    "id": "angular-fundamentals",
+    "name": "5. Angular Fundamentals",
     "group": "Angular",
-    "description": "Angular workspaces, standalone architecture, components, templates, binding, lifecycle, and communication APIs.",
-    "count": 51,
+    "description": "Core Angular architecture, AOT/JIT, Ivy, standalone bootstrapping, and workspace files.",
+    "count": 50,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 50,
     "progressPercent": 0,
-    "startNumber": 309,
-    "endNumber": 359,
-    "questionRange": "Q309-Q359",
+    "startNumber": 261,
+    "endNumber": 310,
+    "questionRange": "Q261-Q310",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 25,
+      "Intermediate": 15,
+      "Advanced": 10
     },
     "topics": [
-      "workspace, CLI, and project structure",
-      "standalone bootstrapping and imports",
-      "component metadata and template compilation",
-      "interpolation, property, event, and two-way binding",
-      "lifecycle hooks and render timing",
-      "inputs, outputs, and component communication",
-      "ViewChild, ContentChild, and host APIs",
-      "NgModules and mixed application boundaries"
+      "Beginner (25)",
+      "Intermediate (15)",
+      "Advanced (10)"
     ],
-    "coverage": "Angular workspaces, standalone architecture, components, templates, binding, lifecycle, and communication APIs."
+    "coverage": "Core Angular architecture, AOT/JIT, Ivy, standalone bootstrapping, and workspace files."
   },
   {
-    "id": "angular-directives-pipes",
-    "name": "Angular Directives, Control Flow & Pipes",
+    "id": "angular-cli",
+    "name": "6. Angular CLI & Project Configuration",
     "group": "Angular",
-    "description": "Built-in and custom directives, modern template control flow, pipe purity, async rendering, and performance.",
-    "count": 51,
+    "description": "CLI commands, generators, build configurations, environments, tree shaking, and build debugging.",
+    "count": 25,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 25,
     "progressPercent": 0,
-    "startNumber": 360,
+    "startNumber": 311,
+    "endNumber": 335,
+    "questionRange": "Q311-Q335",
+    "difficultyCounts": {
+      "Beginner": 10,
+      "Intermediate": 10,
+      "Advanced": 5
+    },
+    "topics": [
+      "Beginner (10)",
+      "Intermediate (10)",
+      "Advanced (5)"
+    ],
+    "coverage": "CLI commands, generators, build configurations, environments, tree shaking, and build debugging."
+  },
+  {
+    "id": "components",
+    "name": "7. Components & Component Communication",
+    "group": "Angular",
+    "description": "Inputs, outputs, signals, lifecycle hooks, content projection, ViewChild/ContentChild, and dynamic components.",
+    "count": 55,
+    "completedCount": 0,
+    "remainingCount": 55,
+    "progressPercent": 0,
+    "startNumber": 336,
+    "endNumber": 390,
+    "questionRange": "Q336-Q390",
+    "difficultyCounts": {
+      "Beginner": 15,
+      "Intermediate": 20,
+      "Advanced": 20
+    },
+    "topics": [
+      "Beginner (15)",
+      "Intermediate (20)",
+      "Advanced (20)"
+    ],
+    "coverage": "Inputs, outputs, signals, lifecycle hooks, content projection, ViewChild/ContentChild, and dynamic components."
+  },
+  {
+    "id": "data-binding",
+    "name": "8. Data Binding",
+    "group": "Angular",
+    "description": "Interpolation, property, event, two-way, class, style, and attribute binding.",
+    "count": 20,
+    "completedCount": 0,
+    "remainingCount": 20,
+    "progressPercent": 0,
+    "startNumber": 391,
     "endNumber": 410,
-    "questionRange": "Q360-Q410",
+    "questionRange": "Q391-Q410",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 10,
+      "Intermediate": 10,
+      "Advanced": 0
     },
     "topics": [
-      "structural directives and view containers",
-      "modern @if, @for, and @switch",
-      "attribute directives and host bindings",
-      "custom directives and injection context",
-      "pure and impure pipes",
-      "AsyncPipe and subscription ownership",
-      "pipe performance and formatting",
-      "custom pipe design and testing"
+      "Beginner (10)",
+      "Intermediate (10)"
     ],
-    "coverage": "Built-in and custom directives, modern template control flow, pipe purity, async rendering, and performance."
+    "coverage": "Interpolation, property, event, two-way, class, style, and attribute binding."
   },
   {
-    "id": "angular-di",
-    "name": "Angular Services & Dependency Injection",
+    "id": "directives",
+    "name": "9. Directives & Control Flow",
     "group": "Angular",
-    "description": "Provider records, injection tokens, hierarchical injectors, service lifetime, functional injection, and service design.",
-    "count": 51,
+    "description": "Structural & attribute directives, HostListener/HostBinding, and modern @if, @for, @switch, @defer.",
+    "count": 39,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 39,
     "progressPercent": 0,
     "startNumber": 411,
-    "endNumber": 461,
-    "questionRange": "Q411-Q461",
+    "endNumber": 449,
+    "questionRange": "Q411-Q449",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 10,
+      "Intermediate": 15,
+      "Advanced": 14
     },
     "topics": [
-      "providedIn and provider scopes",
-      "hierarchical injectors and resolution",
-      "InjectionToken and runtime values",
-      "constructor injection and inject()",
-      "factory, value, and class providers",
-      "service communication and ownership",
-      "circular dependencies and token design",
-      "testing and overriding providers"
+      "Beginner (10)",
+      "Intermediate (15)",
+      "Advanced (14)"
     ],
-    "coverage": "Provider records, injection tokens, hierarchical injectors, service lifetime, functional injection, and service design."
+    "coverage": "Structural & attribute directives, HostListener/HostBinding, and modern @if, @for, @switch, @defer."
   },
   {
-    "id": "angular-routing",
-    "name": "Angular Routing & Navigation",
+    "id": "pipes",
+    "name": "10. Pipes",
     "group": "Angular",
-    "description": "Route trees, parameters, lazy loading, guards, resolvers, navigation lifecycle, and protected feature access.",
-    "count": 51,
+    "description": "Built-in pipes, pure vs impure pipes, AsyncPipe subscription handling, and custom pipes.",
+    "count": 26,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 26,
     "progressPercent": 0,
-    "startNumber": 462,
-    "endNumber": 512,
-    "questionRange": "Q462-Q512",
+    "startNumber": 450,
+    "endNumber": 475,
+    "questionRange": "Q450-Q475",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 11,
+      "Intermediate": 10,
+      "Advanced": 5
     },
     "topics": [
-      "route configuration and RouterOutlet",
-      "route parameters and query parameters",
-      "child routes and route data",
-      "lazy loading and preloading",
-      "guards, authentication, and authorization",
-      "resolvers and navigation data",
-      "navigation events and route reuse",
-      "errors, redirects, and deep links"
+      "Beginner (11)",
+      "Intermediate (10)",
+      "Advanced (5)"
     ],
-    "coverage": "Route trees, parameters, lazy loading, guards, resolvers, navigation lifecycle, and protected feature access."
+    "coverage": "Built-in pipes, pure vs impure pipes, AsyncPipe subscription handling, and custom pipes."
   },
   {
-    "id": "angular-forms",
-    "name": "Angular Forms & Validation",
+    "id": "dependency-injection",
+    "name": "11. Dependency Injection (DI)",
     "group": "Angular",
-    "description": "Template-driven and reactive forms, dynamic controls, validators, custom accessors, and submission states.",
-    "count": 51,
+    "description": "Injectors, providers, InjectionToken, inject(), resolution modifiers, and circular dependencies.",
+    "count": 35,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 35,
     "progressPercent": 0,
-    "startNumber": 513,
-    "endNumber": 563,
-    "questionRange": "Q513-Q563",
+    "startNumber": 476,
+    "endNumber": 510,
+    "questionRange": "Q476-Q510",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 9,
+      "Intermediate": 14,
+      "Advanced": 12
     },
     "topics": [
-      "template-driven versus reactive forms",
-      "FormControl, FormGroup, FormArray, and FormBuilder",
-      "sync, async, and cross-field validation",
-      "ControlValueAccessor and reusable controls",
-      "dynamic forms and schema-driven fields",
-      "form state and accessible errors",
-      "submission, reset, and server validation",
-      "form testing and performance"
+      "Beginner (9)",
+      "Intermediate (14)",
+      "Advanced (12)"
     ],
-    "coverage": "Template-driven and reactive forms, dynamic controls, validators, custom accessors, and submission states."
+    "coverage": "Injectors, providers, InjectionToken, inject(), resolution modifiers, and circular dependencies."
+  },
+  {
+    "id": "services",
+    "name": "12. Services",
+    "group": "Angular",
+    "description": "Service architecture, state sharing, API caching, and reusable service design.",
+    "count": 20,
+    "completedCount": 0,
+    "remainingCount": 20,
+    "progressPercent": 0,
+    "startNumber": 511,
+    "endNumber": 530,
+    "questionRange": "Q511-Q530",
+    "difficultyCounts": {
+      "Beginner": 7,
+      "Intermediate": 8,
+      "Advanced": 5
+    },
+    "topics": [
+      "Beginner (7)",
+      "Intermediate (8)",
+      "Advanced (5)"
+    ],
+    "coverage": "Service architecture, state sharing, API caching, and reusable service design."
+  },
+  {
+    "id": "routing",
+    "name": "13. Angular Routing",
+    "group": "Angular",
+    "description": "Routes, RouterOutlet, lazy loading, functional guards, resolvers, and navigation edge cases.",
+    "count": 56,
+    "completedCount": 0,
+    "remainingCount": 56,
+    "progressPercent": 0,
+    "startNumber": 531,
+    "endNumber": 586,
+    "questionRange": "Q531-Q586",
+    "difficultyCounts": {
+      "Beginner": 15,
+      "Intermediate": 25,
+      "Advanced": 16
+    },
+    "topics": [
+      "Beginner (15)",
+      "Intermediate (25)",
+      "Advanced (16)"
+    ],
+    "coverage": "Routes, RouterOutlet, lazy loading, functional guards, resolvers, and navigation edge cases."
+  },
+  {
+    "id": "forms",
+    "name": "14. Angular Forms",
+    "group": "Angular",
+    "description": "Template-driven vs reactive forms, validation, ControlValueAccessor, dynamic forms, and Signal Forms.",
+    "count": 66,
+    "completedCount": 0,
+    "remainingCount": 66,
+    "progressPercent": 0,
+    "startNumber": 587,
+    "endNumber": 652,
+    "questionRange": "Q587-Q652",
+    "difficultyCounts": {
+      "Beginner": 14,
+      "Intermediate": 30,
+      "Advanced": 22
+    },
+    "topics": [
+      "Beginner (14)",
+      "Intermediate (30)",
+      "Advanced (22)"
+    ],
+    "coverage": "Template-driven vs reactive forms, validation, ControlValueAccessor, dynamic forms, and Signal Forms."
   },
   {
     "id": "rxjs",
-    "name": "RxJS & Reactive Streams",
+    "name": "15. RxJS & Observables",
     "group": "Angular",
-    "description": "Observable execution, subjects, operators, concurrency policies, multicasting, errors, and lifecycle-safe subscriptions.",
-    "count": 51,
+    "description": "Observables, Subjects, flattening operators, error handling, subscription teardown, and marble testing.",
+    "count": 88,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 88,
     "progressPercent": 0,
-    "startNumber": 564,
-    "endNumber": 614,
-    "questionRange": "Q564-Q614",
+    "startNumber": 653,
+    "endNumber": 740,
+    "questionRange": "Q653-Q740",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 20,
+      "Intermediate": 38,
+      "Advanced": 30
     },
     "topics": [
-      "observable execution and subscriptions",
-      "Subject, BehaviorSubject, ReplaySubject, AsyncSubject",
-      "switchMap, mergeMap, concatMap, exhaustMap",
-      "debounceTime and distinctUntilChanged",
-      "combination and creation operators",
-      "error handling, retry, and recovery",
-      "multicasting and shareReplay",
-      "teardown, takeUntil, and Angular integration"
+      "Beginner (20)",
+      "Intermediate (38)",
+      "Advanced (30)"
     ],
-    "coverage": "Observable execution, subjects, operators, concurrency policies, multicasting, errors, and lifecycle-safe subscriptions."
+    "coverage": "Observables, Subjects, flattening operators, error handling, subscription teardown, and marble testing."
   },
   {
-    "id": "http-api",
-    "name": "HTTP, APIs & Data Integration",
+    "id": "http",
+    "name": "16. Angular HTTP Client & API Integration",
     "group": "Angular",
-    "description": "HttpClient, interceptors, request contracts, cancellation, retries, uploads, pagination, caching, and API security.",
-    "count": 51,
+    "description": "HttpClient, functional interceptors, token refresh, error handling, caching, and file transfer.",
+    "count": 40,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 40,
     "progressPercent": 0,
-    "startNumber": 615,
-    "endNumber": 665,
-    "questionRange": "Q615-Q665",
+    "startNumber": 741,
+    "endNumber": 780,
+    "questionRange": "Q741-Q780",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 12,
+      "Intermediate": 14,
+      "Advanced": 14
     },
     "topics": [
-      "HttpClient methods and typed responses",
-      "functional interceptors and request policy",
-      "headers, query params, and HTTP semantics",
-      "authentication tokens and origin boundaries",
-      "error mapping and retry safety",
-      "request cancellation and loading states",
-      "pagination, uploads, and downloads",
-      "caching and API security"
+      "Beginner (12)",
+      "Intermediate (14)",
+      "Advanced (14)"
     ],
-    "coverage": "HttpClient, interceptors, request contracts, cancellation, retries, uploads, pagination, caching, and API security."
+    "coverage": "HttpClient, functional interceptors, token refresh, error handling, caching, and file transfer."
   },
   {
     "id": "change-detection",
-    "name": "Change Detection & Angular Internals",
+    "name": "17. Angular Change Detection",
     "group": "Angular",
-    "description": "Zone-based scheduling, OnPush, tree traversal, ChangeDetectorRef, render lifecycle, and zoneless behavior.",
-    "count": 51,
+    "description": "Default vs OnPush, Zone.js, zoneless Angular, ChangeDetectorRef, and ExpressionChanged errors.",
+    "count": 35,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 35,
     "progressPercent": 0,
-    "startNumber": 666,
-    "endNumber": 716,
-    "questionRange": "Q666-Q716",
+    "startNumber": 781,
+    "endNumber": 815,
+    "questionRange": "Q781-Q815",
     "difficultyCounts": {
-      "Beginner": 17,
+      "Beginner": 0,
       "Intermediate": 17,
-      "Advanced": 17
+      "Advanced": 18
     },
     "topics": [
-      "default change detection and tree traversal",
-      "OnPush inputs and events",
-      "Zone.js and NgZone",
-      "ChangeDetectorRef marking and detection",
-      "detach, reattach, and manual rendering",
-      "render lifecycle and expression stability",
-      "signals and change-detection notifications",
-      "zoneless applications and compatibility"
+      "Intermediate (17)",
+      "Advanced (18)"
     ],
-    "coverage": "Zone-based scheduling, OnPush, tree traversal, ChangeDetectorRef, render lifecycle, and zoneless behavior."
+    "coverage": "Default vs OnPush, Zone.js, zoneless Angular, ChangeDetectorRef, and ExpressionChanged errors."
   },
   {
     "id": "signals",
-    "name": "Angular Signals & Reactive Interop",
+    "name": "18. Angular Signals",
     "group": "Angular",
-    "description": "Writable and computed signals, effects, signal inputs, model APIs, and RxJS interoperability.",
-    "count": 51,
+    "description": "signal, computed, effect, linkedSignal, resource/httpResource, signal inputs/queries, and RxJS interop.",
+    "count": 45,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 45,
     "progressPercent": 0,
-    "startNumber": 717,
-    "endNumber": 767,
-    "questionRange": "Q717-Q767",
+    "startNumber": 816,
+    "endNumber": 860,
+    "questionRange": "Q816-Q860",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 12,
+      "Intermediate": 19,
+      "Advanced": 14
     },
     "topics": [
-      "signal and WritableSignal updates",
-      "computed derivation and memoization",
-      "effect timing, cleanup, and side effects",
-      "signal inputs, outputs, and model inputs",
-      "toSignal and toObservable interoperability",
-      "signals versus RxJS",
-      "readonly signals and state boundaries",
-      "signal performance and common mistakes"
+      "Beginner (12)",
+      "Intermediate (19)",
+      "Advanced (14)"
     ],
-    "coverage": "Writable and computed signals, effects, signal inputs, model APIs, and RxJS interoperability."
+    "coverage": "signal, computed, effect, linkedSignal, resource/httpResource, signal inputs/queries, and RxJS interop."
   },
   {
     "id": "state-management",
-    "name": "State Management & NgRx",
+    "name": "19. State Management & NgRx",
     "group": "Angular",
-    "description": "Local and shared state, immutable transitions, NgRx primitives, facades, entity normalization, and Signal Store.",
-    "count": 51,
+    "description": "Local/shared/server state, NgRx Store/Actions/Reducers/Effects/Selectors, SignalStore, and state architecture.",
+    "count": 40,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 40,
     "progressPercent": 0,
-    "startNumber": 768,
-    "endNumber": 818,
-    "questionRange": "Q768-Q818",
+    "startNumber": 861,
+    "endNumber": 900,
+    "questionRange": "Q861-Q900",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 14,
+      "Intermediate": 14,
+      "Advanced": 12
     },
     "topics": [
-      "component state versus shared state",
-      "NgRx actions and reducers",
-      "selectors and memoization",
-      "effects and side-effect boundaries",
-      "Entity normalization and immutable updates",
-      "facade and repository patterns",
-      "ComponentStore and Signal Store",
-      "state debugging and store selection"
+      "Beginner (14)",
+      "Intermediate (14)",
+      "Advanced (12)"
     ],
-    "coverage": "Local and shared state, immutable transitions, NgRx primitives, facades, entity normalization, and Signal Store."
+    "coverage": "Local/shared/server state, NgRx Store/Actions/Reducers/Effects/Selectors, SignalStore, and state architecture."
   },
   {
     "id": "performance",
-    "name": "Angular & Frontend Performance",
+    "name": "20. Angular Performance Optimization",
     "group": "Angular",
-    "description": "Loading strategy, rendering cost, large collections, bundles, caching, image delivery, profiling, and Core Web Vitals.",
-    "count": 51,
+    "description": "Bundle splitting, lazy loading, OnPush, virtual scroll, @defer, Core Web Vitals, and profiling.",
+    "count": 45,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 45,
     "progressPercent": 0,
-    "startNumber": 819,
-    "endNumber": 869,
-    "questionRange": "Q819-Q869",
+    "startNumber": 901,
+    "endNumber": 945,
+    "questionRange": "Q901-Q945",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 0,
+      "Intermediate": 23,
+      "Advanced": 22
     },
     "topics": [
-      "lazy routes, deferrable views, and preloading",
-      "OnPush, signals, and template work",
-      "tracking, virtualization, and large lists",
-      "bundle budgets, tree shaking, and dependencies",
-      "image, font, and network delivery",
-      "caching and memoization",
-      "profiling and Core Web Vitals",
-      "layout thrashing and third-party code"
+      "Intermediate (23)",
+      "Advanced (22)"
     ],
-    "coverage": "Loading strategy, rendering cost, large collections, bundles, caching, image delivery, profiling, and Core Web Vitals."
+    "coverage": "Bundle splitting, lazy loading, OnPush, virtual scroll, @defer, Core Web Vitals, and profiling."
   },
   {
     "id": "security",
-    "name": "Angular & Frontend Security",
+    "name": "21. Angular Security",
     "group": "Angular",
-    "description": "XSS, sanitization, browser policy, tokens, CSRF, authorization, secure transport, and dependency risk.",
-    "count": 51,
+    "description": "XSS, CSRF, DomSanitizer, CSP, CORS, JWT storage, HttpOnly cookies, and secret protection.",
+    "count": 25,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 25,
     "progressPercent": 0,
-    "startNumber": 870,
-    "endNumber": 920,
-    "questionRange": "Q870-Q920",
+    "startNumber": 946,
+    "endNumber": 970,
+    "questionRange": "Q946-Q970",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 0,
+      "Intermediate": 13,
+      "Advanced": 12
     },
     "topics": [
-      "XSS and contextual escaping",
-      "DomSanitizer and trusted values",
-      "CSRF, cookies, and same-site policy",
-      "Content Security Policy and Trusted Types",
-      "JWT and token storage threat models",
-      "authentication versus authorization",
-      "secure API communication and secrets",
-      "dependency and browser security hygiene"
+      "Intermediate (13)",
+      "Advanced (12)"
     ],
-    "coverage": "XSS, sanitization, browser policy, tokens, CSRF, authorization, secure transport, and dependency risk."
+    "coverage": "XSS, CSRF, DomSanitizer, CSP, CORS, JWT storage, HttpOnly cookies, and secret protection."
   },
   {
     "id": "testing",
-    "name": "Angular Testing & Quality Engineering",
+    "name": "22. Angular Testing",
     "group": "Angular",
-    "description": "Unit and integration tests, TestBed, HTTP mocks, async streams, forms, E2E tools, and trustworthy test design.",
-    "count": 51,
+    "description": "Unit/integration/E2E testing, Jasmine, Jest, Vitest, TestBed, fakeAsync, and HttpTestingController.",
+    "count": 40,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 40,
     "progressPercent": 0,
-    "startNumber": 921,
-    "endNumber": 971,
-    "questionRange": "Q921-Q971",
+    "startNumber": 971,
+    "endNumber": 1010,
+    "questionRange": "Q971-Q1010",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 11,
+      "Intermediate": 19,
+      "Advanced": 10
     },
     "topics": [
-      "unit, integration, and component boundaries",
-      "TestBed, fixtures, and change detection",
-      "service testing, spies, and fakes",
-      "HTTP testing and request assertions",
-      "async tests, Observables, and timers",
-      "forms and validation testing",
-      "Jasmine, Karma, Jest, and runner choices",
-      "Playwright, Cypress, and E2E strategy"
+      "Beginner (11)",
+      "Intermediate (19)",
+      "Advanced (10)"
     ],
-    "coverage": "Unit and integration tests, TestBed, HTTP mocks, async streams, forms, E2E tools, and trustworthy test design."
+    "coverage": "Unit/integration/E2E testing, Jasmine, Jest, Vitest, TestBed, fakeAsync, and HttpTestingController."
   },
   {
     "id": "ssr-hydration",
-    "name": "SSR, Hydration & Rendering Strategies",
+    "name": "23. Angular Rendering, SSR & Hydration",
     "group": "Angular",
-    "description": "Client rendering, server rendering, prerendering, hydration, browser-only APIs, SEO, and transfer-state trade-offs.",
-    "count": 51,
+    "description": "CSR, SSR, SSG, hydration, incremental hydration, event replay, and platform browser checks.",
+    "count": 25,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 25,
     "progressPercent": 0,
-    "startNumber": 972,
-    "endNumber": 1022,
-    "questionRange": "Q972-Q1022",
+    "startNumber": 1011,
+    "endNumber": 1035,
+    "questionRange": "Q1011-Q1035",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 0,
+      "Intermediate": 10,
+      "Advanced": 15
     },
     "topics": [
-      "CSR, SSR, and prerendering",
-      "Angular SSR setup and request handling",
-      "hydration and DOM reuse",
-      "incremental hydration and deferred activation",
-      "browser-only APIs and platform guards",
-      "SEO, metadata, and rendered content",
-      "SSR performance and cache trade-offs",
-      "hydration mismatch diagnosis"
+      "Intermediate (10)",
+      "Advanced (15)"
     ],
-    "coverage": "Client rendering, server rendering, prerendering, hydration, browser-only APIs, SEO, and transfer-state trade-offs."
+    "coverage": "CSR, SSR, SSG, hydration, incremental hydration, event replay, and platform browser checks."
   },
   {
     "id": "architecture",
-    "name": "Frontend Architecture & Design Patterns",
+    "name": "24. Angular Architecture & Design Patterns",
     "group": "System Design",
-    "description": "Feature boundaries, SOLID, clean architecture, reusable components, facades, repositories, and scalable Angular organization.",
-    "count": 51,
+    "description": "SOLID principles, design patterns, smart/dumb components, clean folder structure, and reusable UI.",
+    "count": 35,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 35,
     "progressPercent": 0,
-    "startNumber": 1023,
-    "endNumber": 1073,
-    "questionRange": "Q1023-Q1073",
+    "startNumber": 1036,
+    "endNumber": 1070,
+    "questionRange": "Q1036-Q1070",
     "difficultyCounts": {
-      "Beginner": 17,
+      "Beginner": 0,
       "Intermediate": 17,
-      "Advanced": 17
+      "Advanced": 18
     },
     "topics": [
-      "feature-first and standalone architecture",
-      "smart and presentational components",
-      "SOLID and dependency inversion",
-      "facade, repository, and strategy patterns",
-      "reusable components and design systems",
-      "shared code and dependency direction",
-      "monorepo and workspace boundaries",
-      "maintainability and architectural trade-offs"
+      "Intermediate (17)",
+      "Advanced (18)"
     ],
-    "coverage": "Feature boundaries, SOLID, clean architecture, reusable components, facades, repositories, and scalable Angular organization."
+    "coverage": "SOLID principles, design patterns, smart/dumb components, clean folder structure, and reusable UI."
   },
   {
     "id": "ecosystem",
-    "name": "Angular Ecosystem, Material, PWA & Monorepos",
+    "name": "25. Advanced Angular Concepts",
     "group": "Angular",
-    "description": "Angular Material/CDK, overlays, portals, accessibility, PWA, micro-frontends, localization, libraries, and Nx.",
-    "count": 51,
+    "description": "Angular CDK, Material, Portals, Overlays, PWA, WebSockets, Micro-frontends, Nx, and i18n.",
+    "count": 35,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 35,
     "progressPercent": 0,
-    "startNumber": 1074,
-    "endNumber": 1124,
-    "questionRange": "Q1074-Q1124",
+    "startNumber": 1071,
+    "endNumber": 1105,
+    "questionRange": "Q1071-Q1105",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 0,
+      "Intermediate": 14,
+      "Advanced": 21
     },
     "topics": [
-      "Angular Material and theming",
-      "CDK overlay and portal",
-      "drag and drop and accessibility",
-      "PWA and service workers",
-      "micro-frontends and Module Federation",
-      "internationalization and localization",
-      "Angular Elements and Web Components",
-      "libraries, Nx, and custom builders"
+      "Intermediate (14)",
+      "Advanced (21)"
     ],
-    "coverage": "Angular Material/CDK, overlays, portals, accessibility, PWA, micro-frontends, localization, libraries, and Nx."
+    "coverage": "Angular CDK, Material, Portals, Overlays, PWA, WebSockets, Micro-frontends, Nx, and i18n."
   },
   {
     "id": "migration",
-    "name": "AngularJS Migration & Version Upgrades",
+    "name": "26. Angular Version Upgrades & Migration",
     "group": "Angular",
-    "description": "AngularJS coexistence, hybrid migration, CLI migrations, version compatibility, legacy modernization, and rollout planning.",
-    "count": 51,
+    "description": "Angular 12 through 22 changes, standalone migration, functional guards/interceptors, and safe upgrades.",
+    "count": 29,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 29,
     "progressPercent": 0,
-    "startNumber": 1125,
-    "endNumber": 1175,
-    "questionRange": "Q1125-Q1175",
+    "startNumber": 1106,
+    "endNumber": 1134,
+    "questionRange": "Q1106-Q1134",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 0,
+      "Intermediate": 15,
+      "Advanced": 14
     },
     "topics": [
-      "AngularJS and Angular differences",
-      "hybrid applications and ngUpgrade",
-      "incremental migration strategy",
-      "version compatibility and breaking changes",
-      "CLI migrations and deprecations",
-      "dependency and builder upgrades",
-      "modernization without stopping feature work",
-      "migration regression and rollout"
+      "Intermediate (15)",
+      "Advanced (14)"
     ],
-    "coverage": "AngularJS coexistence, hybrid migration, CLI migrations, version compatibility, legacy modernization, and rollout planning."
+    "coverage": "Angular 12 through 22 changes, standalone migration, functional guards/interceptors, and safe upgrades."
   },
   {
     "id": "js-coding",
-    "name": "JavaScript Coding Practice",
+    "name": "27. JavaScript Coding Questions",
     "group": "Coding Practice",
-    "description": "Practical data transformation, string/array/object utilities, async control, and browser-focused helpers.",
-    "count": 51,
+    "description": "Arrays, strings, objects & functions, and Promises/asynchronous coding problems.",
+    "count": 81,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 81,
     "progressPercent": 0,
-    "startNumber": 1176,
-    "endNumber": 1226,
-    "questionRange": "Q1176-Q1226",
+    "startNumber": 1135,
+    "endNumber": 1215,
+    "questionRange": "Q1135-Q1215",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 0,
+      "Intermediate": 46,
+      "Advanced": 35
     },
     "topics": [
-      "string reversal and Unicode",
-      "deduplication and stable order",
-      "flattening nested arrays",
-      "grouping and frequency maps",
-      "missing values and range assumptions",
-      "debounce and throttle utilities",
-      "memoization and promise caching",
-      "custom array transformations and async limits"
+      "Intermediate (46)",
+      "Advanced (35)"
     ],
-    "coverage": "Practical data transformation, string/array/object utilities, async control, and browser-focused helpers."
+    "coverage": "Arrays, strings, objects & functions, and Promises/asynchronous coding problems."
+  },
+  {
+    "id": "js-output",
+    "name": "28. JavaScript Output-Based Questions",
+    "group": "JavaScript",
+    "description": "Output tracing for typeof, coercion, closures, this, async execution order, and hoisting.",
+    "count": 20,
+    "completedCount": 0,
+    "remainingCount": 20,
+    "progressPercent": 0,
+    "startNumber": 1216,
+    "endNumber": 1235,
+    "questionRange": "Q1216-Q1235",
+    "difficultyCounts": {
+      "Beginner": 0,
+      "Intermediate": 10,
+      "Advanced": 10
+    },
+    "topics": [
+      "Intermediate (10)",
+      "Advanced (10)"
+    ],
+    "coverage": "Output tracing for typeof, coercion, closures, this, async execution order, and hoisting."
   },
   {
     "id": "html-css-practice",
-    "name": "HTML & CSS Practical UI Exercises",
+    "name": "29. HTML/CSS Practical Tasks",
     "group": "Coding Practice",
-    "description": "Responsive navigation, cards, dialogs, dropdowns, forms, dashboards, tables, and layout debugging.",
-    "count": 51,
+    "description": "Responsive navbars, login pages, Flexbox/Grid layouts, modals, tables, and theming.",
+    "count": 25,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 25,
     "progressPercent": 0,
-    "startNumber": 1227,
-    "endNumber": 1277,
-    "questionRange": "Q1227-Q1277",
+    "startNumber": 1236,
+    "endNumber": 1260,
+    "questionRange": "Q1236-Q1260",
     "difficultyCounts": {
-      "Beginner": 17,
+      "Beginner": 8,
       "Intermediate": 17,
-      "Advanced": 17
+      "Advanced": 0
     },
     "topics": [
-      "responsive navigation bar",
-      "card grid and dashboard layout",
-      "accessible modal dialog",
-      "dropdown and disclosure behavior",
-      "accessible login and validation form",
-      "responsive data table",
-      "positioning and stacking challenge",
-      "pixel alignment and visual regression"
+      "Beginner (8)",
+      "Intermediate (17)"
     ],
-    "coverage": "Responsive navigation, cards, dialogs, dropdowns, forms, dashboards, tables, and layout debugging."
+    "coverage": "Responsive navbars, login pages, Flexbox/Grid layouts, modals, tables, and theming."
   },
   {
-    "id": "angular-coding",
-    "name": "Angular Coding Practice",
+    "id": "angular-components-coding",
+    "name": "30. Component-Based Coding Tasks",
     "group": "Coding Practice",
-    "description": "Reusable components, forms, search, pagination, guards, interceptors, uploads, signals, and RxJS transformations.",
-    "count": 51,
+    "description": "Counter, parent-child, sibling communication, reusable UI primitives, pipes, and directives.",
+    "count": 20,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 20,
     "progressPercent": 0,
-    "startNumber": 1278,
-    "endNumber": 1328,
-    "questionRange": "Q1278-Q1328",
+    "startNumber": 1261,
+    "endNumber": 1280,
+    "questionRange": "Q1261-Q1280",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 0,
+      "Intermediate": 20,
+      "Advanced": 0
     },
     "topics": [
-      "parent-child reusable component",
-      "debounced search and cancellation",
-      "reactive and dynamic forms",
-      "functional guard and interceptor",
-      "pagination, sorting, and filtering",
-      "signal-based feature state",
-      "custom directive and pipe",
-      "file upload and lazy feature flow"
+      "Intermediate (20)"
     ],
-    "coverage": "Reusable components, forms, search, pagination, guards, interceptors, uploads, signals, and RxJS transformations."
+    "coverage": "Counter, parent-child, sibling communication, reusable UI primitives, pipes, and directives."
   },
   {
-    "id": "debugging",
-    "name": "Angular & Frontend Debugging",
-    "group": "Real-World Scenarios",
-    "description": "Template/compiler errors, injection, routes, change detection, subscriptions, HTTP, builds, and production-only defects.",
-    "count": 51,
+    "id": "angular-crud-coding",
+    "name": "31. Angular CRUD Coding Tasks",
+    "group": "Coding Practice",
+    "description": "CRUD apps, editable tables, search, sort, pagination, bulk actions, CSV export, and file transfer.",
+    "count": 20,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 20,
     "progressPercent": 0,
-    "startNumber": 1329,
-    "endNumber": 1379,
-    "questionRange": "Q1329-Q1379",
+    "startNumber": 1281,
+    "endNumber": 1300,
+    "questionRange": "Q1281-Q1300",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 0,
+      "Intermediate": 20,
+      "Advanced": 0
     },
     "topics": [
-      "template binding and compiler errors",
-      "dependency injection errors",
-      "routing and deep-link failures",
-      "OnPush and stale view updates",
-      "RxJS memory leaks and duplicate requests",
-      "API failure and interceptor ordering",
-      "build, dependency, and environment errors",
-      "browser compatibility and production-only bugs"
+      "Intermediate (20)"
     ],
-    "coverage": "Template/compiler errors, injection, routes, change detection, subscriptions, HTTP, builds, and production-only defects."
+    "coverage": "CRUD apps, editable tables, search, sort, pagination, bulk actions, CSV export, and file transfer."
   },
   {
-    "id": "scenarios",
-    "name": "Real-World Frontend & Angular Scenarios",
-    "group": "Real-World Scenarios",
-    "description": "Production performance, API orchestration, authentication, permissions, forms, legacy code, teamwork, and delivery trade-offs.",
-    "count": 51,
+    "id": "angular-forms-coding",
+    "name": "32. Angular Forms Coding Tasks",
+    "group": "Coding Practice",
+    "description": "Login/registration forms, custom validators, FormArray, multi-step forms, and CVA controls.",
+    "count": 20,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 20,
     "progressPercent": 0,
-    "startNumber": 1380,
+    "startNumber": 1301,
+    "endNumber": 1320,
+    "questionRange": "Q1301-Q1320",
+    "difficultyCounts": {
+      "Beginner": 0,
+      "Intermediate": 20,
+      "Advanced": 0
+    },
+    "topics": [
+      "Intermediate (20)"
+    ],
+    "coverage": "Login/registration forms, custom validators, FormArray, multi-step forms, and CVA controls."
+  },
+  {
+    "id": "angular-api-rxjs-coding",
+    "name": "33. Angular API & RxJS Coding Tasks",
+    "group": "Coding Practice",
+    "description": "API services, interceptors, token refresh, autocomplete, polling, infinite scroll, and Signal interop.",
+    "count": 25,
+    "completedCount": 0,
+    "remainingCount": 25,
+    "progressPercent": 0,
+    "startNumber": 1321,
+    "endNumber": 1345,
+    "questionRange": "Q1321-Q1345",
+    "difficultyCounts": {
+      "Beginner": 0,
+      "Intermediate": 25,
+      "Advanced": 0
+    },
+    "topics": [
+      "Intermediate (25)"
+    ],
+    "coverage": "API services, interceptors, token refresh, autocomplete, polling, infinite scroll, and Signal interop."
+  },
+  {
+    "id": "angular-routing-coding",
+    "name": "34. Angular Routing Coding Tasks",
+    "group": "Coding Practice",
+    "description": "Nested routes, lazy loading, functional guards, resolvers, route/query params, and 404 handling.",
+    "count": 15,
+    "completedCount": 0,
+    "remainingCount": 15,
+    "progressPercent": 0,
+    "startNumber": 1346,
+    "endNumber": 1360,
+    "questionRange": "Q1346-Q1360",
+    "difficultyCounts": {
+      "Beginner": 0,
+      "Intermediate": 15,
+      "Advanced": 0
+    },
+    "topics": [
+      "Intermediate (15)"
+    ],
+    "coverage": "Nested routes, lazy loading, functional guards, resolvers, route/query params, and 404 handling."
+  },
+  {
+    "id": "angular-debugging",
+    "name": "35. Angular Debugging Tasks",
+    "group": "Real-World Scenarios",
+    "description": "Fixing ExpressionChanged errors, NullInjectorError, OnPush stale views, leaks, and build errors.",
+    "count": 20,
+    "completedCount": 0,
+    "remainingCount": 20,
+    "progressPercent": 0,
+    "startNumber": 1361,
+    "endNumber": 1380,
+    "questionRange": "Q1361-Q1380",
+    "difficultyCounts": {
+      "Beginner": 0,
+      "Intermediate": 0,
+      "Advanced": 20
+    },
+    "topics": [
+      "Advanced (20)"
+    ],
+    "coverage": "Fixing ExpressionChanged errors, NullInjectorError, OnPush stale views, leaks, and build errors."
+  },
+  {
+    "id": "component-scenarios",
+    "name": "36. Component & Application Scenarios",
+    "group": "Real-World Scenarios",
+    "description": "Unrelated component sharing, refactoring giant components, dynamic rendering, and common modals/tables.",
+    "count": 10,
+    "completedCount": 0,
+    "remainingCount": 10,
+    "progressPercent": 0,
+    "startNumber": 1381,
+    "endNumber": 1390,
+    "questionRange": "Q1381-Q1390",
+    "difficultyCounts": {
+      "Beginner": 0,
+      "Intermediate": 10,
+      "Advanced": 0
+    },
+    "topics": [
+      "Intermediate (10)"
+    ],
+    "coverage": "Unrelated component sharing, refactoring giant components, dynamic rendering, and common modals/tables."
+  },
+  {
+    "id": "api-rxjs-scenarios",
+    "name": "37. API & RxJS Scenarios",
+    "group": "Real-World Scenarios",
+    "description": "Duplicate API calls, latest-search-wins, partial failures, slow APIs, retries, and large datasets.",
+    "count": 15,
+    "completedCount": 0,
+    "remainingCount": 15,
+    "progressPercent": 0,
+    "startNumber": 1391,
+    "endNumber": 1405,
+    "questionRange": "Q1391-Q1405",
+    "difficultyCounts": {
+      "Beginner": 0,
+      "Intermediate": 0,
+      "Advanced": 15
+    },
+    "topics": [
+      "Advanced (15)"
+    ],
+    "coverage": "Duplicate API calls, latest-search-wins, partial failures, slow APIs, retries, and large datasets."
+  },
+  {
+    "id": "auth-scenarios",
+    "name": "38. Authentication & Authorization Scenarios",
+    "group": "Real-World Scenarios",
+    "description": "Login/logout, refresh tokens, multi-tab logout, RBAC, and simultaneous 401 handling.",
+    "count": 12,
+    "completedCount": 0,
+    "remainingCount": 12,
+    "progressPercent": 0,
+    "startNumber": 1406,
+    "endNumber": 1417,
+    "questionRange": "Q1406-Q1417",
+    "difficultyCounts": {
+      "Beginner": 0,
+      "Intermediate": 0,
+      "Advanced": 12
+    },
+    "topics": [
+      "Advanced (12)"
+    ],
+    "coverage": "Login/logout, refresh tokens, multi-tab logout, RBAC, and simultaneous 401 handling."
+  },
+  {
+    "id": "performance-scenarios",
+    "name": "39. Performance Scenarios",
+    "group": "Real-World Scenarios",
+    "description": "Slow loads, sluggish tables, large dropdowns, bundle bloat, mobile optimization, and memory leaks.",
+    "count": 13,
+    "completedCount": 0,
+    "remainingCount": 13,
+    "progressPercent": 0,
+    "startNumber": 1418,
     "endNumber": 1430,
-    "questionRange": "Q1380-Q1430",
+    "questionRange": "Q1418-Q1430",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 0,
+      "Intermediate": 0,
+      "Advanced": 13
     },
     "topics": [
-      "slow dashboard with large data",
-      "multiple API calls and partial failure",
-      "authentication expiry and refresh",
-      "permission-based interface",
-      "complex form and server errors",
-      "reusable components and code review",
-      "production incident and team response",
-      "deadline, migration, and collaboration"
+      "Advanced (13)"
     ],
-    "coverage": "Production performance, API orchestration, authentication, permissions, forms, legacy code, teamwork, and delivery trade-offs."
+    "coverage": "Slow loads, sluggish tables, large dropdowns, bundle bloat, mobile optimization, and memory leaks."
+  },
+  {
+    "id": "production-scenarios",
+    "name": "40. Production & Deployment Scenarios",
+    "group": "Real-World Scenarios",
+    "description": "Prod-only bugs, failed pipelines, rollbacks, feature flags, and browser compatibility.",
+    "count": 13,
+    "completedCount": 0,
+    "remainingCount": 13,
+    "progressPercent": 0,
+    "startNumber": 1431,
+    "endNumber": 1443,
+    "questionRange": "Q1431-Q1443",
+    "difficultyCounts": {
+      "Beginner": 0,
+      "Intermediate": 0,
+      "Advanced": 13
+    },
+    "topics": [
+      "Advanced (13)"
+    ],
+    "coverage": "Prod-only bugs, failed pipelines, rollbacks, feature flags, and browser compatibility."
   },
   {
     "id": "system-design",
-    "name": "Frontend System Design",
+    "name": "41. Frontend System Design Questions",
     "group": "System Design",
-    "description": "Dashboard, commerce, auth, notification, component libraries, large tables, uploads, caching, and scalable Angular applications.",
-    "count": 51,
+    "description": "Enterprise apps, banking dashboards, e-commerce, micro-frontends, offline-first, and scalability.",
+    "count": 27,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 27,
     "progressPercent": 0,
-    "startNumber": 1431,
-    "endNumber": 1481,
-    "questionRange": "Q1431-Q1481",
+    "startNumber": 1444,
+    "endNumber": 1470,
+    "questionRange": "Q1444-Q1470",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 0,
+      "Intermediate": 0,
+      "Advanced": 27
     },
     "topics": [
-      "enterprise dashboard architecture",
-      "e-commerce storefront and checkout",
-      "authentication and role-based access",
-      "notification and real-time updates",
-      "reusable component library",
-      "high-performance data table",
-      "file upload workflow",
-      "frontend caching and data flow"
+      "Advanced (27)"
     ],
-    "coverage": "Dashboard, commerce, auth, notification, component libraries, large tables, uploads, caching, and scalable Angular applications."
+    "coverage": "Enterprise apps, banking dashboards, e-commerce, micro-frontends, offline-first, and scalability."
   },
   {
     "id": "git-cicd",
-    "name": "Git, CI/CD & Engineering Workflow",
+    "name": "42. Git, Jenkins, GitLab & Deployment",
     "group": "Workflow",
-    "description": "Git commits, branching, merge/rebase, conflict resolution, CI pipelines, configuration, releases, and rollbacks.",
-    "count": 51,
+    "description": "Git branching, merge vs rebase, revert vs reset, Jenkins/GitLab CI/CD, and npm.",
+    "count": 40,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 40,
     "progressPercent": 0,
-    "startNumber": 1482,
-    "endNumber": 1532,
-    "questionRange": "Q1482-Q1532",
+    "startNumber": 1471,
+    "endNumber": 1510,
+    "questionRange": "Q1471-Q1510",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 15,
+      "Intermediate": 25,
+      "Advanced": 0
     },
     "topics": [
-      "Git branches and merge strategy",
-      "rebase, merge, and cherry-pick",
-      "conflict resolution and history",
-      "CI pipelines and quality gates",
-      "environment configuration and secrets",
-      "deployment, rollback, and feature flags",
-      "code review and team workflow",
-      "GitLab, Jenkins, and workflow portability"
+      "Beginner (15)",
+      "Intermediate (25)"
     ],
-    "coverage": "Git commits, branching, merge/rebase, conflict resolution, CI pipelines, configuration, releases, and rollbacks."
+    "coverage": "Git branching, merge vs rebase, revert vs reset, Jenkins/GitLab CI/CD, and npm."
   },
   {
-    "id": "project-experience",
-    "name": "Project & Experience Interview Questions",
+    "id": "project-current",
+    "name": "43. Questions About Your Current Project",
     "group": "Project & HR",
-    "description": "Architecture explanation, ownership, API work, debugging, migration, performance, decisions, and team collaboration.",
-    "count": 51,
+    "description": "Architecture, responsibilities, routing, state, APIs, deployments, and challenges in your real project.",
+    "count": 35,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 35,
     "progressPercent": 0,
-    "startNumber": 1533,
-    "endNumber": 1583,
-    "questionRange": "Q1533-Q1583",
+    "startNumber": 1511,
+    "endNumber": 1545,
+    "questionRange": "Q1511-Q1545",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 0,
+      "Intermediate": 35,
+      "Advanced": 0
     },
     "topics": [
-      "explaining project architecture",
-      "describing individual responsibilities",
-      "feature development and API integration",
-      "debugging and production support",
-      "performance improvement narrative",
-      "migration and modernization experience",
-      "technical decisions and trade-offs",
-      "collaboration, review, and learning"
+      "Intermediate (35)"
     ],
-    "coverage": "Architecture explanation, ownership, API work, debugging, migration, performance, decisions, and team collaboration."
+    "coverage": "Architecture, responsibilities, routing, state, APIs, deployments, and challenges in your real project."
+  },
+  {
+    "id": "experience-technical",
+    "name": "44. Experience-Based Technical Questions",
+    "group": "Project & HR",
+    "description": "Stories of features built from scratch, production bugs, memory leaks, RxJS, and upgrades.",
+    "count": 25,
+    "completedCount": 0,
+    "remainingCount": 25,
+    "progressPercent": 0,
+    "startNumber": 1546,
+    "endNumber": 1570,
+    "questionRange": "Q1546-Q1570",
+    "difficultyCounts": {
+      "Beginner": 0,
+      "Intermediate": 25,
+      "Advanced": 0
+    },
+    "topics": [
+      "Intermediate (25)"
+    ],
+    "coverage": "Stories of features built from scratch, production bugs, memory leaks, RxJS, and upgrades."
   },
   {
     "id": "hr-managerial",
-    "name": "HR, Behavioral & Managerial Questions",
+    "name": "45. HR & Managerial Interview Questions",
     "group": "Project & HR",
-    "description": "Introduction, motivation, strengths, development areas, deadlines, conflict, ownership, compensation, and career goals.",
-    "count": 51,
+    "description": "Introduction, career goals, handling pressure, feedback, deadlines, and compensation.",
+    "count": 25,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 25,
     "progressPercent": 0,
-    "startNumber": 1584,
-    "endNumber": 1634,
-    "questionRange": "Q1584-Q1634",
+    "startNumber": 1571,
+    "endNumber": 1595,
+    "questionRange": "Q1571-Q1595",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 25,
+      "Intermediate": 0,
+      "Advanced": 0
     },
     "topics": [
-      "tell me about yourself",
-      "why Angular and this role",
-      "changing jobs and career goals",
-      "strengths and development areas",
-      "deadlines and production pressure",
-      "disagreement and feedback",
-      "ownership and learning new technology",
-      "salary expectations and offer discussion"
+      "Beginner (25)"
     ],
-    "coverage": "Introduction, motivation, strengths, development areas, deadlines, conflict, ownership, compensation, and career goals."
+    "coverage": "Introduction, career goals, handling pressure, feedback, deadlines, and compensation."
   },
   {
-    "id": "advanced-rare",
-    "name": "Rare, Tricky & Advanced Interview Questions",
+    "id": "angular-internals-tricky",
+    "name": "46. Angular Internals & Tricky Questions",
     "group": "Advanced",
-    "description": "Browser rendering and memory, JavaScript edge semantics, security boundaries, RxJS timing, Angular internals, and architecture.",
-    "count": 51,
+    "description": "Rare Angular edge cases: selectors, service lifecycle, Signals vs RxJS, and hydration internals.",
+    "count": 50,
     "completedCount": 0,
-    "remainingCount": 51,
+    "remainingCount": 50,
     "progressPercent": 0,
-    "startNumber": 1635,
-    "endNumber": 1685,
-    "questionRange": "Q1635-Q1685",
+    "startNumber": 1596,
+    "endNumber": 1645,
+    "questionRange": "Q1596-Q1645",
     "difficultyCounts": {
-      "Beginner": 17,
-      "Intermediate": 17,
-      "Advanced": 17
+      "Beginner": 0,
+      "Intermediate": 0,
+      "Advanced": 50
     },
     "topics": [
-      "browser layout, paint, and compositor",
-      "microtask starvation and rendering",
-      "prototype pollution and property safety",
-      "detached DOM and memory retention",
-      "RxJS reentrancy and synchronous sources",
-      "Angular injection-token identity",
-      "hydration determinism and identifiers",
-      "security and architecture boundary cases"
+      "Advanced (50)"
     ],
-    "coverage": "Browser rendering and memory, JavaScript edge semantics, security boundaries, RxJS timing, Angular internals, and architecture."
+    "coverage": "Rare Angular edge cases: selectors, service lifecycle, Signals vs RxJS, and hydration internals."
+  },
+  {
+    "id": "security-browser-edge",
+    "name": "47. Security, Browser & Networking Edge Cases",
+    "group": "Advanced",
+    "description": "Route guard limits, HttpOnly & SameSite, CORS preflight, HTTP 401/403/5xx, and caching.",
+    "count": 20,
+    "completedCount": 0,
+    "remainingCount": 20,
+    "progressPercent": 0,
+    "startNumber": 1646,
+    "endNumber": 1665,
+    "questionRange": "Q1646-Q1665",
+    "difficultyCounts": {
+      "Beginner": 0,
+      "Intermediate": 0,
+      "Advanced": 20
+    },
+    "topics": [
+      "Advanced (20)"
+    ],
+    "coverage": "Route guard limits, HttpOnly & SameSite, CORS preflight, HTTP 401/403/5xx, and caching."
+  },
+  {
+    "id": "advanced-practical-arch",
+    "name": "48. Advanced Practical Architecture Questions",
+    "group": "System Design",
+    "description": "Global search, permission-driven UI, server-side tables, optimistic updates, undo/redo, and form builders.",
+    "count": 20,
+    "completedCount": 0,
+    "remainingCount": 20,
+    "progressPercent": 0,
+    "startNumber": 1666,
+    "endNumber": 1685,
+    "questionRange": "Q1666-Q1685",
+    "difficultyCounts": {
+      "Beginner": 0,
+      "Intermediate": 0,
+      "Advanced": 20
+    },
+    "topics": [
+      "Advanced (20)"
+    ],
+    "coverage": "Global search, permission-driven UI, server-side tables, optimistic updates, undo/redo, and form builders."
   }
 ]

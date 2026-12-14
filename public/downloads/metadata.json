@@ -1,15 +1,11 @@
 {
-  "name": "Preparation Master",
-  "tagline": "Complete Frontend & Angular Interview Preparation Platform",
-  "questionCount": 1685,
-  "categoryCount": 33,
+  "title": "Preparation Master — Ultimate Angular & Frontend Interview Bank",
+  "totalQuestions": 1685,
+  "totalCategories": 48,
   "difficultyDistribution": {
-    "Beginner": 562,
-    "Intermediate": 562,
-    "Advanced": 561
+    "Beginner": 338,
+    "Intermediate": 738,
+    "Advanced": 609
   },
-  "codingExerciseCount": 30,
-  "followUpCount": 5055,
-  "pdfCount": 54,
-  "generatedAt": "2026-12-13T14:36:23.463Z"
+  "generatedAt": "2026-12-14T13:09:24.734Z"
 }

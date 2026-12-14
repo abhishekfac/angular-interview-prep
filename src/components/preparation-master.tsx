@@ -801,7 +801,7 @@ function PreparationMaster() {
             return <button key={item.id} type="button" className={`nav-item ${activeView === item.id ? "nav-item-active" : ""}`} onClick={() => navigate(item.id)} aria-current={activeView === item.id ? "page" : undefined}><span className={`nav-icon ${item.icon.length > 1 ? "nav-icon-text" : ""}`}>{item.icon}</span><span className="nav-label">{item.label}</span>{count !== undefined && <span className="nav-count">{item.id === "all" ? "1.7k" : count}</span>}</button>;
           })}</div>)}
         </nav>
-        <div className="sidebar-bottom"><div className="sidebar-tip"><span>✦</span><div><strong>Small steps add up</strong><p>Mark a question complete to make your progress yours.</p></div></div><div className="sidebar-footer"><span className="profile-avatar">PM</span><span><strong>Study workspace</strong><small>Saved on this device</small></span><span className="online-indicator" /></div></div>
+        <div className="sidebar-bottom"><div className="sidebar-footer"><span className="profile-avatar">PM</span><span><strong>Study workspace</strong><small>Saved on this device</small></span><span className="online-indicator" /></div></div>
       </aside>
       {mobileNavOpen && <button className="sidebar-scrim" type="button" aria-label="Close navigation" onClick={() => setMobileNavOpen(false)} />}
 
@@ -819,6 +819,13 @@ function PreparationMaster() {
         </main>
       </div>
       {notice && <div className="toast-message" role="status"><span>✓</span>{notice}</div>}
+      <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
+        <button type="button" className={activeView === "dashboard" ? "active" : ""} onClick={() => navigate("dashboard")}><span>⌂</span><small>Home</small></button>
+        <button type="button" className={activeView === "all" ? "active" : ""} onClick={() => navigate("all")}><span>≡</span><small>Study</small></button>
+        <button type="button" className={activeView === "coding" ? "active" : ""} onClick={() => navigate("coding")}><span>⌘</span><small>Code</small></button>
+        <button type="button" className={activeView === "bookmarks" ? "active" : ""} onClick={() => navigate("bookmarks")}><span>★</span><small>Saved</small></button>
+        <button type="button" className={mobileNavOpen ? "active" : ""} onClick={() => setMobileNavOpen(true)}><span>☰</span><small>Topics</small></button>
+      </nav>
     </div>
   );
 }
@@ -851,23 +858,53 @@ interface QuestionCardProps {
   onCopy: (text: string, label: string) => void;
 }
 function QuestionCard({ question, expanded, completed, bookmarked, revision, canPrevious, canNext, onOpen, onToggleOpen, onComplete, onBookmark, onRevision, onPrevious, onNext, onCopy }: QuestionCardProps) {
+  const [detailTab, setDetailTab] = useState<"example" | "traps" | "followups">("example");
+  const cleanStory = question.detailedAnswer.replace(/^Story to remember it:\s*\n?/i, "");
   return (
     <article className={`question-card ${expanded ? "question-card-expanded" : ""} ${completed ? "question-card-completed" : ""}`}>
       <div className="question-card-head">
-        <div className="question-main-copy"><div className="question-meta-line"><span className="question-id">{question.id}</span><span className="question-category-label">{question.category}</span><span className={`difficulty-badge ${question.difficulty.toLowerCase()}`}>{question.difficulty}</span>{completed && <span className="completed-tag"><span>✓</span> Completed</span>}</div><h3>{question.title}</h3><p className="question-answer-preview">{question.shortAnswer}</p></div>
-        <div className="question-actions"><button className={`question-action ${bookmarked ? "action-selected" : ""}`} type="button" onClick={onBookmark} aria-label={bookmarked ? "Remove bookmark" : "Bookmark question"} aria-pressed={bookmarked}><span>{bookmarked ? "★" : "☆"}</span><small>{bookmarked ? "Saved" : "Save"}</small></button><button className={`question-action ${revision ? "action-revision" : ""}`} type="button" onClick={onRevision} aria-label={revision ? "Remove revision flag" : "Flag for revision"} aria-pressed={revision}><span>↺</span><small>{revision ? "Review" : "Revise"}</small></button><button className="question-open-button" type="button" onClick={() => { if (expanded) onToggleOpen(); else onOpen(); }} aria-expanded={expanded}>{expanded ? "Close answer" : "Full answer"}<span>{expanded ? "−" : "↗"}</span></button></div>
+        <div className="question-main-copy"><div className="question-meta-line"><span className="question-id">{question.id}</span><span className="question-category-label">{question.category}</span><span className={`difficulty-badge ${question.difficulty.toLowerCase()}`}>{question.difficulty}</span>{completed && <span className="completed-tag"><span>✓</span> Completed</span>}</div><h3>{question.title}</h3>{!expanded && <p className="question-answer-preview">{question.shortAnswer}</p>}</div>
+        <div className="question-actions"><button className={`question-action ${bookmarked ? "action-selected" : ""}`} type="button" onClick={onBookmark} aria-label={bookmarked ? "Remove bookmark" : "Bookmark question"} aria-pressed={bookmarked}><span>{bookmarked ? "★" : "☆"}</span><small>{bookmarked ? "Saved" : "Save"}</small></button><button className={`question-action ${revision ? "action-revision" : ""}`} type="button" onClick={onRevision} aria-label={revision ? "Remove revision flag" : "Flag for revision"} aria-pressed={revision}><span>↺</span><small>{revision ? "Review" : "Revise"}</small></button><button className="question-open-button" type="button" onClick={() => { if (expanded) onToggleOpen(); else onOpen(); }} aria-expanded={expanded}>{expanded ? "Close" : "Study"}<span>{expanded ? "−" : "→"}</span></button></div>
       </div>
       {expanded && <div className="answer-detail">
-        <div className="answer-section"><span className="answer-section-icon">◎</span><div><h4>What the interviewer is evaluating</h4><p>{question.interviewRelevance}</p></div></div>
-        <div className="answer-section answer-short"><span className="answer-section-icon">A</span><div><h4>Clear interview definition (say this out loud)</h4><p>{question.shortAnswer}</p></div></div>
-        <div className="answer-section answer-story"><span className="answer-section-icon">≡</span><div><h4>Story &amp; how to remember it</h4><p className="preline-copy">{question.detailedAnswer}</p></div></div>
-        <div className="answer-example-grid"><div className="answer-callout"><h4>Practical example</h4><p>{question.practicalExample}</p></div><div className="answer-callout scenario-callout"><h4>Real-world scenario</h4><p>{question.realWorldScenario}</p></div></div>
-        {question.codeExample && <div className="code-section"><div className="code-heading"><div><span className="code-dot" /><span>Example code</span></div><button type="button" onClick={() => onCopy(question.codeExample ?? "", "Code example")}>Copy code</button></div><pre><code>{question.codeExample}</code></pre><div className="code-explanation"><strong>{question.expectedOutput ? "Correct output and execution" : "Code explanation"}</strong><p>{question.expectedOutput ? <><code className="inline-code">{question.expectedOutput}</code><br />{question.executionExplanation}</> : question.codeExplanation}</p>{question.expectedOutput && <span className="concept-tested">Concept tested: {question.conceptTested}</span>}</div></div>}
-        {!question.codeExample && <div className="answer-callout code-not-applicable"><h4>Answer note</h4><p>{question.codeExplanation}</p></div>}
-        <div className="answer-section mistake-section"><span className="answer-section-icon">!</span><div><h4>Common mistakes</h4><ul>{question.commonMistakes.map((mistake, index) => <li key={`${question.id}-mistake-${index}`}>{mistake}</li>)}</ul></div></div>
-        <div className="followup-section"><div className="followup-heading"><span className="answer-section-icon">↳</span><div><h4>Interviewer follow-ups & answers</h4><p>Use these to practice the next layer of the conversation.</p></div></div><div className="followup-list">{question.followUps.map((followUp, index) => <details key={`${question.id}-followup-${index}`} className="followup-item"><summary><span>0{index + 1}</span>{followUp.question}</summary><p>{followUp.answer}</p></details>)}</div></div>
-        <div className="revision-points"><strong>Quick revision</strong>{question.quickRevisionPoints.map((point, index) => <span key={`${question.id}-revision-${index}`}>{point}</span>)}</div>
-        <div className="answer-footer"><div className="answer-navigation"><button type="button" className="secondary-button" onClick={onPrevious} disabled={!canPrevious}>← Previous</button><button type="button" className="secondary-button" onClick={onNext} disabled={!canNext}>Next question →</button></div><div className="answer-actions"><button type="button" className={`revision-toggle ${revision ? "revision-toggle-on" : ""}`} onClick={onRevision}>{revision ? "↺ In revision queue" : "＋ Add to revision"}</button><button type="button" className={`complete-toggle ${completed ? "complete-toggle-on" : ""}`} onClick={onComplete}>{completed ? "✓ Completed" : "Mark complete"}</button></div></div>
+        <div className="study-hero-grid">
+          <div className="study-def-card">
+            <span className="study-card-eyebrow def">SAY THIS IN THE INTERVIEW</span>
+            <p>{question.shortAnswer}</p>
+          </div>
+          <div className="study-story-card">
+            <span className="study-card-eyebrow story">STORY &amp; HOW TO REMEMBER IT</span>
+            <p className="preline-copy">{cleanStory}</p>
+          </div>
+        </div>
+
+        <div className="study-tabs" role="tablist" aria-label="Question details">
+          <button type="button" role="tab" aria-selected={detailTab === "example"} className={`study-tab ${detailTab === "example" ? "active" : ""}`} onClick={() => setDetailTab("example")}>Example &amp; Code</button>
+          <button type="button" role="tab" aria-selected={detailTab === "traps"} className={`study-tab ${detailTab === "traps" ? "active" : ""}`} onClick={() => setDetailTab("traps")}>Traps &amp; Mistakes ({question.commonMistakes.length})</button>
+          <button type="button" role="tab" aria-selected={detailTab === "followups"} className={`study-tab ${detailTab === "followups" ? "active" : ""}`} onClick={() => setDetailTab("followups")}>Follow-ups ({question.followUps.length})</button>
+        </div>
+
+        {detailTab === "example" && (
+          <div className="study-tab-panel">
+            <div className="answer-callout"><h4>Practical &amp; real-world example</h4><p>{question.practicalExample}</p></div>
+            {question.codeExample && <div className="code-section"><div className="code-heading"><div><span className="code-dot" /><span>Example code</span></div><button type="button" onClick={() => onCopy(question.codeExample ?? "", "Code example")}>Copy code</button></div><pre><code>{question.codeExample}</code></pre><div className="code-explanation"><strong>{question.expectedOutput ? "Correct output and execution" : "Code explanation"}</strong><p>{question.expectedOutput ? <><code className="inline-code">{question.expectedOutput}</code><br />{question.executionExplanation}</> : question.codeExplanation}</p>{question.expectedOutput && <span className="concept-tested">Concept tested: {question.conceptTested}</span>}</div></div>}
+          </div>
+        )}
+
+        {detailTab === "traps" && (
+          <div className="study-tab-panel">
+            <div className="answer-section mistake-section"><span className="answer-section-icon">!</span><div><h4>Common mistakes to avoid</h4><ul>{question.commonMistakes.map((mistake, index) => <li key={`${question.id}-mistake-${index}`}>{mistake}</li>)}</ul></div></div>
+          </div>
+        )}
+
+        {detailTab === "followups" && (
+          <div className="study-tab-panel">
+            <div className="followup-list">{question.followUps.map((followUp, index) => <details key={`${question.id}-followup-${index}`} className="followup-item" open={index === 0}><summary><span>0{index + 1}</span>{followUp.question}</summary><p>{followUp.answer}</p></details>)}</div>
+          </div>
+        )}
+
+        <div className="revision-points"><strong>Memory chips</strong>{question.quickRevisionPoints.map((point, index) => <span key={`${question.id}-revision-${index}`}>{point}</span>)}</div>
+        <div className="answer-footer"><div className="answer-navigation"><button type="button" className="secondary-button" onClick={onPrevious} disabled={!canPrevious}>← Previous</button><button type="button" className="secondary-button" onClick={onNext} disabled={!canNext}>Next →</button></div><div className="answer-actions"><button type="button" className={`revision-toggle ${revision ? "revision-toggle-on" : ""}`} onClick={onRevision}>{revision ? "↺ In review" : "＋ Revise"}</button><button type="button" className={`complete-toggle ${completed ? "complete-toggle-on" : ""}`} onClick={onComplete}>{completed ? "✓ Completed" : "Mark done"}</button></div></div>
       </div>}
     </article>
   );
