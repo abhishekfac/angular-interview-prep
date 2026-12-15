@@ -1946,11 +1946,11 @@
     "group": "HTML & CSS",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "What are the different ways to apply CSS is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What are the different ways to apply CSS\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": "// Example: What are the different ways to apply CSS\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for What are the different ways to apply CSS.",
+    "shortAnswer": "There are 3 ways to apply CSS: Inline (style='' on a single element), Internal (<style> in <head> for one page), and External (a separate .css/.scss file linked via <link> or Angular styleUrl — best practice).",
+    "detailedAnswer": "The Sticky Note, Room Rule, and Building Rulebook Story 📝🏠🏢\n• Inline CSS = A sticky note on one single chair ('Paint THIS chair red'). Messy if you have 500 chairs!\n• Internal CSS = A rule sheet taped to one room's door (applies only to one HTML page).\n• External CSS = The master design book for the entire building—change a color once and every room updates!\n\nOne-Sentence Memory Trick 🧠\n3 ways to apply CSS = Inline (style='' on tag), Internal (<style> in <head>), External (.css file via <link> — best!).",
+    "practicalExample": "Angular uses external component stylesheets (styleUrl: './card.component.css') plus global styles.css so styles stay modular and browser-cached.",
+    "codeExample": "<link rel=\"stylesheet\" href=\"styles.css\">\n<style>.title { color: skyblue; }</style>\n<p style=\"color: orange;\">Quick override</p>",
+    "codeExplanation": "External <link> is preferred; internal <style> scopes to one page; inline style='' overrides one element.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -1970,9 +1970,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Beginner",
-      "Code helpful"
+      "Story: Sticky note vs Room rule vs Building rulebook 📝",
+      "External CSS is cached and maintainable",
+      "Inline CSS has highest specificity"
     ]
   },
   {
@@ -1984,11 +1984,11 @@
     "group": "HTML & CSS",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "The box model wraps content with padding, border, and margin. content-box adds padding/border ON TOP of width; border-box includes padding and border INSIDE the declared width.",
-    "detailedAnswer": "With content-box, a 200px picture frame swells to 240px when you add padding. With border-box, 200px stays 200px—padding grows inward.",
-    "practicalExample": "Set box-sizing: border-box globally so 50% + 50% columns with padding never wrap onto a new line. Watch out: Margin is always outside the border in both modes and can collapse vertically between adjacent blocks.",
-    "codeExample": "*, *::before, *::after { box-sizing: border-box; }",
-    "codeExplanation": "Focused example illustrating What is the CSS box model.",
+    "shortAnswer": "The CSS Box Model wraps every HTML element in 4 concentric layers from inside out: Content -> Padding (inner space) -> Border (frame) -> Margin (outer space between elements).",
+    "detailedAnswer": "The Framed Photo on a Wall Story 🖼️\nImagine hanging a photo on your wall:\n• Content = The photo itself.\n• Padding = The white mat/cushion inside the frame around the photo.\n• Border = The wooden picture frame.\n• Margin = The empty wall space between this frame and the next frame!\n\nOne-Sentence Memory Trick 🧠\nCSS Box Model = Content (photo) -> Padding (inner mat) -> Border (frame) -> Margin (wall space outside). 🖼️",
+    "practicalExample": "In Chrome DevTools (Elements -> Computed), you can inspect this exact 4-layer box diagram on any element to debug spacing.",
+    "codeExample": ".card {\n  padding: 16px;       /* inner space */\n  border: 1px solid #333; /* frame */\n  margin: 12px;        /* outer space */\n}",
+    "codeExplanation": "Padding sits inside the border; margin sits outside the border.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2008,9 +2008,9 @@
     ],
     "realWorldScenario": "Set box-sizing: border-box globally so 50% + 50% columns with padding never wrap onto a new line. Watch out: Margin is always outside the border in both modes and can collapse vertically between adjacent blocks.",
     "quickRevisionPoints": [
-      "With content-box, a 200px picture frame swells to 240px when you add paddin",
-      "Key rule: The box model wraps content with padding, border, and margin",
-      "Trap: Margin is always outside the border in both modes and can collapse vertical"
+      "Story: Framed photo on a wall 🖼️",
+      "Content -> Padding -> Border -> Margin",
+      "Inspectable in DevTools Computed tab"
     ]
   },
   {
@@ -2022,11 +2022,11 @@
     "group": "HTML & CSS",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "margin and padding solve different needs in 2. CSS3 Interview Questions: compare their scope, timing, and trade-offs rather than treating one as universally better.",
-    "detailedAnswer": "Whenever an interviewer asks \"X vs Y\", picture two tools in a toolbox: state what margin is built for in 1 line, contrast it with padding in 1 line, and name one clear rule for picking between them.",
-    "practicalExample": "In practice: Choose margin when its lifecycle and simplicity match the task, and switch to padding only when you need its specific behavior or control.",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "padding is the inner space inside the border (shares background, increases clickable area, cannot be negative), while margin is the transparent outer space outside the border pushing other elements away.",
+    "detailedAnswer": "The Winter Coat vs. Personal Space Story 🧥🧍\n• padding = Wearing a puffy winter coat—it makes your button/card bigger inside and shares your coat's background color!\n• margin = Personal space around you—invisible air pushing the person next to you away.\n\nOne-Sentence Memory Trick 🧠\npadding = Inner space (puffy coat, shares background, clickable) 🧥 | margin = Outer space (transparent gap between boxes) 🧍",
+    "practicalExample": "To make a mobile button easier to tap, increase padding; to add space between two buttons, increase margin or Flexbox gap.",
+    "codeExample": ".btn {\n  background: #2563eb;\n  padding: 10px 18px;\n  margin-right: 12px;\n}",
+    "codeExplanation": "padding expands the blue button inward/outward; margin-right adds transparent space between adjacent buttons.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2046,9 +2046,9 @@
     ],
     "realWorldScenario": "In practice: Choose margin when its lifecycle and simplicity match the task, and switch to padding only when you need its specific behavior or control.",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Beginner",
-      "Conceptual / Practical"
+      "Story: Winter coat (padding) vs Personal space (margin)",
+      "padding shares background; margin is transparent",
+      "Vertical margins between blocks can collapse"
     ]
   },
   {
@@ -2060,11 +2060,11 @@
     "group": "HTML & CSS",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "The box model wraps content with padding, border, and margin. content-box adds padding/border ON TOP of width; border-box includes padding and border INSIDE the declared width.",
-    "detailedAnswer": "With content-box, a 200px picture frame swells to 240px when you add padding. With border-box, 200px stays 200px—padding grows inward.",
-    "practicalExample": "Set box-sizing: border-box globally so 50% + 50% columns with padding never wrap onto a new line. Watch out: Margin is always outside the border in both modes and can collapse vertically between adjacent blocks.",
-    "codeExample": "*, *::before, *::after { box-sizing: border-box; }",
-    "codeExplanation": "Focused example illustrating What is the difference between border-box and content-box.",
+    "shortAnswer": "In content-box (default), width/height apply only to content, so padding and border add extra size; in border-box, width/height already include content, padding, and border.",
+    "detailedAnswer": "The Swelling vs. Fixed Picture Frame Story 🖼️\n• content-box = You buy a 200px photo, then add a 20px frame—now it is 240px wide and won't fit in a 200px shelf!\n• border-box = You buy a 200px outer frame—adding a 20px mat grows inward, so the frame ALWAYS stays 200px!\n\nOne-Sentence Memory Trick 🧠\ncontent-box = Padding/border add ON TOP of width | border-box = Width INCLUDES padding & border (always use this!). 🖼️",
+    "practicalExample": "Setting box-sizing: border-box on * prevents 50% + 50% two-column layouts from wrapping onto a new line when you add padding.",
+    "codeExample": "*, *::before, *::after {\n  box-sizing: border-box;\n}",
+    "codeExplanation": "Ensures declared width and height include padding and border across all elements.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2084,9 +2084,9 @@
     ],
     "realWorldScenario": "Set box-sizing: border-box globally so 50% + 50% columns with padding never wrap onto a new line. Watch out: Margin is always outside the border in both modes and can collapse vertically between adjacent blocks.",
     "quickRevisionPoints": [
-      "With content-box, a 200px picture frame swells to 240px when you add paddin",
-      "Key rule: The box model wraps content with padding, border, and margin",
-      "Trap: Margin is always outside the border in both modes and can collapse vertical"
+      "Story: Swelling vs Fixed picture frame 🖼️",
+      "Always use box-sizing: border-box",
+      "Margin is always outside in both modes"
     ]
   },
   {
@@ -2098,11 +2098,11 @@
     "group": "HTML & CSS",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "What are CSS selectors is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What are CSS selectors\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": "// Example: What are CSS selectors\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for What are CSS selectors.",
+    "shortAnswer": "CSS selectors are patterns that target which HTML elements a style rule applies to—such as element tags (p), classes (.card), IDs (#header), attributes ([disabled]), and combinators (ul > li).",
+    "detailedAnswer": "The Classroom Roll Call Story 🏫\nImagine a teacher calling out who gets a gold star:\n• Tag (p): 'Everyone wearing shoes!' (broad)\n• Class (.card): 'Everyone in Team Blue!' (reusable)\n• ID (#header): 'Only Student #42!' (unique)\n• Attribute ([disabled]): 'Anyone holding a red pass!'\n\nOne-Sentence Memory Trick 🧠\nCSS selectors = Patterns (tag, .class, #id, [attr]) that pick which HTML elements receive a style.",
+    "practicalExample": "In Angular and modern CSS, prefer class selectors (.btn-primary) over #id or deep tag chains so styles stay reusable and easy to override.",
+    "codeExample": "p { color: #d1d5db; }\n.card { border-radius: 16px; }\n#main-nav { height: 60px; }\ninput[type=\"email\"] { width: 100%; }",
+    "codeExplanation": "Demonstrates element, class, ID, and attribute selectors.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2122,9 +2122,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Beginner",
-      "Code helpful"
+      "Story: Classroom roll call 🏫",
+      "Prefer .class selectors for maintainability",
+      "Supports combinators like >, +, ~, space"
     ]
   },
   {
@@ -2136,11 +2136,11 @@
     "group": "HTML & CSS",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "What are pseudo-classes is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What are pseudo-classes\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "Pseudo-classes (single colon :, like :hover, :focus-visible, :disabled, :first-child) style an element only when it is in a specific interactive state or structural position.",
+    "detailedAnswer": "The Mood Ring Story 💍\nA normal class (.btn) styles the button all the time. A pseudo-class (:hover, :focus-visible, :disabled) is like a mood ring—it only lights up when the element's state changes (mouse hovering, keyboard focused, disabled, or first in line)!\n\nOne-Sentence Memory Trick 🧠\nPseudo-classes (:hover, :focus-visible, :first-child) = Single-colon : selectors that style an element's live state or position. 💍",
+    "practicalExample": "Always style :focus-visible on buttons and links so keyboard Tab users clearly see focus without showing focus rings on mouse clicks.",
+    "codeExample": ".btn:hover { background: #3b82f6; }\n.btn:focus-visible { outline: 2px solid #93c5fd; }\nli:first-child { font-weight: 700; }",
+    "codeExplanation": "Styles hover state, keyboard focus state, and first list item without extra HTML.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2160,9 +2160,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Beginner",
-      "Conceptual / Practical"
+      "Story: Mood ring for element states 💍",
+      "Single colon (:) syntax",
+      "Use :focus-visible for accessible keyboard focus"
     ]
   },
   {
@@ -2174,11 +2174,11 @@
     "group": "HTML & CSS",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "What are pseudo-elements is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What are pseudo-elements\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "Pseudo-elements (double colon ::, like ::before, ::after, ::placeholder, ::selection) style a specific sub-part of an element or insert decorative content without adding extra HTML.",
+    "detailedAnswer": "The Margin Doodle Story ✏️\n• Pseudo-class (:hover) = Changes the mood of an existing element.\n• Pseudo-element (::before, ::after) = Draws a tiny decorative sticker right before or after an element (like a red * on required labels) without adding an extra <span> in HTML!\n\nOne-Sentence Memory Trick 🧠\nPseudo-elements (::before, ::after, ::placeholder) = Double-colon :: selectors that style a sub-part or add decorative content: \"\". ✏️",
+    "practicalExample": "Use ::after for decorative required * markers or custom icons—never for essential text that screen readers must read.",
+    "codeExample": ".required::after {\n  content: \" *\";\n  color: #f87171;\n}\ninput::placeholder {\n  color: #9ca3af;\n}",
+    "codeExplanation": "::after inserts a red asterisk after .required; ::placeholder styles input hint text.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2198,9 +2198,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Beginner",
-      "Conceptual / Practical"
+      "Story: Margin doodle sticker ✏️",
+      "Double colon (::) syntax",
+      "Always needs content: '' for ::before/::after"
     ]
   },
   {
@@ -2212,11 +2212,11 @@
     "group": "HTML & CSS",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "What is CSS specificity is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is CSS specificity\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": "// Example: What is CSS specificity\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for What is CSS specificity.",
+    "shortAnswer": "CSS specificity is the scoring system that decides which rule wins when multiple rules target the same element: Inline (1000) > ID (100) > Class/Attr/Pseudo-class (10) > Element/Pseudo-element (1).",
+    "detailedAnswer": "The Card Game Power Ranking Story 🃏\nThink of CSS selectors like cards:\n• Element (p) = 1 point (soldier)\n• Class (.card) = 10 points (knight)\n• ID (#header) = 100 points (king)\n• Inline style=\"\" = 1,000 points (ace)\nEven ten soldiers (div div p) lose to ONE knight (.card)! Ties are broken by the last rule in source order.\n\nOne-Sentence Memory Trick 🧠\nCSS Specificity = Inline (1000) > ID (100) > Class/Attr (10) > Element (1); ties broken by last rule. 🃏",
+    "practicalExample": "Keep specificity flat using single class selectors (.btn-primary) and avoid #id or !important so you never get stuck in a specificity war.",
+    "codeExample": "p { color: gray; }          /* 0,0,1 */\n.text { color: white; }     /* 0,1,0 - wins */\n#hero .text { color: blue; }/* 1,1,0 - wins */",
+    "codeExplanation": "Higher specificity score overrides lower scores regardless of order.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2236,9 +2236,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Beginner",
-      "Code helpful"
+      "Story: Card game power ranking 🃏",
+      "Inline (1000) > ID (100) > Class (10) > Tag (1)",
+      "Avoid !important & #id for styling"
     ]
   },
   {
@@ -2250,11 +2250,11 @@
     "group": "HTML & CSS",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "What is CSS inheritance is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is CSS inheritance\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": "// Example: What is CSS inheritance\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for What is CSS inheritance.",
+    "shortAnswer": "CSS inheritance automatically passes text-related properties (color, font-family, font-size, line-height) from parent to child, while box/layout properties (margin, padding, border, background) are not inherited.",
+    "detailedAnswer": "The Family Accent vs. Jacket Story 🗣️🧥\n• Text styles (color, font-family) = Your family accent—kids automatically inherit it from their parents!\n• Box styles (border, padding, margin) = Your jacket—just because Dad wears a thick jacket doesn't mean every child in the house automatically wears one too!\n\nOne-Sentence Memory Trick 🧠\nCSS Inheritance = Text properties (color, font) pass down automatically; box properties (border, margin, padding) do not.",
+    "practicalExample": "Set font-family, color, and line-height once on body so your entire app shares one typography baseline without repeating it on every component.",
+    "codeExample": "body {\n  font-family: Inter, sans-serif;\n  color: #f3f4f6;   /* Inherited */\n  padding: 20px;    /* NOT inherited */\n}",
+    "codeExplanation": "Children inherit font-family and color, but not padding.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2274,9 +2274,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Beginner",
-      "Code helpful"
+      "Story: Family accent vs Jacket 🗣️🧥",
+      "Text styles inherit; box styles don't",
+      "Use inherit keyword to force inheritance"
     ]
   },
   {
@@ -2288,11 +2288,11 @@
     "group": "HTML & CSS",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "display: none removes the element from layout (takes 0 space); visibility: hidden hides it visually while keeping its space; opacity: 0 makes it transparent while keeping both space and click/pointer events.",
-    "detailedAnswer": "display: none = person left the room (empty chair gone). visibility: hidden = invisible person sitting in the chair (space reserved, won't answer). opacity: 0 = glass statue in the chair (still blocks clicks!).",
-    "practicalExample": "Use opacity: 0 with transitions for smooth fade-ins; use display: none (or @if) when hidden elements shouldn't occupy layout space. Watch out: Forgetting pointer-events: none on opacity: 0 overlays silently blocks clicks underneath.",
-    "codeExample": ".hidden-space { visibility: hidden; }\n.removed { display: none; }\n.faded { opacity: 0; pointer-events: none; }",
-    "codeExplanation": "Focused example illustrating What is the difference between display: none and visibility: hidden.",
+    "shortAnswer": "display: none removes the element from layout completely (takes 0 space), whereas visibility: hidden hides it visually while still reserving its empty space in the layout.",
+    "detailedAnswer": "The Empty Chair vs. Invisible Person Story 🪑👻\n• display: none = The person left AND took their chair away—surrounding elements slide into that spot!\n• visibility: hidden = An invisible ghost is still sitting in the chair—you cannot see them, but their chair still reserves space!\n\nOne-Sentence Memory Trick 🧠\ndisplay: none = Gone + 0 space 🪑 | visibility: hidden = Invisible + still reserves space 👻",
+    "practicalExample": "In Angular, @if (show) removes the node from the DOM completely, while [style.visibility] keeps layout alignment from jumping.",
+    "codeExample": ".removed { display: none; }\n.invisible { visibility: hidden; }",
+    "codeExplanation": "display: none collapses space; visibility: hidden preserves layout dimensions.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2312,9 +2312,9 @@
     ],
     "realWorldScenario": "Use opacity: 0 with transitions for smooth fade-ins; use display: none (or @if) when hidden elements shouldn't occupy layout space. Watch out: Forgetting pointer-events: none on opacity: 0 overlays silently blocks clicks underneath.",
     "quickRevisionPoints": [
-      "display: none = person left the room (empty chair gone)",
-      "Key rule: display: none removes the element from layout (takes 0 space); visibility: hidde",
-      "Trap: Forgetting pointer-events: none on opacity: 0 overlays silently blocks clic"
+      "Story: Taken chair vs Invisible ghost 🪑👻",
+      "display: none causes reflow; visibility: hidden causes repaint",
+      "Neither receives pointer clicks"
     ]
   },
   {
@@ -2326,11 +2326,11 @@
     "group": "HTML & CSS",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "relative, absolute, fixed and sticky positioning solve different needs in 2. CSS3 Interview Questions: compare their scope, timing, and trade-offs rather than treating one as universally better.",
-    "detailedAnswer": "Whenever an interviewer asks \"X vs Y\", picture two tools in a toolbox: state what relative, absolute, fixed is built for in 1 line, contrast it with sticky positioning in 1 line, and name one clear rule for picking between them.",
-    "practicalExample": "In practice: Choose relative, absolute, fixed when its lifecycle and simplicity match the task, and switch to sticky positioning only when you need its specific behavior or control.",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "relative offsets from its own spot (and anchors absolute children); absolute positions relative to its nearest positioned ancestor; fixed pins to the viewport; sticky scrolls normally then sticks at a threshold.",
+    "detailedAnswer": "The Classroom Seats Story 🪑\n• relative = Leaning slightly in your own chair (your seat stays reserved!).\n• absolute = Standing on your parent's desk (position: relative parent).\n• fixed = Taping a post-it onto the camera lens—stays glued even when scrolling!\n• sticky = Walking down the hallway until hitting top: 0, then holding onto the doorframe!\n\nOne-Sentence Memory Trick 🧠\nrelative = Own spot | absolute = Nearest positioned parent | fixed = Glued to screen | sticky = Scrolls then sticks! 🪑",
+    "practicalExample": "Use sticky for table headers and top navbars, relative + absolute for notification badges on avatars, and fixed for mobile bottom navigation bars.",
+    "codeExample": ".card { position: relative; }\n.badge { position: absolute; top: 10px; right: 10px; }\n.topbar { position: sticky; top: 0; }\n.fab { position: fixed; bottom: 20px; right: 20px; }",
+    "codeExplanation": "Demonstrates all four positioning modes in common UI patterns.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2350,9 +2350,9 @@
     ],
     "realWorldScenario": "In practice: Choose relative, absolute, fixed when its lifecycle and simplicity match the task, and switch to sticky positioning only when you need its specific behavior or control.",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Beginner",
-      "Conceptual / Practical"
+      "Story: Classroom seats & camera lens 🪑",
+      "absolute needs a positioned parent",
+      "sticky fails if an ancestor has overflow: hidden"
     ]
   },
   {
@@ -2364,11 +2364,11 @@
     "group": "HTML & CSS",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "px, %, em, rem, vh and vw solve different needs in 2. CSS3 Interview Questions: compare their scope, timing, and trade-offs rather than treating one as universally better.",
-    "detailedAnswer": "Whenever an interviewer asks \"X vs Y\", picture two tools in a toolbox: state what px, %, em, rem, vh is built for in 1 line, contrast it with vw in 1 line, and name one clear rule for picking between them.",
-    "practicalExample": "In practice: Choose px, %, em, rem, vh when its lifecycle and simplicity match the task, and switch to vw only when you need its specific behavior or control.",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "px is fixed pixels; % is relative to the parent; em scales with local font-size (compounds when nested); rem scales with root <html> font-size; vh/vw are 1% of viewport height/width.",
+    "detailedAnswer": "The Ruler, Parent, and Screen Story 📏\n• px = Wooden ruler (fixed size).\n• % = 'Give me 50% of my parent's box!'\n• em = 'Copy my parent's font size' (multiplies when nested!).\n• rem = 'Always ask Grandma <html> at the top' (predictable, never multiplies!).\n• vh / vw = Measure against the TV screen height/width!\n\nOne-Sentence Memory Trick 🧠\npx = Fixed | % = Parent | em = Local font | rem = Root <html> font | vh/vw = Screen height/width 📏",
+    "practicalExample": "Use rem for typography and spacing so users who increase their browser default font size get a properly scaled UI.",
+    "codeExample": "html { font-size: 16px; }\n.title { font-size: 1.5rem; } /* 24px */\n.hero { min-height: 100vh; width: 100%; }",
+    "codeExplanation": "1.5rem always equals 1.5x the root <html> font size.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2388,9 +2388,9 @@
     ],
     "realWorldScenario": "In practice: Choose px, %, em, rem, vh when its lifecycle and simplicity match the task, and switch to vw only when you need its specific behavior or control.",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Beginner",
-      "Conceptual / Practical"
+      "Story: Ruler, parent, grandma <html>, TV screen 📏",
+      "Prefer rem over px for accessible typography",
+      "em compounds inside nested elements"
     ]
   },
   {
@@ -2402,11 +2402,11 @@
     "group": "HTML & CSS",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "What is z-index is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is z-index\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "z-index controls the front-to-back stacking order of positioned elements (or flex/grid children), where higher values sit in front of lower values within the same stacking context.",
+    "detailedAnswer": "The Stacked Glass Sheets Story 📄\nOn screen, x is left-to-right and y is top-to-bottom. z-index is the 3rd dimension coming toward your eyes—like transparent glass sheets stacked on a table!\nTrap: z-index does nothing on position: static, and a z-index: 9999 inside a lower stacking context cannot jump above a higher parent folder.\n\nOne-Sentence Memory Trick 🧠\nz-index = Front-to-back layer order on positioned elements (higher sits in front, inside its stacking context). 📄",
+    "practicalExample": "Define a clean z-index scale in CSS (10 header, 30 dropdown, 40 backdrop, 50 modal, 100 toast) instead of random z-index: 999999.",
+    "codeExample": ".backdrop { position: fixed; inset: 0; z-index: 40; }\n.modal    { position: fixed; z-index: 50; }",
+    "codeExplanation": "Modal (50) renders in front of backdrop (40).",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2426,9 +2426,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Beginner",
-      "Conceptual / Practical"
+      "Story: Stacked glass sheets 📄",
+      "Requires positioned element (or flex/grid child)",
+      "Respects parent stacking context"
     ]
   },
   {
@@ -2440,11 +2440,11 @@
     "group": "HTML & CSS",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "Block elements start on a new line and accept width/height; inline elements flow inside text and ignore width/height; inline-block flows inline like text while still respecting width, height, and vertical padding.",
-    "detailedAnswer": "Block = a parked truck taking the whole lane. Inline = a pedestrian walking in line. Inline-block = a motorbike that stays in the line but still has its own fixed size.",
-    "practicalExample": "Use inline-block for pill badges or nav buttons that sit side-by-side while keeping exact padding and height. Watch out: Top/bottom margin on pure inline elements like <span> does not push surrounding lines apart.",
-    "codeExample": ".badge { display: inline-block; padding: 4px 10px; height: 28px; }",
-    "codeExplanation": "Focused example illustrating What is the difference between inline, block and inline-block.",
+    "shortAnswer": "block starts on a new line and respects width/height; inline flows on the same line and ignores width/height; inline-block flows on the same line while still respecting width/height.",
+    "detailedAnswer": "The Truck, Pedestrian, and Motorbike Story 🚚🚶🏍️\n• block = Delivery truck (takes the whole lane, forces a new line).\n• inline = Pedestrian (walks side-by-side, no fixed box).\n• inline-block = Motorbike (rides side-by-side in the same lane AND keeps its own fixed frame)!\n\nOne-Sentence Memory Trick 🧠\nblock = New line + sized 🚚 | inline = Same line + unsized 🚶 | inline-block = Same line + sized 🏍️",
+    "practicalExample": "Use block for cards/sections, inline for links inside text, and inline-block (or inline-flex) for side-by-side buttons with exact padding.",
+    "codeExample": ".block-box  { display: block; width: 200px; }\n.inline-tag { display: inline; }\n.pill-btn   { display: inline-block; height: 36px; }",
+    "codeExplanation": "Compares block, inline, and inline-block layout behavior.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2464,9 +2464,9 @@
     ],
     "realWorldScenario": "Use inline-block for pill badges or nav buttons that sit side-by-side while keeping exact padding and height. Watch out: Top/bottom margin on pure inline elements like <span> does not push surrounding lines apart.",
     "quickRevisionPoints": [
-      "Block = a parked truck taking the whole lane",
-      "Key rule: Block elements start on a new line and accept width/height; inline elements flow",
-      "Trap: Top/bottom margin on pure inline elements like <span> does not push surroun"
+      "Story: Truck vs Pedestrian vs Motorbike 🚚🚶🏍️",
+      "inline ignores width, height, and vertical margin",
+      "inline-block combines same-line flow + box sizing"
     ]
   },
   {
@@ -2478,11 +2478,11 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "What is Flexbox is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is Flexbox\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "Flexbox (display: flex) is a 1-dimensional CSS layout system that arranges, aligns, and distributes space among items along a single axis (either a row or a column).",
+    "detailedAnswer": "The Train Cars on One Track Story 🚂\nThink of Flexbox as train cars coupled along one single track:\n• Pick the track direction: row (horizontal) or column (vertical).\n• Easily push cars to the ends (space-between), center them (center), or let one stretch to fill empty track (flex: 1).\n\nOne-Sentence Memory Trick 🧠\nFlexbox = 1-dimensional layout along one row OR column (justify-content + align-items + gap). 🚂",
+    "practicalExample": "Use Flexbox for navbars, button groups, card headers, and centering a loading spinner inside a box.",
+    "codeExample": ".navbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n}",
+    "codeExplanation": "Aligns navbar items in a single row with space between left and right groups.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2502,9 +2502,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Intermediate",
-      "Conceptual / Practical"
+      "Story: Train cars on one track 🚂",
+      "1D layout: row OR column",
+      "Content-first sizing"
     ]
   },
   {
@@ -2516,11 +2516,11 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "What is CSS Grid is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is CSS Grid\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": "// Example: What is CSS Grid\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for What is CSS Grid.",
+    "shortAnswer": "CSS Grid (display: grid) is a 2-dimensional layout system that controls both rows and columns simultaneously, ideal for dashboards, page skeletons, and responsive card grids.",
+    "detailedAnswer": "The Bookshelf Story 📚\n• Flexbox = One single shelf (1D).\n• CSS Grid = A whole bookshelf with horizontal shelves (rows) AND vertical dividers (columns) lined up together!\nWith repeat(auto-fit, minmax(260px, 1fr)), cards automatically wrap into 1, 2, or 3 columns depending on screen width.\n\nOne-Sentence Memory Trick 🧠\nCSS Grid = 2-dimensional layout controlling both rows and columns together (grid-template-columns + gap). 📚",
+    "practicalExample": "In our app, the 2-column Definition + Story cards use CSS Grid (repeat(2, minmax(0, 1fr)) on desktop, 1fr on mobile).",
+    "codeExample": ".card-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));\n  gap: 16px;\n}",
+    "codeExplanation": "Creates responsive columns that auto-fit with a 260px minimum width.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2540,9 +2540,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Intermediate",
-      "Code helpful"
+      "Story: Whole bookshelf (rows + columns) 📚",
+      "2D layout: rows AND columns",
+      "Use minmax(0, 1fr) to prevent text overflow"
     ]
   },
   {
@@ -2554,11 +2554,11 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "Flexbox is 1-dimensional (aligns items along a single row or column); CSS Grid is 2-dimensional (controls both rows and columns together). justify-content aligns along the main axis; align-items aligns along the cross axis.",
-    "detailedAnswer": "Flexbox is train cars coupled along one track; Grid is a bookshelf with coordinated horizontal shelves and vertical dividers.",
-    "practicalExample": "Use Flexbox for navbars, toolbars, and button groups; use Grid for page dashboards and responsive card galleries. Watch out: In Grid, use minmax(0, 1fr) instead of 1fr when cards contain long text or code so columns don't overflow.",
-    "codeExample": ".toolbar { display: flex; justify-content: space-between; align-items: center; }\n.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }",
-    "codeExplanation": "Focused example illustrating What is the difference between Flexbox and Grid.",
+    "shortAnswer": "Flexbox is 1-dimensional (row OR column, content-first) for toolbars and component internals; CSS Grid is 2-dimensional (rows AND columns together, layout-first) for page layouts and card grids.",
+    "detailedAnswer": "The Single Lineup vs. Chessboard Story 🚶♟️\n• Flexbox = Lining kids up in one single row (or one vertical line).\n• Grid = Placing pieces on a chessboard where every row AND column lines up cleanly!\nPro tip: Use both together—Grid for the page/cards, Flexbox inside each card header.\n\nOne-Sentence Memory Trick 🧠\nFlexbox = 1D (row OR column, component internals) 🚂 | Grid = 2D (rows AND columns, page/card layouts) ♟️",
+    "practicalExample": "Our app uses Flexbox for .question-actions buttons and CSS Grid for .study-hero-grid and .filter-panel.",
+    "codeExample": ".toolbar { display: flex; align-items: center; gap: 10px; }\n.layout  { display: grid; grid-template-columns: 240px 1fr; }",
+    "codeExplanation": "Flexbox aligns a 1D toolbar; Grid defines a 2D sidebar + main layout.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2578,9 +2578,9 @@
     ],
     "realWorldScenario": "Use Flexbox for navbars, toolbars, and button groups; use Grid for page dashboards and responsive card galleries. Watch out: In Grid, use minmax(0, 1fr) instead of 1fr when cards contain long text or code so columns don't overflow.",
     "quickRevisionPoints": [
-      "Flexbox is train cars coupled along one track; Grid is a bookshelf with coo",
-      "Key rule: Flexbox is 1-dimensional (aligns items along a single row or column); CSS Grid i",
-      "Trap: In Grid, use minmax(0, 1fr) instead of 1fr when cards contain long text or "
+      "Story: Single lineup (Flex) vs Chessboard (Grid)",
+      "Flexbox = 1D; Grid = 2D",
+      "Both work great together"
     ]
   },
   {
@@ -2592,11 +2592,11 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "Flexbox is 1-dimensional (aligns items along a single row or column); CSS Grid is 2-dimensional (controls both rows and columns together). justify-content aligns along the main axis; align-items aligns along the cross axis.",
-    "detailedAnswer": "Flexbox is train cars coupled along one track; Grid is a bookshelf with coordinated horizontal shelves and vertical dividers.",
-    "practicalExample": "Use Flexbox for navbars, toolbars, and button groups; use Grid for page dashboards and responsive card galleries. Watch out: In Grid, use minmax(0, 1fr) instead of 1fr when cards contain long text or code so columns don't overflow.",
-    "codeExample": ".toolbar { display: flex; justify-content: space-between; align-items: center; }\n.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }",
-    "codeExplanation": "Focused example illustrating Explain justify-content and align-items..",
+    "shortAnswer": "justify-content aligns items along the main axis (horizontal in row, vertical in column), while align-items aligns items along the perpendicular cross axis.",
+    "detailedAnswer": "The Train Track Story 🚂\n• justify-content = Sliding train cars forward or backward along the main track (flex-start, center, space-between).\n• align-items = Moving cars up or down across the track (e.g., vertically centering a short car next to a tall one).\nNote: When flex-direction is column, the main track becomes vertical!\n\nOne-Sentence Memory Trick 🧠\njustify-content = Along the main track | align-items = Across the track (perpendicular). 🚂",
+    "practicalExample": "Use justify-content: space-between; align-items: center; on card headers so the title sits left and the action button sits vertically centered on the right.",
+    "codeExample": ".center-box {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}",
+    "codeExplanation": "Centers an item both horizontally and vertically in 3 lines.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2616,9 +2616,9 @@
     ],
     "realWorldScenario": "Use Flexbox for navbars, toolbars, and button groups; use Grid for page dashboards and responsive card galleries. Watch out: In Grid, use minmax(0, 1fr) instead of 1fr when cards contain long text or code so columns don't overflow.",
     "quickRevisionPoints": [
-      "Flexbox is train cars coupled along one track; Grid is a bookshelf with coo",
-      "Key rule: Flexbox is 1-dimensional (aligns items along a single row or column); CSS Grid i",
-      "Trap: In Grid, use minmax(0, 1fr) instead of 1fr when cards contain long text or "
+      "Story: Along the track vs Across the track 🚂",
+      "justify-content = main axis",
+      "align-items = cross axis"
     ]
   },
   {
@@ -2630,11 +2630,11 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "What is flex: 1 is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is flex: 1\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": "// Example: What is flex: 1\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for What is flex: 1.",
+    "shortAnswer": "flex: 1 is shorthand for flex-grow: 1; flex-shrink: 1; flex-basis: 0%, telling a flex item to grow and fill all remaining space in the container.",
+    "detailedAnswer": "The Elastic Middle Seat Story 🛋️\nImagine 2 people on a bench: Person 1 (240px sidebar) takes a fixed spot, and Person 2 (flex: 1) stretches out to fill every inch of leftover bench!\nTrap: Always add min-width: 0 on flex: 1 containers holding long text/code so unbroken text doesn't overflow the screen.\n\nOne-Sentence Memory Trick 🧠\nflex: 1 = grow: 1, shrink: 1, basis: 0% — stretch to fill all leftover space (add min-width: 0 to prevent overflow). 🛋️",
+    "practicalExample": "In a search bar, giving the <input> flex: 1 makes it stretch smoothly to fill the exact space between the search icon and Clear button.",
+    "codeExample": ".sidebar { width: 240px; }\n.main    { flex: 1; min-width: 0; }",
+    "codeExplanation": ".main fills all remaining horizontal space while min-width: 0 prevents overflow.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2654,9 +2654,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Intermediate",
-      "Code helpful"
+      "Story: Elastic middle seat 🛋️",
+      "Shorthand for grow: 1, shrink: 1, basis: 0%",
+      "Pair with min-width: 0 for long text/code"
     ]
   },
   {
@@ -2668,11 +2668,11 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "What is flex-wrap is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is flex-wrap\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": "// Example: What is flex-wrap\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for What is flex-wrap.",
+    "shortAnswer": "flex-wrap controls whether flex items stay forced on one single line (nowrap, default) or wrap onto new lines (wrap) when the container runs out of horizontal space.",
+    "detailedAnswer": "The Narrow Doorway Story 🚪\nBy default (nowrap), Flexbox tries to squeeze 10 people through one doorway shoulder-to-shoulder—squishing or overflowing!\nAdding flex-wrap: wrap politely says: 'If the row is full, start a second row below!'\n\nOne-Sentence Memory Trick 🧠\nflex-wrap: wrap = Let flex items flow onto the next line when the row runs out of space instead of squishing. 🚪",
+    "practicalExample": "Our Memory Chips and Filter Pills use display: flex; flex-wrap: wrap; gap: 8px; so they wrap cleanly on narrow phone screens.",
+    "codeExample": ".chip-list {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}",
+    "codeExplanation": "Allows chips to wrap onto multiple rows on narrow screens.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2692,9 +2692,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Intermediate",
-      "Code helpful"
+      "Story: Narrow doorway 🚪",
+      "Default is nowrap (single line)",
+      "Essential for responsive tags, pills, and navs"
     ]
   },
   {
@@ -2706,11 +2706,11 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "min-width, max-width and width solve different needs in 2. CSS3 Interview Questions: compare their scope, timing, and trade-offs rather than treating one as universally better.",
-    "detailedAnswer": "Whenever an interviewer asks \"X vs Y\", picture two tools in a toolbox: state what min-width, max-width is built for in 1 line, contrast it with width in 1 line, and name one clear rule for picking between them.",
-    "practicalExample": "In practice: Choose min-width, max-width when its lifecycle and simplicity match the task, and switch to width only when you need its specific behavior or control.",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "width sets an exact fixed width; max-width sets a ceiling (allows shrinking on phones, caps growth on wide monitors); min-width sets a floor (never shrinks below the minimum).",
+    "detailedAnswer": "The Rigid Stick vs. Ceiling & Floor Story 📏\n• width: 500px = A rigid 500px wooden stick—if you put it inside a 390px phone, it pokes right out the side!\n• width: 100%; max-width: 500px; = An accordion that fits comfortably inside any phone AND stops stretching at 500px on a big monitor!\n\nOne-Sentence Memory Trick 🧠\nwidth = Exact size | max-width = Ceiling (never wider) | min-width = Floor (never narrower). 📏",
+    "practicalExample": "Our .page-content uses max-width: 1180px so content stays centered and readable on ultrawide monitors while shrinking smoothly on phones.",
+    "codeExample": ".container {\n  width: 100%;\n  max-width: 1180px;\n  margin: 0 auto;\n}",
+    "codeExplanation": "100% width shrinks on mobile; max-width caps width on large screens.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2730,9 +2730,9 @@
     ],
     "realWorldScenario": "In practice: Choose min-width, max-width when its lifecycle and simplicity match the task, and switch to width only when you need its specific behavior or control.",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Intermediate",
-      "Conceptual / Practical"
+      "Story: Rigid stick vs Ceiling & Floor 📏",
+      "Prefer width: 100% + max-width over fixed width",
+      "Use min-width: 0 on flex/grid children"
     ]
   },
   {
@@ -2744,11 +2744,11 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "What are media queries is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What are media queries\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "Media queries (@media) apply CSS rules conditionally based on device or user characteristics—such as viewport width (max-width: 760px), dark mode, print, or reduced motion.",
+    "detailedAnswer": "The Weather-Checking Wardrobe Story 🧥☀️\nA media query is like checking the weather before stepping outside:\n• 'If the screen is 760px or narrower (phone), switch from 2 columns to 1 column!'\n• 'If the user prefers reduced motion, turn off animations!'\n\nOne-Sentence Memory Trick 🧠\nMedia queries (@media) = Conditional CSS rules that adapt layout and styles to screen size or user preferences. 📱",
+    "practicalExample": "Our app uses @media (max-width: 760px) to stack the 2-column Definition/Story cards into 1 column and show the Mobile Bottom Navigation Bar.",
+    "codeExample": ".grid { display: grid; grid-template-columns: 1fr 1fr; }\n@media (max-width: 760px) {\n  .grid { grid-template-columns: 1fr; }\n}",
+    "codeExplanation": "Stacks the 2-column grid into 1 column on screens 760px or narrower.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2768,9 +2768,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Intermediate",
-      "Conceptual / Practical"
+      "Story: Weather-checking wardrobe 🧥☀️",
+      "Adapts layout to screen width & preferences",
+      "Requires viewport meta tag on mobile"
     ]
   },
   {
@@ -2782,9 +2782,9 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "What is responsive web design is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is responsive web design\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
+    "shortAnswer": "Responsive Web Design (RWD) builds one single website that adapts smoothly to any screen size (phone, tablet, desktop) using fluid grids, flexible images, and media queries.",
+    "detailedAnswer": "The Water Pouring Into Any Glass Story 💧🥛\nImagine pouring water into a tall thin cup (phone), a mug (tablet), or a wide bowl (desktop). Water doesn't break—it smoothly takes the shape of whatever container holds it!\nResponsive design makes your webpage behave like water using %/fr units, max-width: 100% images, and @media breakpoints.\n\nOne-Sentence Memory Trick 🧠\nResponsive Web Design = One site that flows like water into any screen using fluid grids, flexible media, and media queries. 💧",
+    "practicalExample": "Preparation Master uses one codebase to show a sidebar + 2-column cards on desktop, and a bottom navigation bar + 1-column cards on phones.",
     "codeExample": null,
     "codeExplanation": "",
     "expectedOutput": null,
@@ -2806,9 +2806,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Intermediate",
-      "Conceptual / Practical"
+      "Story: Water pouring into any glass 💧",
+      "Fluid grids + flexible media + media queries",
+      "Always test on real mobile viewports"
     ]
   },
   {
@@ -2820,11 +2820,11 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "What is mobile-first design is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is mobile-first design\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "Mobile-first design writes base CSS for small phone screens first (simple 1-column layout) and uses @media (min-width: ...) queries to progressively add multi-column layouts on larger screens.",
+    "detailedAnswer": "Packing a Carry-On Backpack First Story 🎒🧳\nDesigning desktop-first and cramming it onto a phone later feels like shoving a sofa into a backpack!\nWith mobile-first, you pack the essentials into the backpack first (clean 1-column phone view), then spread out into 2–3 columns on desktop using min-width.\n\nOne-Sentence Memory Trick 🧠\nMobile-first = Design for phone (1fr) first, then progressively enhance up with @media (min-width: ...)! 📱",
+    "practicalExample": "Mobile-first keeps CSS simpler because phones don't have to override complex desktop grid rules.",
+    "codeExample": ".cards { display: grid; grid-template-columns: 1fr; gap: 12px; }\n@media (min-width: 768px) {\n  .cards { grid-template-columns: 1fr 1fr; }\n}",
+    "codeExplanation": "Base rule is 1 column for mobile; min-width: 768px upgrades to 2 columns.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2844,9 +2844,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Intermediate",
-      "Conceptual / Practical"
+      "Story: Pack backpack before suitcase 🎒🧳",
+      "Base styles = mobile; @media (min-width) = larger",
+      "Reduces CSS overrides & improves mobile UX"
     ]
   },
   {
@@ -2858,9 +2858,9 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "absolute and relative units solve different needs in 2. CSS3 Interview Questions: compare their scope, timing, and trade-offs rather than treating one as universally better.",
-    "detailedAnswer": "Whenever an interviewer asks \"X vs Y\", picture two tools in a toolbox: state what absolute is built for in 1 line, contrast it with relative units in 1 line, and name one clear rule for picking between them.",
-    "practicalExample": "In practice: Choose absolute when its lifecycle and simplicity match the task, and switch to relative units only when you need its specific behavior or control.",
+    "shortAnswer": "Absolute units (px, pt) stay fixed regardless of screen or user font settings, while relative units (%, em, rem, vw, vh) scale dynamically based on parent size, font size, or viewport.",
+    "detailedAnswer": "The Rigid Brick vs. Stretchy Rubber Band Story 🧱〰️\n• Absolute (px) = A solid brick—always the exact same size. Great for 1px borders!\n• Relative (rem, %, vh) = A stretchy rubber band—grows or shrinks smoothly when users zoom text or switch from phone to monitor!\n\nOne-Sentence Memory Trick 🧠\nAbsolute (px) = Fixed size 🧱 | Relative (rem, %, vw/vh) = Scales with font, parent, or screen 〰️",
+    "practicalExample": "Use px for crisp 1px borders, rem for typography/spacing, and % or fr for fluid layout widths.",
     "codeExample": null,
     "codeExplanation": "",
     "expectedOutput": null,
@@ -2882,9 +2882,9 @@
     ],
     "realWorldScenario": "In practice: Choose absolute when its lifecycle and simplicity match the task, and switch to relative units only when you need its specific behavior or control.",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Intermediate",
-      "Conceptual / Practical"
+      "Story: Solid brick (px) vs Rubber band (rem/%)",
+      "rem scales with root <html> font size",
+      "Prefer relative units for responsive accessibility"
     ]
   },
   {
@@ -2896,11 +2896,11 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "What are CSS variables is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What are CSS variables\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": "// Example: What are CSS variables\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for What are CSS variables.",
+    "shortAnswer": "CSS variables (custom properties, --name: value read via var(--name)) store reusable design tokens that cascade and update live at runtime—powering instant Dark/Light theming.",
+    "detailedAnswer": "The Master Paint Swatch Book Story 🎨\nInstead of typing #090c12 in 200 places, you define --bg: #090c12 once in :root. When the user clicks Light mode, you swap --bg in one place and every card, header, and button updates live in 1ms!\n\nOne-Sentence Memory Trick 🧠\nCSS Variables (--name + var(--name)) = Live, cascading design tokens that power instant theming without recompiling CSS. 🎨",
+    "practicalExample": "Preparation Master's Dark/Light switch works by toggling data-theme, which updates --canvas, --ink, and --blue across the entire app instantly.",
+    "codeExample": ":root { --bg: #090c12; --text: #f8fafc; }\n[data-theme=\"light\"] { --bg: #ffffff; --text: #1f1f1f; }\nbody { background: var(--bg); color: var(--text); }",
+    "codeExplanation": "var(--bg) reads the active theme's custom property at runtime.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2920,9 +2920,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Intermediate",
-      "Code helpful"
+      "Story: Master paint swatch book 🎨",
+      "Live at runtime (unlike SCSS $variables)",
+      "Ideal for Dark/Light themes & design systems"
     ]
   },
   {
@@ -2934,11 +2934,11 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "display: none removes the element from layout (takes 0 space); visibility: hidden hides it visually while keeping its space; opacity: 0 makes it transparent while keeping both space and click/pointer events.",
-    "detailedAnswer": "display: none = person left the room (empty chair gone). visibility: hidden = invisible person sitting in the chair (space reserved, won't answer). opacity: 0 = glass statue in the chair (still blocks clicks!).",
-    "practicalExample": "Use opacity: 0 with transitions for smooth fade-ins; use display: none (or @if) when hidden elements shouldn't occupy layout space. Watch out: Forgetting pointer-events: none on opacity: 0 overlays silently blocks clicks underneath.",
-    "codeExample": ".hidden-space { visibility: hidden; }\n.removed { display: none; }\n.faded { opacity: 0; pointer-events: none; }",
-    "codeExplanation": "Focused example illustrating What is the difference between visibility: hidden and opacity: 0.",
+    "shortAnswer": "Both hide an element while keeping its layout space, but visibility: hidden disables clicks and isn't smoothly animatable, whereas opacity: 0 still captures clicks (unless pointer-events: none) and animates smoothly.",
+    "detailedAnswer": "The Vanished Ghost vs. Clear Glass Door Story 👻🚪\n• visibility: hidden = A ghost—invisible, and clicks pass right through it.\n• opacity: 0 = A clean glass door—invisible, but if you click it, you bump into the glass!\n\nOne-Sentence Memory Trick 🧠\nvisibility: hidden = Invisible + no clicks 👻 | opacity: 0 = Invisible glass (still blocks clicks + animatable) 🚪",
+    "practicalExample": "For smooth fade-in/fade-out modals or toasts, use opacity: 0 + pointer-events: none + transition: opacity 0.2s.",
+    "codeExample": ".ghost-no-click { visibility: hidden; }\n.fade-out { opacity: 0; pointer-events: none; transition: opacity 0.2s; }",
+    "codeExplanation": "pointer-events: none prevents an invisible opacity: 0 overlay from blocking clicks.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2958,9 +2958,9 @@
     ],
     "realWorldScenario": "Use opacity: 0 with transitions for smooth fade-ins; use display: none (or @if) when hidden elements shouldn't occupy layout space. Watch out: Forgetting pointer-events: none on opacity: 0 overlays silently blocks clicks underneath.",
     "quickRevisionPoints": [
-      "display: none = person left the room (empty chair gone)",
-      "Key rule: display: none removes the element from layout (takes 0 space); visibility: hidde",
-      "Trap: Forgetting pointer-events: none on opacity: 0 overlays silently blocks clic"
+      "Story: Ghost vs Clean glass door 👻🚪",
+      "opacity: 0 still blocks clicks without pointer-events: none",
+      "opacity animates smoothly on the GPU"
     ]
   },
   {
@@ -2972,11 +2972,11 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "nth-child() and nth-of-type() solve different needs in 2. CSS3 Interview Questions: compare their scope, timing, and trade-offs rather than treating one as universally better.",
-    "detailedAnswer": "Whenever an interviewer asks \"X vs Y\", picture two tools in a toolbox: state what nth-child() is built for in 1 line, contrast it with nth-of-type() in 1 line, and name one clear rule for picking between them.",
-    "practicalExample": "In practice: Choose nth-child() when its lifecycle and simplicity match the task, and switch to nth-of-type() only when you need its specific behavior or control.",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": ":nth-child(n) counts ALL sibling elements regardless of tag, while :nth-of-type(n) counts ONLY siblings that share the same HTML tag.",
+    "detailedAnswer": "The Mixed Queue vs. Same-Team Queue Story 🧒👧\nImagine a line: [Boy, Girl, Girl].\n• :nth-child(2) = 'Whoever stands in spot #2 overall (if it is a Girl)!' -> Picks the 1st Girl.\n• :nth-of-type(2) = 'Count only the Girls—pick Girl #2!' -> Picks the 2nd Girl!\n\nOne-Sentence Memory Trick 🧠\n:nth-child(n) = Position among ALL siblings | :nth-of-type(n) = Position among siblings of the SAME tag. 🧒",
+    "practicalExample": "In articles where <h2> headings sit between <p> paragraphs, p:nth-of-type(2) reliably targets the 2nd paragraph.",
+    "codeExample": "p:nth-child(2)   { color: skyblue; }\np:nth-of-type(2) { color: gold; }",
+    "codeExplanation": "nth-child counts all children; nth-of-type counts only <p> siblings.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -2996,9 +2996,9 @@
     ],
     "realWorldScenario": "In practice: Choose nth-child() when its lifecycle and simplicity match the task, and switch to nth-of-type() only when you need its specific behavior or control.",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Intermediate",
-      "Conceptual / Practical"
+      "Story: Mixed queue vs Same-team queue 🧒👧",
+      "nth-child counts every sibling",
+      "nth-of-type counts only matching tag type"
     ]
   },
   {
@@ -3010,11 +3010,11 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "What is a CSS stacking context is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is a CSS stacking context\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": "// Example: What is a CSS stacking context\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for What is a CSS stacking context.",
+    "shortAnswer": "A CSS stacking context is a 3D layering group created by properties like positioned z-index, opacity < 1, transform, or filter; child z-index values only compete inside their own context.",
+    "detailedAnswer": "The Sealed Plastic Folders Story 📁\nImagine Folder A (z-index: 1) and Folder B (z-index: 2) on a desk. Even if you write z-index: 9999 on a paper inside Folder A, it is trapped inside Folder A and can NEVER jump above Folder B!\n\nOne-Sentence Memory Trick 🧠\nStacking context = A sealed 3D folder—child z-index only competes inside its own folder, never across folders. 📁",
+    "practicalExample": "If a dropdown or tooltip inside a card gets clipped behind a neighbor card, render it in a top-level portal like Angular CDK Overlay.",
+    "codeExample": ".parent-a { position: relative; z-index: 1; }\n.tooltip-inside-a { position: absolute; z-index: 9999; }\n.parent-b { position: relative; z-index: 2; }",
+    "codeExplanation": ".tooltip-inside-a stays behind .parent-b because .parent-a has a lower z-index.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3034,9 +3034,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Intermediate",
-      "Code helpful"
+      "Story: Sealed plastic folders 📁",
+      "Created by z-index + position, opacity < 1, transform",
+      "Fix trapped modals with CDK Overlay / portals"
     ]
   },
   {
@@ -3048,11 +3048,11 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "What are transitions and animations is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What are transitions and animations\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "CSS Transitions smoothly animate a property from state A to state B on a trigger (like :hover), while CSS Animations (@keyframes) run multi-step, automatic, or looping motion sequences.",
+    "detailedAnswer": "The Light Dimmer vs. Movie Reel Story 💡🎬\n• Transition = A light dimmer switch—when you flip it (:hover), the light glides smoothly from dim to bright!\n• Animation (@keyframes) = A movie reel—it plays step-by-step scenes (0% -> 50% -> 100%) automatically and can loop forever!\n\nOne-Sentence Memory Trick 🧠\nTransition = Smooth A -> B on state change 💡 | Animation (@keyframes) = Multi-step, auto-playing, or looping motion 🎬",
+    "practicalExample": "Animate transform and opacity for 60fps GPU performance and respect prefers-reduced-motion: reduce.",
+    "codeExample": ".btn { transition: transform 0.2s ease; }\n.btn:hover { transform: translateY(-2px); }\n@keyframes spin { to { transform: rotate(360deg); } }",
+    "codeExplanation": "Transition animates hover state; @keyframes drives a continuous spinner.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3072,9 +3072,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Intermediate",
-      "Conceptual / Practical"
+      "Story: Light dimmer vs Movie reel 💡🎬",
+      "Prefer transform & opacity for 60fps",
+      "Respect prefers-reduced-motion"
     ]
   },
   {
@@ -3086,9 +3086,9 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "transitions and keyframe animations solve different needs in 2. CSS3 Interview Questions: compare their scope, timing, and trade-offs rather than treating one as universally better.",
-    "detailedAnswer": "Whenever an interviewer asks \"X vs Y\", picture two tools in a toolbox: state what transitions is built for in 1 line, contrast it with keyframe animations in 1 line, and name one clear rule for picking between them.",
-    "practicalExample": "In practice: Choose transitions when its lifecycle and simplicity match the task, and switch to keyframe animations only when you need its specific behavior or control.",
+    "shortAnswer": "Transitions require a trigger (:hover, class change), animate between 2 states (start to end), and cannot loop; keyframe animations (@keyframes) can auto-start, define many steps, and loop infinitely.",
+    "detailedAnswer": "The Automatic Door vs. Rollercoaster Story 🚪🎢\n• Transition = An automatic store door: opens when you walk up (:hover), closes when you leave (2 states only).\n• Keyframe Animation = A rollercoaster: climbs, loops, drops, and repeats (0% -> 50% -> 100%) all on its own!\n\nOne-Sentence Memory Trick 🧠\nTransition = 2-state A->B on trigger 🚪 | Keyframes = Multi-step, auto-running, loopable sequence 🎢",
+    "practicalExample": "Use transitions for button hovers and accordion slides; use @keyframes for loading spinners and skeleton shimmer effects.",
     "codeExample": null,
     "codeExplanation": "",
     "expectedOutput": null,
@@ -3110,9 +3110,9 @@
     ],
     "realWorldScenario": "In practice: Choose transitions when its lifecycle and simplicity match the task, and switch to keyframe animations only when you need its specific behavior or control.",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Intermediate",
-      "Conceptual / Practical"
+      "Story: Automatic door vs Rollercoaster 🚪🎢",
+      "Transitions need a trigger; keyframes can auto-play",
+      "Keyframes support multiple % stops & infinite loops"
     ]
   },
   {
@@ -3124,11 +3124,11 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "overflow: hidden, auto and scroll solve different needs in 2. CSS3 Interview Questions: compare their scope, timing, and trade-offs rather than treating one as universally better.",
-    "detailedAnswer": "Whenever an interviewer asks \"X vs Y\", picture two tools in a toolbox: state what overflow: hidden, auto is built for in 1 line, contrast it with scroll in 1 line, and name one clear rule for picking between them.",
-    "practicalExample": "In practice: Choose overflow: hidden, auto when its lifecycle and simplicity match the task, and switch to scroll only when you need its specific behavior or control.",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "overflow: hidden clips any content outside the box with no scrollbars; overflow: auto shows scrollbars only when content overflows; overflow: scroll always shows scrollbars.",
+    "detailedAnswer": "The Scissors, Smart Shelf, and Always-On Ladder Story ✂️🪜\n• hidden = Scissors—anything sticking out gets snipped off!\n• auto = Smart ladder—only appears when the shelf is actually too tall!\n• scroll = Permanent ladder—bolted to the side even if the box is empty!\n\nOne-Sentence Memory Trick 🧠\nhidden = Clips overflow ✂️ | auto = Scrollbar only when needed 👍 | scroll = Scrollbar always visible 🪜",
+    "practicalExample": "Use overflow-x: auto on wide data tables on mobile so the table scrolls horizontally without breaking the whole page width.",
+    "codeExample": ".avatar    { overflow: hidden; border-radius: 50%; }\n.chat-list { overflow-y: auto; max-height: 400px; }",
+    "codeExplanation": "hidden clips square avatars into circles; auto adds vertical scroll only when needed.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3148,9 +3148,9 @@
     ],
     "realWorldScenario": "In practice: Choose overflow: hidden, auto when its lifecycle and simplicity match the task, and switch to scroll only when you need its specific behavior or control.",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Intermediate",
-      "Conceptual / Practical"
+      "Story: Scissors vs Smart ladder vs Permanent ladder",
+      "Prefer overflow: auto over scroll",
+      "Beware: overflow: hidden breaks position: sticky inside"
     ]
   },
   {
@@ -3162,11 +3162,11 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "Break \"How does CSS inheritance work\" into clear steps: define the contract/input, handle loading or edge states cleanly, and verify the user-visible result.",
-    "detailedAnswer": "Picture explaining this step-by-step on a whiteboard: 1) Where does the data enter? 2) How is it transformed or validated? 3) How is cleanup or error recovery handled?",
-    "practicalExample": "In a real app: Keep the logic inside a dedicated service or typed helper, handle failure/empty states explicitly, and cover the boundary with a unit test.",
-    "codeExample": "// Example: How does CSS inheritance work\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for How does CSS inheritance work.",
+    "shortAnswer": "CSS inheritance walks up the DOM tree from child to parent for inheritable properties (mostly text styles like color and font-family); form controls like button/input need font: inherit to match.",
+    "detailedAnswer": "Passing Down the Family Recipe Story 📜👨‍👩‍👧\nIf a child (<p>) has no color of its own, it asks its parent (<div class=\"card\">), then <body>.\nNote: Form elements (<button>, <input>) don't inherit font-family or color by default—which is why CSS resets add button, input { font: inherit; color: inherit; }!\n\nOne-Sentence Memory Trick 🧠\nCSS Inheritance = Walks up the DOM tree for text properties; use font: inherit on <button>/<input> so they match!",
+    "practicalExample": "Our globals.css sets button, input, select, textarea { font: inherit; } so form controls automatically match the app's typography.",
+    "codeExample": ".card { color: #e2e8f0; border: 1px solid #334155; }\n.card button {\n  color: inherit;\n  border: inherit;\n}",
+    "codeExplanation": "inherit forces a property (even non-inherited ones like border) to copy its parent's value.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3186,9 +3186,9 @@
     ],
     "realWorldScenario": "In a real app: Keep the logic inside a dedicated service or typed helper, handle failure/empty states explicitly, and cover the boundary with a unit test.",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Intermediate",
-      "Code helpful"
+      "Story: Passing down the family recipe 📜",
+      "Text properties inherit; box properties don't",
+      "Use font: inherit on buttons & inputs"
     ]
   },
   {
@@ -3200,11 +3200,11 @@
     "group": "HTML & CSS",
     "difficulty": "Intermediate",
     "interviewRelevance": "",
-    "shortAnswer": "What are CSS combinators is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What are CSS combinators\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": "// Example: What are CSS combinators\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for What are CSS combinators.",
+    "shortAnswer": "CSS combinators define relationships between selectors: space (any descendant), > (direct child), + (adjacent next sibling), and ~ (all following siblings).",
+    "detailedAnswer": "The Family Tree Symbols Story 👨‍👩‍👧‍👦\n• Space (A B) = Any descendant (kids, grandkids, great-grandkids).\n• > (A > B) = Direct child only (your own kid, not grandkids!).\n• + (A + B) = Next-door neighbor right after A.\n• ~ (A ~ B) = All neighbors living down the street after A.\n\nOne-Sentence Memory Trick 🧠\n4 Combinators = Space (any descendant), > (direct child), + (next sibling), ~ (all following siblings). 👨‍👩‍👧‍👦",
+    "practicalExample": "Use ul > li (direct child) in nested dropdown menus so sub-list items don't accidentally inherit top-level menu padding.",
+    "codeExample": ".card p     { color: gray; }\n.card > h3  { margin-top: 0; }\nh2 + p      { font-size: 18px; }\nh2 ~ p      { opacity: 0.9; }",
+    "codeExplanation": "Shows descendant, direct child, adjacent sibling, and general sibling combinators.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3224,9 +3224,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Intermediate",
-      "Code helpful"
+      "Story: Family tree & neighbors 👨‍👩‍👧‍👦",
+      "Space = descendant; > = direct child",
+      "+ = next sibling; ~ = all following siblings"
     ]
   },
   {
@@ -3238,11 +3238,11 @@
     "group": "HTML & CSS",
     "difficulty": "Advanced",
     "interviewRelevance": "",
-    "shortAnswer": "Explain CSS specificity calculation is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"Explain CSS specificity calculation\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": "// Example: Explain CSS specificity calculation\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for Explain CSS specificity calculation.",
+    "shortAnswer": "CSS calculates specificity as a 3-part score (A, B, C): A = IDs (#id), B = Classes/Attributes/Pseudo-classes (.btn, :hover), C = Elements/Pseudo-elements (p, ::before), compared left to right.",
+    "detailedAnswer": "The Gold, Silver, Bronze Medals Story 🥇🥈🥉\n• ID (#) = Gold medal\n• Class / :hover / [attr] = Silver medal\n• Tag (div, p) = Bronze medal\nIn the Olympics, 1 Gold medal (1, 0, 0) ALWAYS beats 100 Silver medals (0, 100, 0)! :where() adds 0 specificity.\n\nOne-Sentence Memory Trick 🧠\nSpecificity (A, B, C) = Gold (IDs), Silver (Classes/Attrs/Pseudo-classes), Bronze (Tags)—compare left to right! 🥇🥈🥉",
+    "practicalExample": "Use :where(.card p) in base resets when you want zero specificity (0, 0, 0) so any single class overrides it easily.",
+    "codeExample": "ul#nav li.active a:hover  /* (1, 2, 3) */\n.nav-link.active         /* (0, 2, 0) */",
+    "codeExplanation": "First selector has 1 ID so it beats the second selector regardless of class count.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3262,9 +3262,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Advanced",
-      "Code helpful"
+      "Story: Gold, Silver, Bronze medals 🥇🥈🥉",
+      "Compare A -> B -> C left to right",
+      ":where() has 0 specificity"
     ]
   },
   {
@@ -3276,11 +3276,11 @@
     "group": "HTML & CSS",
     "difficulty": "Advanced",
     "interviewRelevance": "",
-    "shortAnswer": "What is BEM methodology is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is BEM methodology\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "BEM (Block, Element, Modifier) is a CSS naming convention (block__element--modifier) that keeps selectors flat, self-explanatory, and free of specificity conflicts.",
+    "detailedAnswer": "The House, Room, and Paint Color Story 🏠🚪🎨\n• Block (.card) = The house (standalone component).\n• Element (.card__title) = A room inside that house (__ double underscore).\n• Modifier (.card--featured) = A variation like dark/featured (-- double dash).\n\nOne-Sentence Memory Trick 🧠\nBEM = block__element--modifier — flat, self-documenting class names that prevent CSS specificity wars. 🏠",
+    "practicalExample": "Even in Angular with view encapsulation, BEM naming makes shared global utility and design-system classes instantly readable.",
+    "codeExample": "<div class=\"card card--featured\">\n  <h3 class=\"card__title\">Angular Signals</h3>\n  <button class=\"card__btn card__btn--primary\">Study</button>\n</div>",
+    "codeExplanation": "Every part uses a single flat class with (0, 1, 0) specificity.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3300,9 +3300,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Advanced",
-      "Conceptual / Practical"
+      "Story: House, Room, Paint color 🏠🚪🎨",
+      "block__element--modifier",
+      "Keeps specificity flat at (0, 1, 0)"
     ]
   },
   {
@@ -3314,11 +3314,11 @@
     "group": "HTML & CSS",
     "difficulty": "Advanced",
     "interviewRelevance": "",
-    "shortAnswer": "SCSS, SASS and CSS solve different needs in 2. CSS3 Interview Questions: compare their scope, timing, and trade-offs rather than treating one as universally better.",
-    "detailedAnswer": "Whenever an interviewer asks \"X vs Y\", picture two tools in a toolbox: state what SCSS, SASS is built for in 1 line, contrast it with CSS in 1 line, and name one clear rule for picking between them.",
-    "practicalExample": "In practice: Choose SCSS, SASS when its lifecycle and simplicity match the task, and switch to CSS only when you need its specific behavior or control.",
-    "codeExample": "// Example: What is the difference between SCSS, SASS and CSS\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for What is the difference between SCSS, SASS and CSS.",
+    "shortAnswer": "CSS is browser-native styling; SASS is a preprocessor using indentation instead of braces/semicolons; SCSS is Sass's modern CSS-compatible syntax using { } and ; plus variables, mixins, and nesting.",
+    "detailedAnswer": "The Regular Car vs. Turbocharged Car Story 🚗🏎️\n• CSS = Regular street car (browsers drive it directly).\n• SCSS = Turbocharged CSS with curly braces { } you already know, plus $variables, @mixin, and nesting that compile into regular CSS.\n• SASS = Same engine, just without { } or ; (uses indentation).\n\nOne-Sentence Memory Trick 🧠\nCSS = Browser-native | SCSS = Superset of CSS with { } + variables/mixins | SASS = Indentation-only (no { }). 🏎️",
+    "practicalExample": "Angular CLI lets you pick --style=scss and compiles all .scss files into standard .css during ng build.",
+    "codeExample": null,
+    "codeExplanation": "",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3338,9 +3338,9 @@
     ],
     "realWorldScenario": "In practice: Choose SCSS, SASS when its lifecycle and simplicity match the task, and switch to CSS only when you need its specific behavior or control.",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Advanced",
-      "Code helpful"
+      "Story: Regular car vs Turbocharged car 🚗🏎️",
+      "Every valid CSS file is valid SCSS",
+      "Compiles to standard CSS at build time"
     ]
   },
   {
@@ -3352,11 +3352,11 @@
     "group": "HTML & CSS",
     "difficulty": "Advanced",
     "interviewRelevance": "",
-    "shortAnswer": "What are mixins and variables in SCSS is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What are mixins and variables in SCSS\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "SCSS variables ($name: value) store compile-time reusable values, while mixins (@mixin + @include) are reusable blocks of CSS rules that can accept parameters.",
+    "detailedAnswer": "The Rubber Stamp & Color Note Story 🖋️📝\n• SCSS $variable = Writing Blue = #3b82f6 at the top of your blueprint before printing.\n• SCSS @mixin = A custom rubber stamp—instead of writing 4 lines of Flexbox in 20 places, just press @include flex-center!\n\nOne-Sentence Memory Trick 🧠\nSCSS $variables = Compile-time constants | @mixin + @include = Reusable CSS rubber stamps (with parameters). 🖋️",
+    "practicalExample": "Use CSS variables (--var) for runtime Dark/Light themes, and SCSS mixins for reusable layout or media-query helpers.",
+    "codeExample": "$brand-blue: #3b82f6;\n@mixin flex-center($gap: 8px) {\n  display: flex; justify-content: center; align-items: center; gap: $gap;\n}\n.btn { background: $brand-blue; @include flex-center(10px); }",
+    "codeExplanation": "Defines a compile-time color variable and parameterized Flexbox mixin.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3376,9 +3376,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Advanced",
-      "Conceptual / Practical"
+      "Story: Color note + Rubber stamp 🖋️📝",
+      "SCSS $vars are compile-time; CSS --vars are runtime",
+      "@mixin accepts parameters & default values"
     ]
   },
   {
@@ -3390,11 +3390,11 @@
     "group": "HTML & CSS",
     "difficulty": "Advanced",
     "interviewRelevance": "",
-    "shortAnswer": "What is nesting in SCSS is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is nesting in SCSS\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "SCSS nesting lets you write child and state rules inside parent selectors (using & to reference the parent), mirroring HTML structure—just avoid nesting deeper than 2–3 levels.",
+    "detailedAnswer": "The Folder Inside a Folder Story 📁\nInstead of typing .card, .card:hover, .card__title repeatedly, SCSS lets you open .card { ... } once and nest &:hover and &__title inside!\nTrap: Never nest deeper than 2–3 levels, or it compiles into slow, overly specific selectors.\n\nOne-Sentence Memory Trick 🧠\nSCSS Nesting = Put child/state rules inside the parent { } using & (keep it max 2–3 levels deep!). 📁",
+    "practicalExample": "Use &:hover, &:focus-visible, and &--modifier inside component .scss files to keep related states grouped cleanly.",
+    "codeExample": ".card {\n  padding: 16px;\n  &:hover { border-color: #60a5fa; }\n  &__title { font-size: 18px; }\n}",
+    "codeExplanation": "& references .card, compiling to .card:hover and .card__title.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3414,9 +3414,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Advanced",
-      "Conceptual / Practical"
+      "Story: Folder inside a folder 📁",
+      "& references the parent selector",
+      "Avoid nesting deeper than 3 levels"
     ]
   },
   {
@@ -3428,11 +3428,11 @@
     "group": "HTML & CSS",
     "difficulty": "Advanced",
     "interviewRelevance": "",
-    "shortAnswer": "@use and @import in Sass solve different needs in 2. CSS3 Interview Questions: compare their scope, timing, and trade-offs rather than treating one as universally better.",
-    "detailedAnswer": "Whenever an interviewer asks \"X vs Y\", picture two tools in a toolbox: state what @use is built for in 1 line, contrast it with @import in Sass in 1 line, and name one clear rule for picking between them.",
-    "practicalExample": "In practice: Choose @use when its lifecycle and simplicity match the task, and switch to @import in Sass only when you need its specific behavior or control.",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "@import (deprecated) dumps styles into a global namespace and can duplicate CSS; @use (modern Sass) loads a file once, keeps variables/mixins namespaced, and prevents collisions.",
+    "detailedAnswer": "The Messy Pile vs. Labeled Drawers Story 🧺🗄️\n• @import = Dumping everyone's clothes onto one giant pile—if two files define $primary, one silently overwrites the other!\n• @use = Putting each file in its own labeled drawer (t.$primary-blue) and loading it just once!\n\nOne-Sentence Memory Trick 🧠\n@import = Deprecated global pile (duplicates CSS) 🧺 | @use = Modern namespaced drawer (loaded once) 🗄️",
+    "practicalExample": "Modern Angular builds with Dart Sass warn on @import deprecation—always use @use for shared theme and mixin files.",
+    "codeExample": "@use 'styles/tokens' as t;\n.btn { background: t.$primary-blue; }",
+    "codeExplanation": "Loads tokens once under the t namespace.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3452,9 +3452,9 @@
     ],
     "realWorldScenario": "In practice: Choose @use when its lifecycle and simplicity match the task, and switch to @import in Sass only when you need its specific behavior or control.",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Advanced",
-      "Conceptual / Practical"
+      "Story: Messy pile vs Labeled drawers 🧺🗄️",
+      "@use loads once & namespaces variables",
+      "@import is deprecated in Dart Sass"
     ]
   },
   {
@@ -3466,11 +3466,11 @@
     "group": "HTML & CSS",
     "difficulty": "Advanced",
     "interviewRelevance": "",
-    "shortAnswer": "What are CSS modules is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What are CSS modules\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": "// Example: What are CSS modules\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for What are CSS modules.",
+    "shortAnswer": "CSS Modules (.module.css) automatically scope class names locally at build time by hashing them (e.g., .Card_title__x9f2a) so different components can reuse class names without collisions.",
+    "detailedAnswer": "The Unique Name Badge Story 🏷️\nImagine two kids named 'Alex' in the same school—when the teacher yells 'Alex!', both turn around!\nCSS Modules automatically stick each kid's classroom ID on their badge (Alex_Room101 vs Alex_Room204) at build time so .title in Card A never touches .title in Card B!\n\nOne-Sentence Memory Trick 🧠\nCSS Modules = Build-time auto-hashed class names (styles.title -> .Card_title__x9f2a) so component CSS never collides. 🏷️",
+    "practicalExample": "React/Next.js apps commonly use CSS Modules (.module.css), while Angular achieves the same scoping via View Encapsulation.",
+    "codeExample": "/* Card.module.css */\n.title { color: #93c5fd; }\n// TSX: <h3 className={styles.title}>Signals</h3>",
+    "codeExplanation": "styles.title resolves to a unique hashed class name at build time.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3490,9 +3490,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Advanced",
-      "Code helpful"
+      "Story: Unique name badge 🏷️",
+      "Auto-hashed class names at build time",
+      "Zero global class name collisions"
     ]
   },
   {
@@ -3504,11 +3504,11 @@
     "group": "HTML & CSS",
     "difficulty": "Advanced",
     "interviewRelevance": "",
-    "shortAnswer": "What is CSS encapsulation is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is CSS encapsulation\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": "// Example: What is CSS encapsulation\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for What is CSS encapsulation.",
+    "shortAnswer": "CSS encapsulation scopes a component's styles strictly to that component so its rules don't leak out to other components and global styles don't accidentally override it.",
+    "detailedAnswer": "The Fenced Yard Story 🏡\nWithout encapsulation, all CSS lives in one open park—changing h3 { color: red; } in one place turns every <h3> in the app red!\nCSS encapsulation builds a fence around each component's yard so h3 { color: red; } only styles that component.\n\nOne-Sentence Memory Trick 🧠\nCSS Encapsulation = Putting a fence around each component's styles so they never leak out or collide. 🏡",
+    "practicalExample": "Angular uses Emulated View Encapsulation by default (unique _ngcontent attributes) or native Shadow DOM when ViewEncapsulation.ShadowDom is set.",
+    "codeExample": null,
+    "codeExplanation": "",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3528,9 +3528,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Advanced",
-      "Code helpful"
+      "Story: Fenced yard around each component 🏡",
+      "Prevents style leaks across components",
+      "Angular does this by default"
     ]
   },
   {
@@ -3542,11 +3542,11 @@
     "group": "HTML & CSS",
     "difficulty": "Advanced",
     "interviewRelevance": "",
-    "shortAnswer": "Break \"How does Angular view encapsulation work\" into clear steps: define the contract/input, handle loading or edge states cleanly, and verify the user-visible result.",
-    "detailedAnswer": "Picture explaining this step-by-step on a whiteboard: 1) Where does the data enter? 2) How is it transformed or validated? 3) How is cleanup or error recovery handled?",
-    "practicalExample": "In a real app: Keep the logic inside a dedicated service or typed helper, handle failure/empty states explicitly, and cover the boundary with a unit test.",
-    "codeExample": "// Example: How does Angular view encapsulation work\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for How does Angular view encapsulation work.",
+    "shortAnswer": "Angular View Encapsulation has 3 modes: Emulated (default, adds unique _ngcontent attributes to scope CSS), None (global styles), and ShadowDom (uses the browser's native Shadow DOM).",
+    "detailedAnswer": "The Wristband, Open Park, and Glass Booth Story 🎟️🌳🪟\n• Emulated (Default) = Giving every element in Component A a blue wristband (_ngcontent-a) so CSS only styles elements wearing that wristband!\n• None = Taking off all wristbands—styles go into the open park (global).\n• ShadowDom = Putting the component inside a real soundproof glass booth!\n\nOne-Sentence Memory Trick 🧠\nAngular View Encapsulation = Emulated (unique _ngcontent wristbands, default), None (global), ShadowDom (browser isolation). 🎟️",
+    "practicalExample": "Keep Emulated (default) for 99% of Angular components; use None only when intentionally styling global/third-party DOM.",
+    "codeExample": "@Component({\n  selector: \"app-card\",\n  encapsulation: ViewEncapsulation.Emulated,\n  styles: [\".title { color: #93c5fd; }\"],\n})\nexport class CardComponent {}",
+    "codeExplanation": "Emulated scopes .title to CardComponent via generated attribute selectors.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3566,9 +3566,9 @@
     ],
     "realWorldScenario": "In a real app: Keep the logic inside a dedicated service or typed helper, handle failure/empty states explicitly, and cover the boundary with a unit test.",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Advanced",
-      "Code helpful"
+      "Story: Wristband, Open park, Glass booth 🎟️🌳🪟",
+      "Emulated is default in Angular",
+      "None = global; ShadowDom = native browser isolation"
     ]
   },
   {
@@ -3580,11 +3580,11 @@
     "group": "HTML & CSS",
     "difficulty": "Advanced",
     "interviewRelevance": "",
-    "shortAnswer": "What is Shadow DOM styling is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is Shadow DOM styling\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "Shadow DOM styling isolates CSS inside a Shadow Root so global styles don't leak in or out; use :host to style the host element and CSS custom properties (--var) to pass themes across the boundary.",
+    "detailedAnswer": "The Submarine Window Story 🚢\nA Shadow DOM component is like a submarine underwater:\n• Regular CSS waves outside cannot crash inside.\n• :host = Painting the outside hull of the submarine.\n• CSS variables (--theme-color) = Radio signals that CAN pass through the hull so Dark/Light themes still reach inside!\n\nOne-Sentence Memory Trick 🧠\nShadow DOM styling = Isolated inside the shadow tree; use :host for the outer element and --css-vars to pass themes through. 🚢",
+    "practicalExample": "When building reusable Web Components or Angular Elements with ShadowDom, expose --btn-bg CSS variables so host apps can theme them.",
+    "codeExample": ":host { display: block; border: 1px solid var(--border, #334155); }\np { color: var(--text-color, #f8fafc); }",
+    "codeExplanation": ":host styles the custom element itself; var(--...) inherits theme tokens across the shadow boundary.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3604,9 +3604,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Advanced",
-      "Conceptual / Practical"
+      "Story: Submarine underwater 🚢",
+      ":host styles the outer host element",
+      "CSS --variables pierce the Shadow DOM boundary"
     ]
   },
   {
@@ -3618,11 +3618,11 @@
     "group": "HTML & CSS",
     "difficulty": "Advanced",
     "interviewRelevance": "",
-    "shortAnswer": "Break \"How do you prevent CSS conflicts in a large application\" into clear steps: define the contract/input, handle loading or edge states cleanly, and verify the user-visible result.",
-    "detailedAnswer": "Picture explaining this step-by-step on a whiteboard: 1) Where does the data enter? 2) How is it transformed or validated? 3) How is cleanup or error recovery handled?",
-    "practicalExample": "In a real app: Keep the logic inside a dedicated service or typed helper, handle failure/empty states explicitly, and cover the boundary with a unit test.",
-    "codeExample": "// Example: How do you prevent CSS conflicts in a large application\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for How do you prevent CSS conflicts in a large application.",
+    "shortAnswer": "Prevent CSS conflicts in large apps using component scoping (Angular View Encapsulation or CSS Modules), flat low-specificity class names (BEM), CSS @layer, shared CSS variables, and avoiding #id or !important.",
+    "detailedAnswer": "The Neighborhood Rules Story 🏘️\nImagine 50 teams painting houses in one city:\n1. Give each house a fence (Angular View Encapsulation / CSS Modules).\n2. Use clear street names, no shouting (flat .card__title classes, no !important or #id wars).\n3. Share one city paint catalog (--primary, --surface CSS variables).\n4. Use @layer base, components, utilities; for predictable override order!\n\nOne-Sentence Memory Trick 🧠\nPrevent CSS conflicts = Component encapsulation + flat class names + CSS variables + @layer (no #id or !important). 🏘️",
+    "practicalExample": "In a large Angular enterprise app, keep global styles.scss minimal (tokens, reset, typography), scope component styles, and avoid deprecated ::ng-deep.",
+    "codeExample": null,
+    "codeExplanation": "",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3642,9 +3642,9 @@
     ],
     "realWorldScenario": "In a real app: Keep the logic inside a dedicated service or typed helper, handle failure/empty states explicitly, and cover the boundary with a unit test.",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Advanced",
-      "Code helpful"
+      "Story: Neighborhood rules 🏘️",
+      "View Encapsulation + BEM + CSS variables",
+      "Use @layer to control cascade order"
     ]
   },
   {
@@ -3656,11 +3656,11 @@
     "group": "HTML & CSS",
     "difficulty": "Advanced",
     "interviewRelevance": "",
-    "shortAnswer": "What are CSS containment and content visibility is a core 2. CSS3 Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What are CSS containment and content visibility\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": "// Example: What are CSS containment and content visibility\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for What are CSS containment and content visibility.",
+    "shortAnswer": "CSS contain isolates layout/paint work inside a box, and content-visibility: auto skips rendering off-screen sections completely until the user scrolls near them.",
+    "detailedAnswer": "The Dark Rooms in a Mansion Story 🏰💡\nImagine a 100-room mansion: without content-visibility: auto, you turn on every light before opening the front door!\nWith content-visibility: auto, you only light the hallway you're standing in—and light upstairs rooms only when you walk up the stairs!\n\nOne-Sentence Memory Trick 🧠\ncontain = Isolate layout/paint inside a box | content-visibility: auto = Skip rendering off-screen sections until scrolled near! 🏰",
+    "practicalExample": "Adding content-visibility: auto and contain-intrinsic-size to long feed cards or doc sections can cut initial render time by 50%+.",
+    "codeExample": ".long-section {\n  content-visibility: auto;\n  contain-intrinsic-size: 0 500px;\n}",
+    "codeExplanation": "Skips layout/paint off-screen while reserving an estimated 500px height.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3680,9 +3680,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 2. css3 interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Advanced",
-      "Code helpful"
+      "Story: Dark rooms in a mansion 🏰💡",
+      "contain-intrinsic-size prevents scrollbar jumping",
+      "Huge initial-render speedup on long pages"
     ]
   },
   {
@@ -3694,11 +3694,11 @@
     "group": "HTML & CSS",
     "difficulty": "Advanced",
     "interviewRelevance": "",
-    "shortAnswer": "Break \"How would you optimize CSS rendering performance\" into clear steps: define the contract/input, handle loading or edge states cleanly, and verify the user-visible result.",
-    "detailedAnswer": "Picture explaining this step-by-step on a whiteboard: 1) Where does the data enter? 2) How is it transformed or validated? 3) How is cleanup or error recovery handled?",
-    "practicalExample": "In a real app: Keep the logic inside a dedicated service or typed helper, handle failure/empty states explicitly, and cover the boundary with a unit test.",
-    "codeExample": "// Example: How would you optimize CSS rendering performance\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for How would you optimize CSS rendering performance.",
+    "shortAnswer": "Optimize CSS rendering by animating only transform and opacity (GPU-composited), keeping selectors flat, using content-visibility: auto for off-screen sections, and removing unused CSS.",
+    "detailedAnswer": "The Smooth Conveyor Belt Story 🏭\nYour browser wants to paint 60 frames every second (16ms per frame!).\n• Animating width or top forces the factory to stop, re-measure, and repaint every frame.\n• Animating transform & opacity + content-visibility: auto + flat selectors lets the factory glide smoothly on the GPU!\n\nOne-Sentence Memory Trick 🧠\nOptimize CSS = Animate only transform/opacity + flat selectors + content-visibility: auto + purge unused CSS. 🏭",
+    "practicalExample": "Angular CLI minifies and tree-shakes component CSS during ng build; use Chrome DevTools -> Performance to spot expensive 'Recalculate Style' or 'Layout' spikes.",
+    "codeExample": null,
+    "codeExplanation": "",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3718,9 +3718,9 @@
     ],
     "realWorldScenario": "In a real app: Keep the logic inside a dedicated service or typed helper, handle failure/empty states explicitly, and cover the boundary with a unit test.",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Advanced",
-      "Code helpful"
+      "Story: Smooth 60fps conveyor belt 🏭",
+      "Animate transform & opacity only",
+      "Use content-visibility: auto on long pages"
     ]
   },
   {
@@ -3732,11 +3732,11 @@
     "group": "HTML & CSS",
     "difficulty": "Advanced",
     "interviewRelevance": "",
-    "shortAnswer": "transform and changing top/left solve different needs in 2. CSS3 Interview Questions: compare their scope, timing, and trade-offs rather than treating one as universally better.",
-    "detailedAnswer": "Whenever an interviewer asks \"X vs Y\", picture two tools in a toolbox: state what transform is built for in 1 line, contrast it with changing top/left in 1 line, and name one clear rule for picking between them.",
-    "practicalExample": "In practice: Choose transform when its lifecycle and simplicity match the task, and switch to changing top/left only when you need its specific behavior or control.",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "Changing top/left triggers CPU Layout (Reflow) and Paint every frame, whereas transform: translate(x, y) skips Layout and Paint and runs directly on the GPU Compositor at 60fps.",
+    "detailedAnswer": "Moving the Couch vs. Sliding a Glass Sheet Story 🛋️🪟\n• Changing top / left = Dragging a heavy couch across the room—you have to re-measure the whole room!\n• Using transform = Sliding a transparent glass sheet with the drawing on it—nothing underneath moves or gets repainted!\n\nOne-Sentence Memory Trick 🧠\ntop/left = Triggers CPU Layout + Paint (slow) 🛋️ | transform = GPU Compositor only (60fps smooth) 🪟",
+    "practicalExample": "Use transform: translateX(-100%) -> translateX(0) for slide-out mobile sidebars and drawers.",
+    "codeExample": "/* Slow: Layout + Paint */\n.slide-bad  { position: relative; left: 100px; }\n/* Fast: GPU Compositor */\n.slide-good { transform: translateX(100px); }",
+    "codeExplanation": "translateX moves the element on the GPU compositor layer without triggering layout.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "2. CSS3 Interview Questions",
@@ -3756,9 +3756,9 @@
     ],
     "realWorldScenario": "In practice: Choose transform when its lifecycle and simplicity match the task, and switch to changing top/left only when you need its specific behavior or control.",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Advanced",
-      "Conceptual / Practical"
+      "Story: Heavy couch vs Glass sheet 🛋️🪟",
+      "transform skips Layout & Paint",
+      "Always prefer transform for slide/scale animations"
     ]
   },
   {
@@ -3770,9 +3770,9 @@
     "group": "HTML & CSS",
     "difficulty": "Advanced",
     "interviewRelevance": "",
-    "shortAnswer": "Break \"How do you debug a layout issue that appears only on mobile\" into clear steps: define the contract/input, handle loading or edge states cleanly, and verify the user-visible result.",
-    "detailedAnswer": "Picture explaining this step-by-step on a whiteboard: 1) Where does the data enter? 2) How is it transformed or validated? 3) How is cleanup or error recovery handled?",
-    "practicalExample": "In a real app: Keep the logic inside a dedicated service or typed helper, handle failure/empty states explicitly, and cover the boundary with a unit test.",
+    "shortAnswer": "Debug mobile-only layout issues using Chrome DevTools Device Toolbar or USB Remote Debugging, verifying the viewport meta tag, finding horizontal overflow (outline: 1px solid red), and checking min-width: 0 or 100dvh.",
+    "detailedAnswer": "The Detective Flashlight Story 🔦📱\nWhen a page scrolls sideways or looks squished only on mobile:\n1. Shine a red flashlight (* { outline: 1px solid red; }) to spot which box pokes past the right edge!\n2. Usually it is a fixed px width, a long URL missing min-width: 0 on a flex/grid child, or 100vh getting cut off by the phone's address bar (fix with 100dvh!).\n\nOne-Sentence Memory Trick 🧠\nDebug mobile layout = Check viewport meta + DevTools/USB inspect + red outline for overflow + min-width: 0 + 100dvh. 🔦",
+    "practicalExample": "On iOS Safari, 100vh includes the area behind the bottom toolbar—switching to 100dvh fixes cut-off mobile modals immediately.",
     "codeExample": null,
     "codeExplanation": "",
     "expectedOutput": null,
@@ -3794,9 +3794,9 @@
     ],
     "realWorldScenario": "In a real app: Keep the logic inside a dedicated service or typed helper, handle failure/empty states explicitly, and cover the boundary with a unit test.",
     "quickRevisionPoints": [
-      "2. CSS3 Interview Questions",
-      "Advanced",
-      "Conceptual / Practical"
+      "Story: Red flashlight for overflow 🔦",
+      "Check viewport meta & scrollWidth > innerWidth",
+      "Use 100dvh instead of 100vh on mobile"
     ]
   },
   {
@@ -3808,11 +3808,11 @@
     "group": "JavaScript",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "What is JavaScript is a core 3. JavaScript Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is JavaScript\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 3. javascript interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "JavaScript is a single-threaded, dynamically typed, JIT-compiled programming language that runs in browsers and Node.js to make webpages interactive—handling events, API calls, and DOM updates.",
+    "detailedAnswer": "The Brain & Electricity Story ⚡🧠\n• HTML = Walls & doors (structure).\n• CSS = Paint & curtains (style).\n• JavaScript = Electricity & brain! When you press the doorbell (click), JS rings the chime, fetches mail (fetch), and updates the sign on the door!\n\nOne-Sentence Memory Trick 🧠\nJavaScript = The single-threaded brain of the web that handles clicks, API calls, and live DOM updates. ⚡",
+    "practicalExample": "Every Angular application is written in TypeScript, which compiles directly into JavaScript so the browser can execute it.",
+    "codeExample": "const btn = document.querySelector(\"button\");\nbtn.addEventListener(\"click\", () => alert(\"Button clicked!\"));",
+    "codeExplanation": "Attaches an interactive click handler to a DOM button.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "3. JavaScript Interview Questions",
@@ -3832,9 +3832,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 3. javascript interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "3. JavaScript Interview Questions",
-      "Beginner",
-      "Conceptual / Practical"
+      "Story: Electricity & brain of the house ⚡🧠",
+      "Single-threaded, dynamically typed",
+      "TypeScript compiles to JavaScript"
     ]
   },
   {
@@ -3846,11 +3846,11 @@
     "group": "JavaScript",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "Is JavaScript synchronous or asynchronous is a core 3. JavaScript Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"Is JavaScript synchronous or asynchronous\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 3. javascript interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "JavaScript itself is synchronous and single-threaded (one call stack), but achieves asynchronous behavior using Browser Web APIs (fetch, setTimeout), Promises, and the Event Loop.",
+    "detailedAnswer": "One Chef + Kitchen Timers Story 👨‍🍳⏲️\nJavaScript is ONE single chef (single-threaded, synchronous).\nWhen the chef puts a pizza in the oven (fetch or setTimeout), they don't stand staring at it! They hand the timer to the browser (Web API) and keep chopping salads—when it dings, the Event Loop hands it back!\n\nOne-Sentence Memory Trick 🧠\nJavaScript = Synchronous & single-threaded at its core, made asynchronous by Browser Web APIs + Promises + Event Loop. 👨‍🍳",
+    "practicalExample": "In Angular, HttpClient.get() runs the network call asynchronously via browser APIs and notifies your component when the response arrives.",
+    "codeExample": "console.log(\"1. First (sync)\");\nsetTimeout(() => console.log(\"3. Later (async)\"), 0);\nconsole.log(\"2. Second (sync)\");",
+    "codeExplanation": "Synchronous logs 1 and 2 run before the async setTimeout callback.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "3. JavaScript Interview Questions",
@@ -3870,9 +3870,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 3. javascript interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "3. JavaScript Interview Questions",
-      "Beginner",
-      "Conceptual / Practical"
+      "Story: One chef + kitchen timers 👨‍🍳⏲️",
+      "JS core = single-threaded synchronous",
+      "Web APIs + Event Loop enable async"
     ]
   },
   {
@@ -3884,11 +3884,11 @@
     "group": "JavaScript",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "What are the different JavaScript data types is a core 3. JavaScript Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What are the different JavaScript data types\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 3. javascript interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "JavaScript has 8 data types: 7 Primitives (string, number, boolean, undefined, null, symbol, bigint) and 1 Reference type (object—which includes {}, [], functions, Map, Set).",
+    "detailedAnswer": "7 Single Coins vs. 1 Treasure Chest Story 🪙🧰\n• 7 Primitives = Single coins ('hi', 42, true, null, undefined, Symbol, 10n)—immutable single values.\n• Object = A treasure chest ({}, [], function) that holds many values inside!\nClassic Trap: typeof null === 'object' is a famous 1995 JS bug—null is actually a primitive!\n\nOne-Sentence Memory Trick 🧠\n8 JS Types = 7 Primitives (string, number, boolean, undefined, null, symbol, bigint) + 1 object (watch typeof null!). 🪙",
+    "practicalExample": "Because typeof [] === 'object', always use Array.isArray(x) to check if a value is an array.",
+    "codeExample": "typeof \"hi\";      // \"string\"\ntypeof 42;        // \"number\"\ntypeof null;      // \"object\" (legacy JS bug)\nArray.isArray([]); // true",
+    "codeExplanation": "Shows primitive typeof results and why Array.isArray is needed for arrays.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "3. JavaScript Interview Questions",
@@ -3908,9 +3908,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 3. javascript interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "3. JavaScript Interview Questions",
-      "Beginner",
-      "Conceptual / Practical"
+      "Story: 7 single coins vs 1 treasure chest 🪙🧰",
+      "typeof null === 'object' (famous JS quirk)",
+      "Use Array.isArray() for arrays"
     ]
   },
   {
@@ -3922,11 +3922,11 @@
     "group": "JavaScript",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "primitive and reference types solve different needs in 3. JavaScript Interview Questions: compare their scope, timing, and trade-offs rather than treating one as universally better.",
-    "detailedAnswer": "Whenever an interviewer asks \"X vs Y\", picture two tools in a toolbox: state what primitive is built for in 1 line, contrast it with reference types in 1 line, and name one clear rule for picking between them.",
-    "practicalExample": "In practice: Choose primitive when its lifecycle and simplicity match the task, and switch to reference types only when you need its specific behavior or control.",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "Primitive types are immutable and copied by value (changing a copy doesn't affect the original); reference types (objects, arrays, functions) are mutable and copied by memory address.",
+    "detailedAnswer": "The Photocopy vs. House Key Story 📄🔑\n• Primitive = Giving a friend a photocopy of '10'—if they scribble '20' on their paper, yours still says '10'.\n• Reference = Giving a friend a spare key to your house (user2 = user1)—if they paint the living room, YOUR house changes too!\n\nIn Angular OnPush: items.push(x) mutates the same reference so Angular skips re-rendering—create [...items, x] instead!\n\nOne-Sentence Memory Trick 🧠\nPrimitive = Copied by value (photocopy) 📄 | Reference = Copied by address (spare house key) 🔑",
+    "practicalExample": "With ChangeDetectionStrategy.OnPush, always update arrays/objects immutably ([...items, newItem]) so Angular sees a new reference.",
+    "codeExample": "let a = 10, b = a; b = 20; // a is still 10\nconst u1 = { name: \"Ada\" };\nconst u2 = u1; u2.name = \"Grace\"; // u1.name is also \"Grace\"",
+    "codeExplanation": "Primitives copy values independently; objects share the same memory reference.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "3. JavaScript Interview Questions",
@@ -3946,9 +3946,9 @@
     ],
     "realWorldScenario": "In practice: Choose primitive when its lifecycle and simplicity match the task, and switch to reference types only when you need its specific behavior or control.",
     "quickRevisionPoints": [
-      "3. JavaScript Interview Questions",
-      "Beginner",
-      "Conceptual / Practical"
+      "Story: Photocopy vs House key 📄🔑",
+      "Primitives = by value; Objects/Arrays = by reference",
+      "OnPush requires new references for updates"
     ]
   },
   {
@@ -3960,11 +3960,11 @@
     "group": "JavaScript",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "var is function-scoped and hoisted as undefined; let and const are block-scoped and stay in the Temporal Dead Zone until initialized; const also prevents reassigning the binding.",
-    "detailedAnswer": "var gives you an empty chair labeled 'undefined' for the whole function. let and const lock the chair behind a velvet rope until their line runs—and const bolts the chair to the floor.",
-    "practicalExample": "Default to const, use let for loop counters or reassigned variables, and avoid var in modern code. Watch out: const prevents reassigning the variable, NOT mutating properties inside an object or array.",
-    "codeExample": "const max = 3;\nfor (let i = 0; i < max; i++) { setTimeout(() => console.log(i), 0); } // 0, 1, 2",
-    "codeExplanation": "Focused example illustrating What is the difference between var, let and const.",
+    "shortAnswer": "var is function-scoped and hoisted as undefined; let and const are block-scoped and sit in the Temporal Dead Zone until initialized; const also prevents reassigning the binding.",
+    "detailedAnswer": "The Old Chair, Velvet Rope, and Bolted Chair Story 🪑🔒\n• var = An unlocked chair labeled 'undefined' for the whole function.\n• let = A block-scoped chair behind a velvet rope (TDZ) until its line runs—can be reassigned later.\n• const = Same velvet rope, PLUS the chair is bolted to the floor so you cannot reassign it!\n\nOne-Sentence Memory Trick 🧠\nvar = Function-scoped, hoisted undefined | let = Block-scoped, reassignable | const = Block-scoped, no reassignment. 🔒",
+    "practicalExample": "Default to const everywhere, use let for loop counters or reassigned state, and avoid var in modern JS/TS.",
+    "codeExample": "const max = 3;\nfor (let i = 0; i < max; i++) {\n  setTimeout(() => console.log(i), 0); // 0, 1, 2\n}",
+    "codeExplanation": "let creates a fresh block-scoped binding per loop iteration.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "3. JavaScript Interview Questions",
@@ -3984,9 +3984,9 @@
     ],
     "realWorldScenario": "Default to const, use let for loop counters or reassigned variables, and avoid var in modern code. Watch out: const prevents reassigning the variable, NOT mutating properties inside an object or array.",
     "quickRevisionPoints": [
-      "var gives you an empty chair labeled 'undefined' for the whole function",
-      "Key rule: var is function-scoped and hoisted as undefined; let and const are block-scoped ",
-      "Trap: const prevents reassigning the variable, NOT mutating properties inside an "
+      "Story: Old chair, velvet rope, bolted chair 🪑🔒",
+      "const prevents reassignment, NOT object mutation",
+      "Always default to const"
     ]
   },
   {
@@ -3998,11 +3998,11 @@
     "group": "JavaScript",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "What is hoisting is a core 3. JavaScript Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is hoisting\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 3. javascript interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": "// Example: What is hoisting\n// Focus on clear types, explicit state ownership, and cleanup.",
-    "codeExplanation": "Minimal reference structure for What is hoisting.",
+    "shortAnswer": "Hoisting is JavaScript allocating memory for declarations during setup before running code: function declarations are fully hoisted, var is hoisted as undefined, and let/const/class stay uninitialized in the TDZ.",
+    "detailedAnswer": "The Party Seating Chart Story 🎉🪑\nBefore running code line-by-line, JS sets up the seating chart:\n• Function declarations get their full seat + meal ready immediately (callable before their line!).\n• var gets an empty chair labeled 'undefined'.\n• let / const get a chair behind a velvet rope (TDZ)—cannot be touched until their line runs!\n\nOne-Sentence Memory Trick 🧠\nHoisting = JS sets up declarations before running code: functions work early, var = undefined, let/const = TDZ error. 🎉",
+    "practicalExample": "Declare variables and helpers cleanly at the top of their scope instead of relying on hoisting.",
+    "codeExample": "greet(); // \"Hi!\"\nconsole.log(x); // undefined\nvar x = 5;\nfunction greet() { return \"Hi!\"; }",
+    "codeExplanation": "Function declaration is hoisted completely; var x is hoisted as undefined.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "3. JavaScript Interview Questions",
@@ -4022,9 +4022,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 3. javascript interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "3. JavaScript Interview Questions",
-      "Beginner",
-      "Code helpful"
+      "Story: Party seating chart 🎉🪑",
+      "Functions hoisted fully; var as undefined",
+      "let/const hoisted into TDZ"
     ]
   },
   {
@@ -4036,11 +4036,11 @@
     "group": "JavaScript",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "What is the temporal dead zone is a core 3. JavaScript Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is the temporal dead zone\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 3. javascript interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "The Temporal Dead Zone (TDZ) is the time between entering a block and the line where a let, const, or class variable is initialized; accessing it inside the TDZ throws a ReferenceError.",
+    "detailedAnswer": "The Locked Gift Box Before Midnight Story 🎁🕛\nWith let and const, JS puts the gift box on the table when the block starts, but locks it until the line where you write const name = 'Ada'.\nTrying to peek inside before that line throws a ReferenceError!\n\nOne-Sentence Memory Trick 🧠\nTDZ = The 'no-touch zone' between block start and let/const initialization where reading throws ReferenceError. 🎁",
+    "practicalExample": "TDZ catches bugs where a variable is accidentally used before it has a real value—instead of silently returning undefined like var.",
+    "codeExample": "{\n  // TDZ for name\n  // console.log(name); -> ReferenceError\n  const name = \"Ada\";\n}",
+    "codeExplanation": "Accessing name before its const declaration throws ReferenceError.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "3. JavaScript Interview Questions",
@@ -4060,9 +4060,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 3. javascript interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "3. JavaScript Interview Questions",
-      "Beginner",
-      "Conceptual / Practical"
+      "Story: Locked gift box before midnight 🎁🕛",
+      "Applies to let, const, and class",
+      "Throws ReferenceError if accessed early"
     ]
   },
   {
@@ -4074,11 +4074,11 @@
     "group": "JavaScript",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "What is scope is a core 3. JavaScript Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is scope\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 3. javascript interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "Scope is the visibility boundary that determines where a variable or function can be accessed in your code; inner scopes can look outward, but outer scopes cannot look inward.",
+    "detailedAnswer": "The One-Way Tinted Glass Story 🪟\nThink of scope like a room with one-way tinted windows:\n• If you are INSIDE the room, you can look out at the street (outer variables).\n• People OUTSIDE on the street cannot see inside your room (inner variables)!\n\nOne-Sentence Memory Trick 🧠\nScope = Where a variable is visible—inner scopes can look outward, outer scopes cannot look inward. 🪟",
+    "practicalExample": "Keeping variables inside the smallest possible scope prevents unrelated functions from accidentally overwriting each other's state.",
+    "codeExample": "const appName = \"Prep Master\";\nfunction show() {\n  const secret = 123;\n  console.log(appName); // Works\n}",
+    "codeExplanation": "show() can read appName from outer scope, but outer code cannot read secret.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "3. JavaScript Interview Questions",
@@ -4098,9 +4098,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 3. javascript interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "3. JavaScript Interview Questions",
-      "Beginner",
-      "Conceptual / Practical"
+      "Story: One-way tinted glass 🪟",
+      "Inner looks out; outer cannot look in",
+      "Minimizes accidental variable collisions"
     ]
   },
   {
@@ -4112,11 +4112,11 @@
     "group": "JavaScript",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "global, function and block scope solve different needs in 3. JavaScript Interview Questions: compare their scope, timing, and trade-offs rather than treating one as universally better.",
-    "detailedAnswer": "Whenever an interviewer asks \"X vs Y\", picture two tools in a toolbox: state what global, function is built for in 1 line, contrast it with block scope in 1 line, and name one clear rule for picking between them.",
-    "practicalExample": "In practice: Choose global, function when its lifecycle and simplicity match the task, and switch to block scope only when you need its specific behavior or control.",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "Global scope is visible everywhere; function scope is visible only inside that function; block scope (let/const inside { }) is visible only inside those curly braces (var ignores block scope).",
+    "detailedAnswer": "The City Park, House, and Bedroom Story 🌳🏠🛏️\n• Global scope = The city park—everyone in town can see it.\n• Function scope = Your house—only people inside the house can use it.\n• Block scope = Your bedroom ({ })—only let and const stay inside; var ignores the bedroom door and spills into the whole house!\n\nOne-Sentence Memory Trick 🧠\nGlobal = City park 🌳 | Function = House 🏠 | Block (let/const in { }) = Bedroom 🛏️ (var ignores { }!).",
+    "practicalExample": "ES Modules (import/export) in Angular keep top-level file variables scoped to that module instead of polluting window global scope.",
+    "codeExample": "const globalVar = \"everywhere\";\nfunction demo() {\n  var fnScoped = \"entire function\";\n  if (true) { let blockScoped = \"only inside if\"; }\n}",
+    "codeExplanation": "blockScoped is only accessible inside the if block, whereas fnScoped lives across demo().",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "3. JavaScript Interview Questions",
@@ -4136,9 +4136,9 @@
     ],
     "realWorldScenario": "In practice: Choose global, function when its lifecycle and simplicity match the task, and switch to block scope only when you need its specific behavior or control.",
     "quickRevisionPoints": [
-      "3. JavaScript Interview Questions",
-      "Beginner",
-      "Conceptual / Practical"
+      "Story: City park, House, Bedroom 🌳🏠🛏️",
+      "let & const are block-scoped",
+      "var is function-scoped (ignores { })"
     ]
   },
   {
@@ -4150,11 +4150,11 @@
     "group": "JavaScript",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "A closure is a function bundled together with references to its surrounding lexical scope, letting it read and update outer variables even after the outer function has returned.",
-    "detailedAnswer": "Think of an outer function packing a school backpack for its inner function. Even after the outer function finishes, the inner function still carries that backpack everywhere.",
-    "practicalExample": "Use closures for private counters, debouncers, and event handlers that remember component state. Watch out: Closures capture live variable bindings, not frozen snapshots—which is why var in a for-loop prints the final value.",
-    "codeExample": "function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}",
-    "codeExplanation": "Focused example illustrating What is a closure.",
+    "shortAnswer": "A closure is a function bundled with its surrounding lexical scope, allowing an inner function to remember and update outer variables even after the outer function has finished running.",
+    "detailedAnswer": "The Child Carrying a Backpack Story 🎒\nThink of createCounter() as a mother packing a school backpack (count = 0) for her child (the returned inner function).\nEven after the mother goes to work (createCounter finishes), the child still carries that backpack everywhere and can read or update count (1, 2, 3)!\n\nOne-Sentence Memory Trick 🧠\nClosure = An inner function carrying a 'backpack' of its outer variables even after the outer function has returned. 🎒",
+    "practicalExample": "Closures power private state, debounce/throttle utilities, currying, and RxJS operators that remember previous values.",
+    "codeExample": "function createCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst counter = createCounter();\ncounter(); // 1\ncounter(); // 2",
+    "codeExplanation": "The returned arrow function retains live access to count via closure.",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "3. JavaScript Interview Questions",
@@ -4174,9 +4174,9 @@
     ],
     "realWorldScenario": "Use closures for private counters, debouncers, and event handlers that remember component state. Watch out: Closures capture live variable bindings, not frozen snapshots—which is why var in a for-loop prints the final value.",
     "quickRevisionPoints": [
-      "Think of an outer function packing a school backpack for its inner function",
-      "Key rule: A closure is a function bundled together with references to its surrounding lexi",
-      "Trap: Closures capture live variable bindings, not frozen snapshots—which is why "
+      "Story: Child carrying a backpack 🎒",
+      "Captures live bindings, not frozen copies",
+      "Powers private state, debounce, currying"
     ]
   },
   {
@@ -4188,11 +4188,11 @@
     "group": "JavaScript",
     "difficulty": "Beginner",
     "interviewRelevance": "",
-    "shortAnswer": "What is lexical scope is a core 3. JavaScript Interview Questions concept used to build predictable, maintainable frontend behavior without hidden side effects.",
-    "detailedAnswer": "To recall \"What is lexical scope\" quickly in an interview: picture its exact job in the browser or Angular lifecycle, explain it in one plain sentence first, and then give one real example from an app.",
-    "practicalExample": "In practice: Apply it where 3. javascript interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
-    "codeExample": null,
-    "codeExplanation": "",
+    "shortAnswer": "Lexical scope (static scope) means a function's variable access is determined by where the function is written in the source code, not where it is called from.",
+    "detailedAnswer": "Your Hometown Accent Story 🏡🗣️\nIf you were born in Mumbai (outer), and later travel to London (called from global), you still speak with your Mumbai accent!\nJS functions remember variables from where they were written (born), not where they are called!\n\nOne-Sentence Memory Trick 🧠\nLexical scope = Scope is decided by where a function is written in code, not where it is called. 🏡",
+    "practicalExample": "Arrow functions use lexical 'this'—capturing 'this' from the class/method where they are written so Angular subscribe callbacks work without .bind(this).",
+    "codeExample": "const x = \"global\";\nfunction outer() {\n  const x = \"outer\";\n  return () => console.log(x);\n}\nouter()(); // \"outer\"",
+    "codeExplanation": "The inner arrow function logs 'outer' because it was defined inside outer().",
     "expectedOutput": null,
     "executionExplanation": null,
     "conceptTested": "3. JavaScript Interview Questions",
@@ -4212,9 +4212,9 @@
     ],
     "realWorldScenario": "In practice: Apply it where 3. javascript interview questions clarity matters most, keep state ownership explicit, and verify edge cases (empty, error, and cleanup).",
     "quickRevisionPoints": [
-      "3. JavaScript Interview Questions",
-      "Beginner",
-      "Conceptual / Practical"
+      "Story: Your hometown accent 🏡🗣️",
+      "Determined at write-time, not call-time",
+      "Foundation for closures & arrow-function this"
     ]
   },
   {
